@@ -1,13 +1,22 @@
 import { computeProgressMetrics, getDualCountdowns, getRankInfo } from "../core/scoring.js";
 import { escapeHtml, formatDateTimeShort } from "../core/utils.js";
+import { ANIMATION_IDS, renderAnimationHtml } from "./animations.js?v=4.2.1";
+
+const HOME_SPOTLIGHT_ANIMS = [
+  { id: "anim-ev-battery", label: "🔋 電動車熱失控" },
+  { id: "anim-flashover-backdraft", label: "🔥 閃燃 vs 複燃" },
+  { id: "anim-ems-system", label: "🚑 緊醫法流程" },
+  { id: "anim-disaster-system", label: "🌪️ 災防法體系" }
+];
 
 export function renderHome(container, ctx) {
-  const { state, allQuestions, allChapters, allEssays } = ctx;
+  const { state, runtime, allQuestions, allChapters, allEssays } = ctx;
   const cd = getDualCountdowns();
   const m = computeProgressMetrics(state, allQuestions, allChapters, allEssays);
   const r = getRankInfo(state.xp);
   const xpPct = Math.min(100, Math.round((state.xp / r.next) * 100));
   const wrongCount = Object.keys(state.wrongMap).length;
+  const activeHomeAnim = runtime.homeAnimId || "anim-ev-battery";
 
   const regText =
     cd.regStatus === "open"
@@ -57,6 +66,27 @@ export function renderHome(container, ctx) {
       </button>
     ` : ""}
 
+    <!-- 🎬 首頁直達：互動動畫＆視覺圖解精選（開 APP 立刻看得到、點得動！） -->
+    <div class="card col fade-in" style="border:2px solid var(--fire-navy);">
+      <div class="row-between">
+        <div>
+          <div style="font-size:13.5px;font-weight:900;">🎬 116 兩大加權科互動動畫圖解（共 ${ANIMATION_IDS.length} 組）</div>
+          <div style="font-size:11px;" class="text-muted">點擊下方主題或圖內分頁立即切換動態剖析・全部免費離線可用</div>
+        </div>
+        <button type="button" class="btn btn-xs btn-red shrink-0" data-action="open-anim-gallery" data-animid="${escapeHtml(activeHomeAnim)}">
+          全部 ${ANIMATION_IDS.length} 組 ➔
+        </button>
+      </div>
+      <div class="chip-row">
+        ${HOME_SPOTLIGHT_ANIMS.map((item) => `
+          <button type="button" class="btn btn-xs shrink-0 ${activeHomeAnim === item.id ? "btn-navy" : "btn-mist"}" data-action="home-anim-pick" data-animid="${item.id}">
+            ${item.label}
+          </button>
+        `).join("")}
+      </div>
+      ${renderAnimationHtml(activeHomeAnim, runtime.animStates)}
+    </div>
+
     <!-- 上榜門檻摘要卡（考選部官方 35/35/10/10/10 加權） -->
     <div class="card card-press col fade-in" style="border:2px solid ${borderColor};cursor:pointer;" data-action="switch-tab" data-tab="progress">
       <div class="row-between">
@@ -86,7 +116,7 @@ export function renderHome(container, ctx) {
     <!-- 母法核實 & 116 範圍汰除快速入口 -->
     <button type="button" class="card card-green card-press row-between" style="width:100%;padding:10px 13px;text-align:left;" data-action="open-law-vault" data-subtab="laws">
       <div style="font-size:11px;font-weight:900;line-height:1.45;" class="text-green">
-        ✅ MOJ 現行母法 65 條逐條核實（115/12/24基準）｜考頻熱度・數字罰則速查表・116 必考vs汰除範圍
+        ✅ MOJ 現行母法 65 條逐條核實（白話條號排版）｜考頻熱度・數字罰則速查表・116 必考 vs 汰除範圍
       </div>
       <span class="text-green shrink-0" style="font-weight:900;">↗</span>
     </button>
@@ -94,12 +124,12 @@ export function renderHome(container, ctx) {
     <!-- 陪跑教室 Hero -->
     <div class="card card-navy card-press col" style="cursor:pointer;" data-action="switch-tab" data-tab="coach" data-submode="list">
       <div class="row-between">
-        <span class="pill pill-yellow">🎓 旗艦動畫陪跑 v4.1</span>
+        <span class="pill pill-yellow">🎓 旗艦動畫陪跑 v4.2</span>
         <span style="font-size:11px;font-weight:700;color:#CBD5E1;">${allChapters.length} 大章節・互動圖解＋遮蔽背誦</span>
       </div>
       <div style="font-size:17px;font-weight:900;">互動動畫圖解 ➔ 遮蔽挖空 ➔ 立即快考</div>
       <div style="font-size:12px;color:#CBD5E1;line-height:1.5;">
-        兩大加權主科（70%）獨家內建閃燃/複燃、煙囪效應、抽孔、沸溢/BLEVE、電動車鋰電池熱失控、公危倉庫、LPG串接與113新法罰則等 11 組互動動畫圖卡！
+        兩大加權主科（70%）獨家內建閃燃/複燃、煙囪效應、抽孔、沸溢/BLEVE、電動車鋰電池熱失控、公危倉庫、LPG串接、災防法體系與 113 新法罰則等 ${ANIMATION_IDS.length} 組互動動畫圖卡！
       </div>
       <div class="row-between text-yellow" style="font-size:12px;font-weight:900;padding-top:4px;">
         <span>🔥 進入旗艦陪跑教室</span>

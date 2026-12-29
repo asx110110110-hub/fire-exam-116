@@ -4,7 +4,7 @@ export const COACHING_CHAPTERS = [
     lawBadge: "§13・§40・§37・§9・§38", icon: "👷",
     cards: [
       {
-        title: "防火管理人與 115 年倉庫納管", icon: "🏭", lawId: "D0120001-13",
+        title: "防火管理人與 115 年倉庫納管", icon: "🏭", lawId: "D0120001-13", animId: "anim-fire-law-fines",
         rhyme: "一定規模找管理人、報所在地主管機關備查；115倉庫看「500平、30人」",
         points: [
           "一定規模以上建築物，管理權人應遴用{{防火管理人}}訂定{{消防防護計畫}}，報請{{建築物所在地主管機關備查}}（遴用或異動次日起{{15日內}}備查）。",
@@ -45,7 +45,7 @@ export const COACHING_CHAPTERS = [
     lawBadge: "§11・§6④⑤・§37③・§12", icon: "🛡️",
     cards: [
       {
-        title: "防焰物品強制場所與品項 (§11)", icon: "🏢", lawId: "D0120001-11",
+        title: "防焰物品強制場所與品項 (§11)", icon: "🏢", lawId: "D0120001-11", animId: "anim-fire-law-fines",
         rhyme: "「11樓、地下室」必用防焰：地毯、窗簾、布幕、廣告板",
         points: [
           "地面樓層達{{11層以上}}建築物、{{地下建築物}}及指定場所，應使用附有{{防焰標示}}物品。",
@@ -83,7 +83,7 @@ export const COACHING_CHAPTERS = [
     lawBadge: "§36・§19②・§20-1・§21-1・§43-1", icon: "🚒",
     cards: [
       {
-        title: "謊報火警與不聽警戒區處置 (§36)", icon: "☎️", lawId: "D0120001-36",
+        title: "謊報火警與不聽警戒區處置 (§36)", icon: "☎️", lawId: "D0120001-36", animId: "anim-disaster-system",
         rhyme: "亂打119「一(1)直無(5)聊」→ 罰1萬～5萬（舊法3千已失效！）",
         points: [
           "無故撥打報案電話、{{謊報火警}}或不聽從{{警戒區}}管制處置：處{{1萬～5萬元}}罰鍰。",
@@ -122,7 +122,7 @@ export const COACHING_CHAPTERS = [
     lawBadge: "§43・§35・§25-1~9・§15", icon: "🔎",
     cards: [
       {
-        title: "破壞火場與拒絕火調 (§26・§43)", icon: "🚧", lawId: "D0120001-43",
+        title: "破壞火場與拒絕火調 (§26・§43)", icon: "🚧", lawId: "D0120001-43", animId: "anim-fire-law-fines",
         rhyme: "破壞火場「溜(6)掉十(10)萬」→ 現行第43條加重！",
         points: [
           "拒絕勘查、查詢、採取、保存或{{破壞火災現場}}者：處{{6千～10萬元}}罰鍰。",
@@ -198,7 +198,7 @@ export const COACHING_CHAPTERS = [
     lawBadge: "A/B/C/D/K・熱傳三態・煙囪動畫", icon: "🧯",
     cards: [
       {
-        title: "五大火災分類與代表滅火劑", icon: "🏷️", lawId: null,
+        title: "五大火災分類與代表滅火劑", icon: "🏷️", lawId: null, animId: "anim-extinguishing",
         rhyme: "A木水、B油泡、C電氣(CO2/乾粉)、D金屬特乾粉、K廚房濕化學",
         points: [
           "{{A類}}普通可燃物（木紙布）→水／泡沫；{{B類}}易燃液體（汽油酒精）→泡沫／乾粉／CO2。",
@@ -238,7 +238,7 @@ export const COACHING_CHAPTERS = [
     quizFilter: { subject: "消防與災害防救法規概要", keywords: ["災害防救", "警戒區", "不實訊息", "徵用", "部會", "災害防救計畫"] },
     cards: [
       {
-        title: "災防法 §3 七大中央部會分工 (114/05新修)", icon: "🏛️", lawId: "D0120014-3",
+        title: "災防法 §3 七大中央部會分工 (114/05新修)", icon: "🏛️", lawId: "D0120014-3", animId: "anim-disaster-system",
         rhyme: "內政(風震火爆火山)、經濟(水旱管電)、農(土石森林疫)、環(毒化)、衛(生病)、核安(輻射)",
         points: [
           "內政部：{{風災、震災(含土壤液化)、火災、爆炸、火山災害}}。",
@@ -247,7 +247,7 @@ export const COACHING_CHAPTERS = [
         ]
       },
       {
-        title: "中央災害防救組織與三級計畫 (5/2/2年)", icon: "📋", lawId: "D0120014-17",
+        title: "中央災害防救組織與三級計畫 (5/2/2年)", icon: "📋", lawId: "D0120014-17", animId: "anim-disaster-system",
         rhyme: "會報院長核基本(5年)、委員會副院長協調、業務/地區計畫每2年檢討！",
         points: [
           "中央組織（§7）：{{中央災害防救會報}}（召集人為行政院院長）、{{中央災害防救委員會}}（主委為副院長）、行政院災害防救辦公室、行政法人{{國家災害防救科技中心}}。",
@@ -255,7 +255,7 @@ export const COACHING_CHAPTERS = [
         ]
       },
       {
-        title: "§22② 減災新修・§24 強制處置・§30/§54~56 罰則", icon: "🚧", lawId: "D0120014-30",
+        title: "§22② 減災新修・§24 強制處置・§30/§54~56 罰則", icon: "🚧", lawId: "D0120014-30", animId: "anim-disaster-system",
         rhyme: "114減災加「專業知識培養」；拒徵調徵用10-50萬、闖警戒區5-25萬、拒檢查3-15萬",
         points: [
           "114/05/28修正§22②：災害防救教育、訓練、觀念宣導及{{專業知識培養}}。",
@@ -279,7 +279,7 @@ export const COACHING_CHAPTERS = [
     quizFilter: { subject: "消防與災害防救法規概要", keywords: ["公共危險物品", "可燃性高壓氣體", "管制量", "保安監督人", "儲槽", "串接", "液化石油氣"] },
     cards: [
       {
-        title: "公共危險物品六大類與第四類閃火點分級 (§3)", icon: "🧪", lawId: "D0120025-3",
+        title: "公共危險物品六大類與第四類閃火點分級 (§3)", icon: "🧪", lawId: "D0120025-3", animId: "anim-hazmat-warehouse",
         rhyme: "一氧固、二易固、三發禁、四易液、五自過、六氧液；石油類閃火點「21、70、200、250」",
         points: [
           "第一類{{氧化性固體}}、第二類{{易燃固體}}、第三類{{發火性液/固體及禁水性物質}}、第四類{{易燃及可燃液體}}、第五類{{自反應及有機過氧化物}}、第六類{{氧化性液體}}。",
@@ -377,7 +377,7 @@ export const COACHING_CHAPTERS = [
     quizFilter: { subject: "火災學概要", keywords: ["電氣", "靜電", "自然發火", "爆炸", "粉塵", "滅火", "泡沫", "乾粉", "二氧化碳", "金原", "積污"] },
     cards: [
       {
-        title: "電氣火災五大成因：短路・過負載・積污導電・金原現象", icon: "🔌", lawId: null,
+        title: "電氣火災五大成因：短路・過負載・積污導電・金原現象", icon: "🔌", lawId: null, animId: "anim-ev-battery",
         rhyme: "積污(Tracking)絕緣炭化、金原現象木材長期低溫炭化、焦耳熱 Q=I²Rt！",
         points: [
           "{{焦耳定律}}發熱量 Q = I²Rt：接觸電阻過大（插頭鬆脫、半斷線）或過負載電流劇增，熱量以電流{{平方}}倍上升。",

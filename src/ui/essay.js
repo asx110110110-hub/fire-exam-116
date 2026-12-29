@@ -1,6 +1,7 @@
 import { escapeHtml, formatDateTimeShort, formatMMSS } from "../core/utils.js";
+import { formatLawParagraphsHtml, formatLawReadable } from "../core/lawFormat.js";
 import { LAWS_MASTER } from "../data/laws.js";
-import { hasAnimation, renderAnimationHtml } from "./animations.js";
+import { hasAnimation, renderAnimationHtml } from "./animations.js?v=4.2.1";
 
 export function renderEssay(container, ctx) {
   const { state, runtime, allEssays } = ctx;
@@ -59,14 +60,21 @@ export function renderEssay(container, ctx) {
         ${saved.bestScore > 0 ? `<span class="pill pill-green">最高 ${saved.bestScore}/${maxScore}分</span>` : ""}
       </div>
 
-      <div style="font-size:15px;font-weight:900;line-height:1.45;">${escapeHtml(topic.title)}</div>
+      <div style="font-size:15.5px;font-weight:900;line-height:1.45;">${escapeHtml(formatLawReadable(topic.title))}</div>
 
-      <div style="padding:11px 12px;border-radius:14px;background:var(--fire-mist);font-size:12px;font-weight:700;line-height:1.6;white-space:pre-line;">
-        ${escapeHtml(topic.prompt)}
+      <div style="padding:11px 12px;border-radius:14px;background:var(--fire-mist);font-size:12.5px;font-weight:700;line-height:1.65;white-space:pre-line;">
+        ${escapeHtml(formatLawReadable(topic.prompt))}
       </div>
 
-      <div class="card card-amber" style="padding:10px 12px;font-size:12px;font-weight:900;line-height:1.55;">
-        🗣️ ${escapeHtml(topic.skeletonRhyme)}
+      ${animHtml ? `
+        <details class="law-details" open style="background:#F8FAFC;border-color:#CBD5E1;">
+          <summary style="color:var(--fire-navy);">🎬 本題對應互動原理動畫圖解（點擊頁籤切換階段）</summary>
+          <div class="law-details-body">${animHtml}</div>
+        </details>
+      ` : ""}
+
+      <div class="card card-amber" style="padding:10px 12px;font-size:12.5px;font-weight:900;line-height:1.6;">
+        🗣️ ${escapeHtml(formatLawReadable(topic.skeletonRhyme))}
       </div>
 
       <div class="col-sm">
@@ -75,8 +83,8 @@ export function renderEssay(container, ctx) {
           const ok = Boolean(saved.checkedBlocks?.[i]);
           return `
             <button type="button" class="card card-press ${ok ? "card-green" : ""}" style="width:100%;text-align:left;padding:11px 12px;background:${ok ? "#ECFDF5" : "var(--fire-mist)"};" data-action="essay-toggle-block" data-idx="${i}">
-              <div style="font-size:12.5px;font-weight:900;">${ok ? "✅" : "⬜"} ${escapeHtml(b.title)}</div>
-              <div style="font-size:11.5px;margin-top:4px;line-height:1.55;" class="text-muted">${escapeHtml(b.key)}</div>
+              <div style="font-size:13px;font-weight:900;">${ok ? "✅" : "⬜"} ${escapeHtml(formatLawReadable(b.title))}</div>
+              <div style="font-size:12px;margin-top:4px;line-height:1.6;" class="text-muted">${escapeHtml(formatLawReadable(b.key))}</div>
             </button>
           `;
         }).join("")}
@@ -85,7 +93,7 @@ export function renderEssay(container, ctx) {
       ${topic.modelAnswer ? `
         <details class="law-details">
           <summary>📝 展開國考高分格式擬答示範（MOJ 現行法條核實・考場滿分架構）</summary>
-          <div class="law-details-body" style="white-space:pre-line;line-height:1.75;">${escapeHtml(topic.modelAnswer)}</div>
+          <div class="law-details-body" style="white-space:pre-line;line-height:1.8;">${escapeHtml(formatLawReadable(topic.modelAnswer))}</div>
         </details>
       ` : ""}
 
@@ -94,22 +102,15 @@ export function renderEssay(container, ctx) {
           <summary style="color:#1D4ED8;">⚖️ 展開本題對應 MOJ 現行母法原文（共 ${linkedLaws.length} 條）</summary>
           <div class="law-details-body col-sm">
             ${linkedLaws.map((law) => `
-              <div style="background:#fff;border:1px solid #DBEAFE;border-radius:11px;padding:8px 10px;">
+              <div style="background:#fff;border:1px solid #DBEAFE;border-radius:11px;padding:10px 12px;">
                 <div class="row-between" style="gap:6px;">
-                  <strong style="color:var(--fire-navy);">${escapeHtml(law.lawName)} ${escapeHtml(law.articleNo)}</strong>
-                  <span class="pill pill-green" style="font-size:9.5px;">${escapeHtml(law.amendedLabel || law.amendedDate)}</span>
+                  <strong style="color:var(--fire-navy);">${escapeHtml(law.lawName)} ${escapeHtml(formatLawReadable(law.articleNo))}</strong>
+                  <span class="pill pill-green" style="font-size:9.5px;">${escapeHtml(formatLawReadable(law.amendedLabel || law.amendedDate))}</span>
                 </div>
-                <div style="margin-top:4px;font-size:11.5px;line-height:1.6;">${escapeHtml(law.fullText)}</div>
+                <div style="margin-top:6px;font-size:12px;line-height:1.7;">${formatLawParagraphsHtml(law.fullText)}</div>
               </div>
             `).join("")}
           </div>
-        </details>
-      ` : ""}
-
-      ${animHtml ? `
-        <details class="law-details" open style="background:#F8FAFC;border-color:#CBD5E1;">
-          <summary style="color:var(--fire-navy);">🎬 本題對應互動原理動畫圖解（點擊頁籤切換階段）</summary>
-          <div class="law-details-body">${animHtml}</div>
         </details>
       ` : ""}
 

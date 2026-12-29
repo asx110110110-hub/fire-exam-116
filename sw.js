@@ -1,4 +1,4 @@
-const CACHE_NAME = "fire-exam-116-v4.1.0";
+const CACHE_NAME = "fire-exam-116-v4.2.1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const CORE_ASSETS = [
   "./favicon.svg",
   "./src/main.js",
   "./src/core/utils.js",
+  "./src/core/lawFormat.js",
   "./src/core/storage.js",
   "./src/core/scoring.js",
   "./src/core/ai.js",
@@ -38,7 +39,15 @@ const CORE_ASSETS = [
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        CORE_ASSETS.map((asset) =>
+          fetch(new Request(asset, { cache: "reload" }))
+            .then((res) => (res && res.ok ? cache.put(asset, res) : null))
+            .catch(() => null)
+        )
+      )
+    ).then(() => self.skipWaiting())
   );
 });
 
@@ -50,8 +59,8 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-// Network-first with offline cache fallback:
-// Online mobile/tablet PWA users get fresh deployments immediately on load;
+// Network-first with HTTP cache revalidation & offline cache fallback (ignoreSearch):
+// Online mobile/tablet PWA users get 100% consistent fresh modules immediately;
 // offline users fall back seamlessly to the cached bundle.
 self.addEventListener("fetch", (event) => {
   const req = event.request;
@@ -61,7 +70,7 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/api/")) return;
 
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: "no-cache" })
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
@@ -69,6 +78,8 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((cached) => cached || caches.match("./index.html")))
+      .catch(() =>
+        caches.match(req, { ignoreSearch: true }).then((cached) => cached || caches.match("./index.html"))
+      )
   );
 });

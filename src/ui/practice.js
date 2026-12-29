@@ -1,7 +1,8 @@
 import { DIAGNOSTIC_TAGS, FINE_MATCH_PAIRS, SUBJECT_CONFIG } from "../data/config.js";
 import { questionMatchesTag } from "../core/scoring.js";
 import { escapeHtml, formatMMSS, isCorrectAnswer } from "../core/utils.js";
-import { renderFigureHtml, renderQuestionCardHtml } from "./questionCard.js";
+import { formatLawReadable } from "../core/lawFormat.js";
+import { renderFigureHtml, renderQuestionCardHtml } from "./questionCard.js?v=4.2.1";
 
 export function getFilteredPracticeQs(state, runtime, allQuestions) {
   const pr = state.readingSession.practice;
@@ -71,7 +72,7 @@ export function renderPractice(container, ctx) {
           <span class="pill pill-green">${matched.length}/${roundPairs.length} 撲滅</span>
         </div>
         <div style="font-size:11px;color:#CBD5E1;line-height:1.5;">
-          涵蓋消防法（113/11/29）、災害防救法（114/05/28）與緊急醫療救護法（§41–§47）經全國法規資料庫核實之現行罰鍰。每次配對成功 +20 XP！
+          涵蓋消防法（113/11/29）、災害防救法（114/05/28）與緊急醫療救護法（第41～47條）經全國法規資料庫核實之現行罰鍰。每次配對成功 +20 XP！
         </div>
         <div class="row" style="gap:6px;margin-top:4px;">
           <button type="button" class="btn btn-xs ${roundPairs.length === 8 ? "btn-yellow" : "btn-glass"}" data-action="game-restart" data-size="8">🎲 隨機 8 組快刷</button>
@@ -96,7 +97,7 @@ export function renderPractice(container, ctx) {
               const isS = g.matchSelectedAct === p.id;
               return `
                 <button type="button" class="opt-btn ${isM ? "opt-correct" : isS ? "opt-selected" : ""}" style="padding:9px;font-size:11px;${isM ? "opacity:0.45;" : ""}" data-action="game-pick-act" data-id="${p.id}" ${isM ? "disabled" : ""}>
-                  ${escapeHtml(p.act)}
+                  ${escapeHtml(formatLawReadable(p.act))}
                 </button>
               `;
             }).join("")}
@@ -259,13 +260,13 @@ export function renderPractice(container, ctx) {
             🚩 ${ms.flagged[ms.idx] ? "已標記待查" : "標記待查"}
           </button>
         </div>
-        <div style="font-size:14.5px;font-weight:900;line-height:1.6;">${escapeHtml(q.stem)}</div>
+        <div style="font-size:14.5px;font-weight:900;line-height:1.6;">${escapeHtml(formatLawReadable(q.stem))}</div>
         ${renderFigureHtml(q)}
         <div class="col">
           ${["A", "B", "C", "D"].map((o) => `
             <button type="button" class="opt-btn ${chosen === o ? "opt-selected" : ""}" data-action="mock-pick" data-opt="${o}">
               <span class="opt-badge">${o}</span>
-              <span>${escapeHtml(q.options[o])}</span>
+              <span>${escapeHtml(formatLawReadable(q.options[o]))}</span>
             </button>
           `).join("")}
         </div>
@@ -315,7 +316,7 @@ export function renderPractice(container, ctx) {
       <div class="card card-navy row-between" style="padding:10px 13px;">
         <div class="min-w-0">
           <div style="font-size:10px;color:#CBD5E1;font-weight:800;">🎯 ${runtime.tagDrill.kind === "law" ? "母法條文專刷" : "考點弱點專刷"}（共 ${qs.length} 題）</div>
-          <div style="font-size:12.5px;font-weight:900;" class="text-yellow">${escapeHtml(runtime.tagDrill.label)}</div>
+          <div style="font-size:12.5px;font-weight:900;" class="text-yellow">${escapeHtml(formatLawReadable(runtime.tagDrill.label))}</div>
         </div>
         <button type="button" class="btn btn-xs btn-glass shrink-0" data-action="exit-tag-drill">退出專刷</button>
       </div>
@@ -358,7 +359,7 @@ export function renderPractice(container, ctx) {
             <button type="button" class="btn btn-xs shrink-0 ${(pr.tag || "ALL") === "ALL" ? "btn-navy" : "btn-mist"}" data-action="practice-tag" data-tag="ALL">🏷️ 全考點</button>
             ${visibleTags.map((t) => `
               <button type="button" class="btn btn-xs shrink-0 ${pr.tag === t.id ? "btn-red" : "btn-mist"}" data-action="practice-tag" data-tag="${t.id}">
-                ${t.icon} ${escapeHtml(t.label)}
+                ${t.icon} ${escapeHtml(formatLawReadable(t.label))}
               </button>
             `).join("")}
           </div>

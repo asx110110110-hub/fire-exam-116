@@ -126,3 +126,5 @@ export function formatAcceptedAnswers(q) {
   return `(${list.join(" 或 ")} 均給分)`;
 }
 
+export { formatLawParagraphsHtml, formatLawReadable } from "./lawFormat.js";
+

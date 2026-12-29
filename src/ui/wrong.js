@@ -1,4 +1,5 @@
 import { escapeHtml } from "../core/utils.js";
+import { formatLawReadable } from "../core/lawFormat.js";
 
 export function renderWrong(container, ctx) {
   const { state, allQuestions } = ctx;
@@ -35,9 +36,9 @@ export function renderWrong(container, ctx) {
             <span style="font-size:11px;font-weight:900;" class="text-red">🔥 連對進度 ${w.streakToClear || 0}/3 • ${escapeHtml(q.q_id)}</span>
             <button type="button" class="btn btn-xs btn-red" data-action="wrong-practice-one" data-qid="${escapeHtml(id)}">立即重刷 ➔</button>
           </div>
-          <div style="font-size:12.5px;font-weight:900;line-height:1.5;">${escapeHtml(q.stem)}</div>
+          <div style="font-size:12.5px;font-weight:900;line-height:1.5;">${escapeHtml(formatLawReadable(q.stem))}</div>
           <div class="card card-amber" style="padding:8px 10px;font-size:11.5px;font-weight:800;">
-            🗣️ 口訣：${escapeHtml(q.mnemonic?.rhyme || q.card_explanation.one_liner)}
+            🗣️ 口訣：${escapeHtml(formatLawReadable(q.mnemonic?.rhyme || q.card_explanation.one_liner))}
           </div>
           <div class="row wrap" style="gap:5px;">
             ${tags.map((t) => `
@@ -58,10 +59,10 @@ export function renderWrong(container, ctx) {
       ` : state.pocketCards.map((c) => `
         <div class="card card-navy col-sm" style="padding:12px 14px;border-width:1.5px;">
           <div class="row-between">
-            <span style="font-size:11px;font-weight:700;color:#CBD5E1;">${escapeHtml(c.title)}</span>
+            <span style="font-size:11px;font-weight:700;color:#CBD5E1;">${escapeHtml(formatLawReadable(c.title))}</span>
             <button type="button" class="btn btn-xs btn-glass text-yellow" data-action="toggle-pocket" data-qid="${escapeHtml(c.id)}">移除</button>
           </div>
-          <div style="font-size:12.5px;font-weight:900;line-height:1.5;" class="text-yellow">🗣️ ${escapeHtml(c.rhyme)}</div>
+          <div style="font-size:12.5px;font-weight:900;line-height:1.5;" class="text-yellow">🗣️ ${escapeHtml(formatLawReadable(c.rhyme))}</div>
         </div>
       `).join("")}
     </div>

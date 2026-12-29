@@ -1,7 +1,8 @@
 import { escapeHtml } from "../core/utils.js";
+import { formatLawReadable } from "../core/lawFormat.js";
 
 // =========================================================================
-// FireExam 116 v4.0 兩大加權科互動動畫與視覺圖解引擎（純原生 SVG + CSS，0元完全離線）
+// FireExam 116 v4.2 兩大加權科互動動畫與視覺圖解引擎（12 組純原生 SVG + CSS，0元完全離線）
 // =========================================================================
 
 const ANIMATIONS = {
@@ -393,331 +394,480 @@ const ANIMATIONS = {
   },
 
   "anim-hazmat-warehouse": {
-    title: "☣️ 公共危險物品倉庫(§21)・防液堤(§37)・安全距離(§13/§14) 圖解",
+    title: "☣️ 公共危險物品倉庫（第21條）・防液堤（第37條）・安全距離（第13、14條）",
     defaultStep: "warehouse",
     tabs: [
-      { id: "warehouse", label: "🏗️ 室內倉庫(§21)" },
-      { id: "dike", label: "🛢️ 儲槽防液堤(§37)" },
-      { id: "distance", label: "📏 安全距離(§13/14)" }
+      { id: "warehouse", label: "🏗️ 室內倉庫（第21條）" },
+      { id: "dike", label: "🛢️ 儲槽防液堤（第37條）" },
+      { id: "distance", label: "📏 安全距離（第13、14條）" }
     ],
     render(step) {
       if (step === "dike") {
         return {
           svg: `
-            <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg">
-              <rect width="360" height="160" fill="#0F172A"/>
-              <!-- Dike walls -->
-              <path d="M36 96 L52 96 L52 138 L308 138 L308 96 L324 96 L324 148 L36 148 Z" fill="#64748B"/>
+            <svg viewBox="0 0 380 175" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="175" fill="#0F172A"/>
+              <text x="190" y="22" fill="#FACC15" font-size="11.5" font-weight="bold" text-anchor="middle">防液堤容量 ≥ 最大儲槽之 110%（儲槽定義 ＞ 600 公升）</text>
+              <!-- Dike concrete walls -->
+              <path d="M34 102 L52 102 L52 146 L328 146 L328 102 L346 102 L346 158 L34 158 Z" fill="#64748B"/>
               <!-- Liquid spill area -->
-              <rect x="54" y="114" width="252" height="24" fill="rgba(245,158,11,0.35)"/>
-              <!-- Two tanks -->
-              <rect x="86" y="42" width="76" height="96" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2.5" rx="4"/>
-              <text x="124" y="88" fill="#FFF" font-size="11" font-weight="bold" text-anchor="middle">最大儲槽</text>
-              <text x="124" y="104" fill="#FDE047" font-size="10" text-anchor="middle">100% 容量</text>
-              <rect x="198" y="64" width="66" height="74" fill="#0F766E" stroke="#5EEAD4" stroke-width="2" rx="4"/>
-              <text x="231" y="104" fill="#FFF" font-size="10" font-weight="bold" text-anchor="middle">次儲槽</text>
-              <!-- Annotations -->
-              <text x="180" y="24" fill="#FACC15" font-size="11.5" font-weight="bold" text-anchor="middle">防液堤容量 ≥ 最大儲槽之 110%！（儲槽定義 &gt;600L）</text>
-              <text x="336" y="122" fill="#E2E8F0" font-size="9.5" text-anchor="middle">堤高</text>
-              <text x="336" y="134" fill="#FACC15" font-size="9.5" font-weight="bold" text-anchor="middle">≥0.5m</text>
+              <rect x="54" y="122" width="272" height="24" fill="rgba(245,158,11,0.38)"/>
+              <!-- Main tank -->
+              <rect x="82" y="42" width="84" height="104" fill="#1D4ED8" stroke="#93C5FD" stroke-width="2.5" rx="6"/>
+              <ellipse cx="124" cy="42" rx="42" ry="7" fill="#3B82F6" stroke="#93C5FD" stroke-width="2"/>
+              <text x="124" y="90" fill="#FFF" font-size="11.5" font-weight="bold" text-anchor="middle">最大儲槽</text>
+              <text x="124" y="108" fill="#FDE047" font-size="10.5" font-weight="bold" text-anchor="middle">100% 容量</text>
+              <!-- Secondary tank -->
+              <rect x="206" y="68" width="72" height="78" fill="#0F766E" stroke="#5EEAD4" stroke-width="2" rx="6"/>
+              <ellipse cx="242" cy="68" rx="36" ry="6" fill="#14B8A6" stroke="#5EEAD4" stroke-width="1.8"/>
+              <text x="242" y="110" fill="#FFF" font-size="11" font-weight="bold" text-anchor="middle">次儲槽</text>
+              <!-- Dike height label -->
+              <line x1="356" y1="102" x2="356" y2="158" stroke="#FACC15" stroke-width="2"/>
+              <text x="364" y="126" fill="#E2E8F0" font-size="9.5" text-anchor="middle">堤高</text>
+              <text x="362" y="140" fill="#FACC15" font-size="10" font-weight="bold" text-anchor="middle">≥0.5m</text>
+              <text x="190" y="170" fill="#CBD5E1" font-size="9.5" text-anchor="middle">面積上限 8 萬㎡ ｜ 逾 20 萬公秉堤高 ≥ 1m ｜ 排水閥平時關閉</text>
             </svg>`,
-          caption: "【管理辦法§6、§37~38】儲槽＝容量超過 600 公升且不可移動；第四類室外儲槽防液堤容量須達「最大儲槽容量之 110% 以上」、堤高 ≥ 0.5m（儲槽合計逾20萬公秉堤高 ≥ 1m）、面積 ≤ 8 萬㎡、排水閥平時關閉。"
+          caption: "【管理辦法第6、37～38條】儲槽＝容量超過 600 公升且不可移動；第四類室外儲槽防液堤容量須達「最大儲槽容量之 110% 以上」、堤高 ≥ 0.5m（儲槽合計逾 20 萬公秉堤高 ≥ 1m）、面積 ≤ 8 萬㎡、排水閥平時關閉。"
         };
       }
       if (step === "distance") {
         return {
           svg: `
-            <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg">
-              <rect width="360" height="160" fill="#0F172A"/>
-              <rect x="18" y="54" width="68" height="62" fill="#B91C1C" stroke="#FACC15" stroke-width="2" rx="6"/>
-              <text x="52" y="82" fill="#FFF" font-size="10.5" font-weight="bold" text-anchor="middle">公危製造/</text>
-              <text x="52" y="96" fill="#FEF08A" font-size="10.5" font-weight="bold" text-anchor="middle">處理場所</text>
-              <!-- 4 distance bars -->
-              <rect x="102" y="18" width="242" height="22" rx="5" fill="#1E293B" stroke="#EF4444"/>
-              <text x="110" y="33" fill="#FCA5A5" font-size="10.5" font-weight="bold">50m 以上 → 古蹟、歷史建築</text>
-              <rect x="102" y="46" width="206" height="22" rx="5" fill="#1E293B" stroke="#F97316"/>
-              <text x="110" y="61" fill="#FDBA74" font-size="10.5" font-weight="bold">30m 以上 → 收容300人甲乙/20人醫院社福</text>
-              <rect x="102" y="74" width="176" height="22" rx="5" fill="#1E293B" stroke="#FACC15"/>
-              <text x="110" y="89" fill="#FEF08A" font-size="10.5" font-weight="bold">20m 以上 → 加油加氣站・氣體儲槽</text>
-              <rect x="102" y="102" width="144" height="22" rx="5" fill="#1E293B" stroke="#38BDF8"/>
-              <text x="110" y="117" fill="#7DD3FC" font-size="10.5" font-weight="bold">10m 其他｜電線 5m(&gt;35kV)/3m</text>
-              <text x="180" y="148" fill="#34D399" font-size="10.5" font-weight="bold" text-anchor="middle">🧱 設有效擋牆防護距離減半｜§14 保留空地：3m（≥10倍為 5m）</text>
+            <svg viewBox="0 0 380 175" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="175" fill="#0F172A"/>
+              <rect x="16" y="48" width="76" height="74" fill="#B91C1C" stroke="#FACC15" stroke-width="2.2" rx="10"/>
+              <text x="54" y="78" fill="#FFF" font-size="11" font-weight="bold" text-anchor="middle">公危製造</text>
+              <text x="54" y="96" fill="#FEF08A" font-size="11" font-weight="bold" text-anchor="middle">處理場所</text>
+              <!-- 4 clean distance bars -->
+              <rect x="108" y="18" width="256" height="26" rx="7" fill="#1E293B" stroke="#EF4444" stroke-width="1.6"/>
+              <text x="118" y="35" fill="#FCA5A5" font-size="11" font-weight="bold">50m 以上 → 古蹟、歷史建築</text>
+              <rect x="108" y="50" width="228" height="26" rx="7" fill="#1E293B" stroke="#F97316" stroke-width="1.6"/>
+              <text x="118" y="67" fill="#FDBA74" font-size="10.8" font-weight="bold">30m 以上 → 300人甲乙 / 20人醫院</text>
+              <rect x="108" y="82" width="198" height="26" rx="7" fill="#1E293B" stroke="#FACC15" stroke-width="1.6"/>
+              <text x="118" y="99" fill="#FEF08A" font-size="10.8" font-weight="bold">20m 以上 → 加油加氣・氣體儲槽</text>
+              <rect x="108" y="114" width="170" height="26" rx="7" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/>
+              <text x="118" y="131" fill="#7DD3FC" font-size="10.5" font-weight="bold">10m 其他 ｜ 電線 5m / 3m</text>
+              <text x="190" y="162" fill="#34D399" font-size="10.5" font-weight="bold" text-anchor="middle">🧱 設擋牆距離減半 ｜ 第14條保留空地：3m（達 10 倍為 5m）</text>
             </svg>`,
-          caption: "【管理辦法§13 安全距離 & §14 保留空地】安全距離口訣「50古蹟、30收容、20加油儲槽、10其他、電線5/3」，設擋牆得減半；保留空地未達 10 倍 3m、達 10 倍 5m（高閃火點<100℃ 仍 3m）。"
+          caption: "【管理辦法第13條安全距離 & 第14條保留空地】安全距離口訣「50古蹟、30收容、20加油儲槽、10其他、電線5/3」，設有效擋牆得減半；保留空地未達 10 倍 3m、達 10 倍 5m（高閃火點 <100℃ 仍 3m）。"
         };
       }
       return {
         svg: `
-          <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg">
-            <rect width="360" height="160" fill="#0F172A"/>
+          <svg viewBox="0 0 380 175" xmlns="http://www.w3.org/2000/svg">
+            <rect width="380" height="175" fill="#0F172A"/>
             <!-- Light roof blowing up for pressure relief -->
-            <polygon points="80,58 180,22 280,58" fill="#334155" stroke="#FACC15" stroke-width="2.5"/>
-            <path class="svg-rise" d="M180 42 L180 12" stroke="#FACC15" stroke-width="3"/>
-            <text x="180" y="14" fill="#FDE047" font-size="10" font-weight="bold" text-anchor="middle">輕質不燃屋頂（向上洩壓・禁設天花板！）</text>
-            <!-- Single-story walls -->
-            <rect x="86" y="58" width="188" height="74" fill="#1E293B" stroke="#F87171" stroke-width="3"/>
-            <text x="180" y="88" fill="#FFF" font-size="12" font-weight="bold" text-anchor="middle">獨立專用一層建築</text>
-            <text x="180" y="108" fill="#FCA5A5" font-size="11" font-weight="bold" text-anchor="middle">樓地板面積 ≤ 1,000 ㎡</text>
+            <polygon points="84,64 190,26 296,64" fill="#334155" stroke="#FACC15" stroke-width="2.5"/>
+            <path class="svg-rise" d="M190 46 L190 14" stroke="#FACC15" stroke-width="3.5"/>
+            <text x="190" y="16" fill="#FDE047" font-size="10.5" font-weight="bold" text-anchor="middle">輕質不燃屋頂（向上洩壓・禁設天花板！）</text>
+            <!-- Single-story warehouse -->
+            <rect x="90" y="64" width="200" height="78" fill="#1E293B" stroke="#F87171" stroke-width="3" rx="3"/>
+            <text x="190" y="96" fill="#FFF" font-size="12.5" font-weight="bold" text-anchor="middle">獨立專用一層建築</text>
+            <text x="190" y="118" fill="#FCA5A5" font-size="11.5" font-weight="bold" text-anchor="middle">樓地板面積 ≤ 1,000 ㎡</text>
             <!-- Height dimension -->
-            <line x1="292" y1="58" x2="292" y2="132" stroke="#38BDF8" stroke-width="2"/>
-            <text x="325" y="98" fill="#38BDF8" font-size="11" font-weight="bold" text-anchor="middle">高 ≤ 6m</text>
+            <line x1="308" y1="64" x2="308" y2="142" stroke="#38BDF8" stroke-width="2.2"/>
+            <line x1="302" y1="64" x2="314" y2="64" stroke="#38BDF8" stroke-width="2"/>
+            <line x1="302" y1="142" x2="314" y2="142" stroke="#38BDF8" stroke-width="2"/>
+            <text x="342" y="106" fill="#38BDF8" font-size="11.5" font-weight="bold" text-anchor="middle">高 ≤ 6m</text>
             <!-- Open space -->
-            <line x1="22" y1="132" x2="84" y2="132" stroke="#34D399" stroke-width="3"/>
-            <text x="52" y="148" fill="#34D399" font-size="9.5" font-weight="bold" text-anchor="middle">保留空地</text>
-            <text x="210" y="148" fill="#CBD5E1" font-size="9.5" text-anchor="middle">牆壁・柱・地板：防火構造｜樑：不燃材料</text>
+            <line x1="20" y1="142" x2="88" y2="142" stroke="#34D399" stroke-width="3.5"/>
+            <text x="54" y="160" fill="#34D399" font-size="10" font-weight="bold" text-anchor="middle">保留空地</text>
+            <text x="225" y="160" fill="#CBD5E1" font-size="10" text-anchor="middle">牆壁・柱・地板：防火構造 ｜ 樑：不燃材料</text>
           </svg>`,
-        caption: "【管理辦法§21 室內儲存倉庫鐵律】年年必考 5 個數字與構造：①獨立專用「一層」；②簷高/高度 ≤ 6m（常騙 7m！）；③單庫 ≤ 1,000㎡；④輕質不燃屋頂；⑤「不得設置天花板」！"
+        caption: "【管理辦法第21條室內儲存倉庫鐵律】年年必考 5 個數字與構造：①獨立專用「一層」；②簷高/高度 ≤ 6m（常騙 7m！）；③單庫 ≤ 1,000㎡；④輕質不燃屋頂；⑤「不得設置天花板」！"
       };
     }
   },
 
   "anim-lpg-cascade": {
-    title: "🔥 管理辦法 §73-1：LPG 容器串接四級距門檻（上限 1,000kg）",
+    title: "🔥 管理辦法第73-1條：液化石油氣（LPG）串接四級距圖解（上限 1,000kg）",
     defaultStep: "t300",
     tabs: [
-      { id: "t80", label: "80–120kg" },
-      { id: "t120", label: ">120–300kg" },
-      { id: "t300", label: ">300–600kg" },
-      { id: "t600", label: "600–1000kg" }
+      { id: "t80", label: "① 80–120kg" },
+      { id: "t120", label: "② 120–300kg" },
+      { id: "t300", label: "③ 300–600kg" },
+      { id: "t600", label: "④ 600–1000kg" }
     ],
     render(step) {
-      const level = { t80: 1, t120: 2, t300: 3, t600: 4 }[step] || 3;
-      const items = [
-        { lv: 1, y: 20, label: "① 80–120kg：室外(或通風＋漏氣警報)・嚴禁煙火・≤40℃・直立固定・軟管≤1.8m" },
-        { lv: 2, y: 52, label: "② >120–300kg：＋ 容器距離用火設備 ≥ 2 公尺" },
-        { lv: 3, y: 84, label: "③ >300–600kg：＋ 自動緊急遮斷・圍牆柵欄＋輕質不燃頂棚(≥2.5m)・聯絡人板" },
-        { lv: 4, y: 116, label: "④ 600–1,000kg：＋ 第1類保護物 16.97m / 第2類 11.31m（總量絕不逾 1,000kg！）" }
-      ];
+      const cfg = {
+        t80: {
+          lv: 1,
+          cylCount: 1,
+          badge: "第 1 級：80 ～ 120 公斤",
+          rule1: "室外放置（室內須通風＋氣體漏氣警報器）",
+          rule2: "嚴禁煙火・室溫 ≤ 40℃・直立固定・軟管 ≤ 1.8m"
+        },
+        t120: {
+          lv: 2,
+          cylCount: 2,
+          badge: "第 2 級：超過 120 ～ 300 公斤（累加第 1 級）",
+          rule1: "新增：容器與用火設備保持 2 公尺以上安全距離",
+          rule2: "含第 1 級全部規定（直立固定・軟管 ≤ 1.8m・≤ 40℃）"
+        },
+        t300: {
+          lv: 3,
+          cylCount: 3,
+          badge: "第 3 級：超過 300 ～ 600 公斤（累加前 2 級）",
+          rule1: "新增：自動緊急遮斷裝置 ＋ 圍牆/柵欄 ＋ 聯絡人標示板",
+          rule2: "新增：輕質不燃防雨頂棚（高度 ≥ 2.5 公尺）"
+        },
+        t600: {
+          lv: 4,
+          cylCount: 4,
+          badge: "第 4 級：超過 600 ～ 1,000 公斤（最高上限！）",
+          rule1: "新增：距第一類保護物 16.97m / 第二類保護物 11.31m",
+          rule2: "硬上限：總串接使用量絕對不可超過 1,000 公斤！"
+        }
+      }[step] || { lv: 3, cylCount: 3, badge: "第 3 級", rule1: "", rule2: "" };
+
+      const cylPositions = [58, 92, 126, 160].slice(0, cfg.cylCount);
+      const cylSvg = cylPositions.map((cx) => `
+        <rect x="${cx - 12}" y="62" width="24" height="44" rx="8" fill="#475569" stroke="#CBD5E1" stroke-width="2"/>
+        <rect x="${cx - 6}" y="54" width="12" height="9" rx="2" fill="#94A3B8"/>
+        <rect x="${cx - 10}" y="78" width="20" height="8" fill="#EF4444"/>
+        <text x="${cx}" y="85" fill="#FFF" font-size="6.5" font-weight="bold" text-anchor="middle">LPG</text>
+      `).join("");
+
       return {
         svg: `
-          <svg viewBox="0 0 360 156" xmlns="http://www.w3.org/2000/svg">
-            <rect width="360" height="156" fill="#0F172A"/>
-            ${items.map((it) => {
-              const on = it.lv <= level;
-              return `
-                <rect x="12" y="${it.y}" width="336" height="26" rx="7" fill="${on ? (it.lv === level ? "#B91C1C" : "#1E3A5F") : "#1E293B"}" stroke="${on ? "#FACC15" : "#475569"}" stroke-width="${it.lv === level ? 2 : 1}"/>
-                <text x="20" y="${it.y + 17}" fill="${on ? "#FEF08A" : "#64748B"}" font-size="9.5" font-weight="bold">${escapeHtml(it.label)}</text>
-              `;
-            }).join("")}
+          <svg viewBox="0 0 380 190" xmlns="http://www.w3.org/2000/svg">
+            <rect width="380" height="190" fill="#0F172A"/>
+            <!-- Top header badge -->
+            <rect x="16" y="10" width="348" height="24" rx="12" fill="#7F1D1D" stroke="#FACC15" stroke-width="1.5"/>
+            <text x="190" y="26" fill="#FEF08A" font-size="11.2" font-weight="bold" text-anchor="middle">${escapeHtml(cfg.badge)}</text>
+
+            <!-- Illustrated LPG station -->
+            <rect x="24" y="42" width="176" height="72" rx="10" fill="#1E293B" stroke="${cfg.lv >= 3 ? "#FACC15" : "#475569"}" stroke-width="${cfg.lv >= 3 ? 2 : 1.5}" stroke-dasharray="${cfg.lv >= 3 ? "none" : "5 3"}"/>
+            ${cfg.lv >= 3 ? `<path d="M22 44 L112 34 L202 44" fill="none" stroke="#38BDF8" stroke-width="3"/><text x="160" y="54" fill="#7DD3FC" font-size="8.5" font-weight="bold">頂棚 ≥2.5m</text>` : ""}
+            ${cylSvg}
+            ${cfg.lv >= 3 ? `<circle class="svg-pulse" cx="182" cy="70" r="8" fill="#EF4444" stroke="#FEF08A" stroke-width="1.5"/><text x="182" y="73" fill="#FFF" font-size="7.5" font-weight="bold" text-anchor="middle">遮</text>` : ""}
+
+            <!-- Right visual safety indicator -->
+            <rect x="214" y="42" width="150" height="72" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+            ${cfg.lv === 1 ? `
+              <text x="289" y="65" fill="#7DD3FC" font-size="11" font-weight="bold" text-anchor="middle">🔔 基礎安全配備</text>
+              <text x="289" y="84" fill="#E2E8F0" font-size="10" text-anchor="middle">氣體漏氣警報器</text>
+              <text x="289" y="101" fill="#FDE047" font-size="10" font-weight="bold" text-anchor="middle">軟管 ≤ 1.8m・≤ 40℃</text>
+            ` : cfg.lv === 2 ? `
+              <path class="svg-flow" d="M226 78 L314 78" stroke="#FACC15" stroke-width="3"/>
+              <path class="svg-flame" d="M328 96 Q336 68 344 78 Q350 66 354 96 Z" fill="#F97316"/>
+              <text x="272" y="66" fill="#FEF08A" font-size="11.5" font-weight="bold" text-anchor="middle">距火源 ≥ 2m</text>
+              <text x="272" y="98" fill="#CBD5E1" font-size="9.5" text-anchor="middle">隔離用火設備</text>
+            ` : cfg.lv === 3 ? `
+              <text x="289" y="62" fill="#FEF08A" font-size="11" font-weight="bold" text-anchor="middle">🛑 超過 300kg 必裝</text>
+              <text x="289" y="81" fill="#FCA5A5" font-size="10.5" font-weight="bold" text-anchor="middle">自動緊急遮斷裝置</text>
+              <text x="289" y="99" fill="#7DD3FC" font-size="9.5" text-anchor="middle">圍牆＋頂棚≥2.5m＋標示板</text>
+            ` : `
+              <text x="289" y="62" fill="#FCA5A5" font-size="11" font-weight="bold" text-anchor="middle">📏 保護物安全距離</text>
+              <text x="289" y="82" fill="#FEF08A" font-size="10.5" font-weight="bold" text-anchor="middle">第一類：16.97 公尺</text>
+              <text x="289" y="100" fill="#7DD3FC" font-size="10.5" font-weight="bold" text-anchor="middle">第二類：11.31 公尺</text>
+            `}
+
+            <!-- Clean bottom requirement box -->
+            <rect x="16" y="124" width="348" height="54" rx="10" fill="#1E3A5F" stroke="#60A5FA" stroke-width="1.4"/>
+            <text x="28" y="146" fill="#FEF08A" font-size="10.8" font-weight="bold">✅ ${escapeHtml(cfg.rule1)}</text>
+            <text x="28" y="166" fill="#E2E8F0" font-size="10">${escapeHtml(cfg.rule2)}</text>
           </svg>`,
-        caption: "【MOJ 核實 §73-1 重點】點選上方級距可見「向上累加」要求！特別注意兩大考場陷阱：①「自動緊急遮斷裝置」是超過 300kg 才強制（80kg 是氣體漏氣警報器）；②總串接使用量上限為「1,000 公斤」；另 §73-2 新建建築物 LPG 容器應置室外（≤10kg 除外）。"
+        caption: "【MOJ 核實管理辦法第73-1條】點選上方級距看配備累加！兩大考場必考陷阱：①「自動緊急遮斷裝置」是超過 300kg 才強制（80kg 是漏氣警報器）；②總串接上限為「1,000 公斤」；另第73-2條新建建築物 LPG 容器應置室外（10kg 以下除外）。"
       };
     }
   },
 
   "anim-fire-law-fines": {
-    title: "💰 113/11/29 消防法天價罰則階梯＆營業直罰對照圖",
+    title: "💰 113 年消防法最新罰則階梯＆營業場所直罰圖解",
     defaultStep: "info",
     tabs: [
-      { id: "info", label: "🏭 §43-1 工廠資訊權" },
-      { id: "biz", label: "🏪 §37/§40 營業vs非營業" },
-      { id: "hazmat", label: "☣️ §42/§35-1 公危石化" }
+      { id: "info", label: "🏭 工廠資訊權（第43-1條）" },
+      { id: "biz", label: "🏪 營業 vs 非營業（第37、40條）" },
+      { id: "hazmat", label: "☣️ 公危與石化廠（第42、35-1條）" }
     ],
     render(step) {
       if (step === "biz") {
         return {
           svg: `
-            <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
-              <rect width="360" height="155" fill="#0F172A"/>
-              <rect x="14" y="16" width="160" height="122" rx="10" fill="#7F1D1D" stroke="#FACC15" stroke-width="2"/>
-              <text x="94" y="38" fill="#FEF08A" font-size="11.5" font-weight="bold" text-anchor="middle">🏪 供營業使用場所</text>
-              <text x="94" y="60" fill="#FFF" font-size="10.5" font-weight="bold" text-anchor="middle">不先勸導・逕行開罰！</text>
-              <text x="94" y="84" fill="#FCA5A5" font-size="10" text-anchor="middle">§37① 設備/住警器/防焰</text>
-              <text x="94" y="100" fill="#FEF08A" font-size="12" font-weight="bold" text-anchor="middle">2萬～30萬元</text>
-              <text x="94" y="122" fill="#FCA5A5" font-size="9.5" text-anchor="middle">§40①② 防火管理(得勒令停工)</text>
+            <svg viewBox="0 0 380 175" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="175" fill="#0F172A"/>
+              <!-- Left: Business Direct Fine -->
+              <rect x="14" y="14" width="170" height="148" rx="12" fill="#7F1D1D" stroke="#FACC15" stroke-width="2"/>
+              <text x="99" y="38" fill="#FEF08A" font-size="12.5" font-weight="bold" text-anchor="middle">🏪 供營業使用場所</text>
+              <rect x="30" y="48" width="138" height="22" rx="11" fill="#DC2626"/>
+              <text x="99" y="63" fill="#FFF" font-size="10.5" font-weight="bold" text-anchor="middle">不先勸導・直接開罰！</text>
+              <text x="99" y="92" fill="#FECACA" font-size="10.5" text-anchor="middle">第 37 條 設備／住警器／防焰</text>
+              <text x="99" y="112" fill="#FEF08A" font-size="14" font-weight="bold" text-anchor="middle">2 萬 ～ 30 萬元</text>
+              <text x="99" y="136" fill="#FCA5A5" font-size="10" text-anchor="middle">第 40 條 防火管理</text>
+              <text x="99" y="151" fill="#FDE68A" font-size="9.8" font-weight="bold" text-anchor="middle">重大損害之虞得勒令停工</text>
 
-              <rect x="186" y="16" width="160" height="122" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
-              <text x="266" y="38" fill="#7DD3FC" font-size="11.5" font-weight="bold" text-anchor="middle">🏠 非營業／程序違規</text>
-              <text x="266" y="60" fill="#FFF" font-size="10.5" font-weight="bold" text-anchor="middle">先通知限改・未改再開罰</text>
-              <text x="266" y="84" fill="#CBD5E1" font-size="10" text-anchor="middle">§37② 設備/防焰未改：</text>
-              <text x="266" y="99" fill="#38BDF8" font-size="11" font-weight="bold" text-anchor="middle">2萬～30萬元</text>
-              <text x="266" y="118" fill="#FDE047" font-size="9.5" font-weight="bold" text-anchor="middle">⚠️ §40③ 非營業防火管理/未備查：</text>
-              <text x="266" y="132" fill="#FACC15" font-size="11" font-weight="bold" text-anchor="middle">僅 2萬～10萬元！(必考差)</text>
+              <!-- Right: Non-Business Notice First -->
+              <rect x="196" y="14" width="170" height="148" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>
+              <text x="281" y="38" fill="#7DD3FC" font-size="12.5" font-weight="bold" text-anchor="middle">🏠 非營業／程序違規</text>
+              <rect x="212" y="48" width="138" height="22" rx="11" fill="#0369A1"/>
+              <text x="281" y="63" fill="#FFF" font-size="10.5" font-weight="bold" text-anchor="middle">先通知限改・未改才罰</text>
+              <text x="281" y="92" fill="#CBD5E1" font-size="10.5" text-anchor="middle">第 37 條 設備／防焰未改</text>
+              <text x="281" y="110" fill="#38BDF8" font-size="12.5" font-weight="bold" text-anchor="middle">2 萬 ～ 30 萬元</text>
+              <text x="281" y="134" fill="#FDE047" font-size="10" font-weight="bold" text-anchor="middle">⚠️ 第 40 條第 3 項 非營業防火管理</text>
+              <text x="281" y="152" fill="#FACC15" font-size="12.5" font-weight="bold" text-anchor="middle">僅 2 萬 ～ 10 萬元！</text>
             </svg>`,
-          caption: "【超高頻陷阱對比】§37 非營業限改未改是「2–30萬」，但 §40③ 非營業防火管理、未15日內報備查、防災中心服勤違規限改未改是「2–10萬」！且 §40① 有重大損害之虞得「勒令停工」。"
+          caption: "【超高頻陷阱對比】第37條非營業限改未改是「2～30萬」，但第40條第3項非營業防火管理、未於 15 日內報備查、防災中心服勤違規限改未改是「2～10萬」！且第40條第1項有重大損害之虞得「勒令停工」。"
         };
       }
       if (step === "hazmat") {
         return {
           svg: `
-            <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
-              <rect width="360" height="155" fill="#0F172A"/>
-              <rect x="16" y="16" width="328" height="36" rx="8" fill="#991B1B" stroke="#FACC15" stroke-width="2"/>
-              <text x="26" y="39" fill="#FEF08A" font-size="11" font-weight="bold">§42② 位置・構造・設備不符標準 → 處管理權人 2萬～150萬</text>
-              <rect x="16" y="60" width="328" height="36" rx="8" fill="#1E3A5F" stroke="#38BDF8"/>
-              <text x="26" y="83" fill="#E0F2FE" font-size="10.5" font-weight="bold">§42① 儲存處理搬運安全管理 / §42④⑤ 30倍防災計畫 → 2萬～30萬</text>
-              <rect x="16" y="104" width="328" height="36" rx="8" fill="#3B0764" stroke="#C084FC"/>
-              <text x="26" y="127" fill="#F3E8FF" font-size="10.5" font-weight="bold">§35-1 石化/3000倍未通報 10–50萬｜拒進入 2–10萬（非§43-1！）</text>
+            <svg viewBox="0 0 380 175" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="175" fill="#0F172A"/>
+              <!-- Tier 1 -->
+              <rect x="16" y="16" width="348" height="44" rx="10" fill="#991B1B" stroke="#FACC15" stroke-width="2"/>
+              <text x="28" y="34" fill="#FEF08A" font-size="11.5" font-weight="bold">消防法第 42 條第 2 項（重罰構造設備）</text>
+              <text x="28" y="51" fill="#FFF" font-size="10.5">位置・構造・設備不符標準 → 處管理權人 2 萬 ～ 150 萬元</text>
+              <!-- Tier 2 -->
+              <rect x="16" y="68" width="348" height="44" rx="10" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.6"/>
+              <text x="28" y="86" fill="#7DD3FC" font-size="11.5" font-weight="bold">消防法第 42 條第 1、4、5 項（管理與計畫）</text>
+              <text x="28" y="103" fill="#E0F2FE" font-size="10.5">儲存搬運安全管理 / 30 倍保安監督＆防災計畫 → 2 萬 ～ 30 萬元</text>
+              <!-- Tier 3 -->
+              <rect x="16" y="120" width="348" height="44" rx="10" fill="#3B0764" stroke="#C084FC" stroke-width="1.6"/>
+              <text x="28" y="138" fill="#E9D5FF" font-size="11.5" font-weight="bold">消防法第 35-1 條（石化／3,000 倍廠區專條）</text>
+              <text x="28" y="155" fill="#F3E8FF" font-size="10.5">未即時通報 10 ～ 50 萬 ｜ 規避妨礙進入 2 ～ 10 萬（非第 43-1 條）</text>
             </svg>`,
-          caption: "【MOJ 精準項次拆分】§42 不可混記！構造設備(§42②)是 2–150萬；安全管理(§42①)與 30 倍防災計畫(§42④⑤)是 2–30萬；石化/3000倍廠區(§19-1)罰則獨立規定在 §35-1！"
+          caption: "【MOJ 精準項次拆分】第42條不可混記！構造設備（第42條第2項）是 2～150 萬；安全管理（第1項）與 30 倍防災計畫（第4、5項）是 2～30 萬；石化/3,000倍廠區（第19-1條）罰則獨立規定在第35-1條！"
         };
       }
       return {
         svg: `
-          <svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg">
-            <rect width="360" height="160" fill="#0F172A"/>
-            <!-- 4 ascending bars -->
-            <rect x="24" y="102" width="66" height="40" rx="5" fill="#0284C7"/>
-            <text x="57" y="96" fill="#7DD3FC" font-size="10" font-weight="bold" text-anchor="middle">2–150萬</text>
-            <text x="57" y="124" fill="#FFF" font-size="9.5" font-weight="bold" text-anchor="middle">§43-1④</text>
-            <text x="57" y="136" fill="#E0F2FE" font-size="8.5" text-anchor="middle">危害標示板</text>
+          <svg viewBox="0 0 380 192" xmlns="http://www.w3.org/2000/svg">
+            <rect width="380" height="192" fill="#0F172A"/>
+            <text x="190" y="20" fill="#FACC15" font-size="11" font-weight="bold" text-anchor="middle">消防法第 43-1 條：工廠救災資訊權四階罰鍰（處管理權人）</text>
+            <!-- 4 clean ascending bars -->
+            <rect x="20" y="130" width="76" height="46" rx="8" fill="#0284C7"/>
+            <text x="58" y="122" fill="#7DD3FC" font-size="11" font-weight="bold" text-anchor="middle">2～150萬</text>
+            <text x="58" y="150" fill="#FFF" font-size="10.5" font-weight="bold" text-anchor="middle">第 4 項</text>
+            <text x="58" y="166" fill="#E0F2FE" font-size="9.5" text-anchor="middle">未設標示板</text>
 
-            <rect x="106" y="78" width="66" height="64" rx="5" fill="#D97706"/>
-            <text x="139" y="72" fill="#FDE68A" font-size="10" font-weight="bold" text-anchor="middle">5–300萬</text>
-            <text x="139" y="108" fill="#FFF" font-size="9.5" font-weight="bold" text-anchor="middle">§43-1①</text>
-            <text x="139" y="122" fill="#FEF3C7" font-size="8.5" text-anchor="middle">未給配置圖</text>
+            <rect x="108" y="104" width="76" height="72" rx="8" fill="#D97706"/>
+            <text x="146" y="96" fill="#FDE68A" font-size="11" font-weight="bold" text-anchor="middle">5～300萬</text>
+            <text x="146" y="136" fill="#FFF" font-size="10.5" font-weight="bold" text-anchor="middle">第 1 項</text>
+            <text x="146" y="154" fill="#FEF3C7" font-size="9.5" text-anchor="middle">未給配置圖</text>
 
-            <rect x="188" y="52" width="66" height="90" rx="5" fill="#EA580C"/>
-            <text x="221" y="46" fill="#FDBA74" font-size="10" font-weight="bold" text-anchor="middle">10–500萬</text>
-            <text x="221" y="96" fill="#FFF" font-size="9.5" font-weight="bold" text-anchor="middle">§43-1②</text>
-            <text x="221" y="110" fill="#FFEDD5" font-size="8.5" text-anchor="middle">未給化品圖</text>
+            <rect x="196" y="78" width="76" height="98" rx="8" fill="#EA580C"/>
+            <text x="234" y="70" fill="#FDBA74" font-size="11" font-weight="bold" text-anchor="middle">10～500萬</text>
+            <text x="234" y="124" fill="#FFF" font-size="10.5" font-weight="bold" text-anchor="middle">第 2 項</text>
+            <text x="234" y="142" fill="#FFEDD5" font-size="9.5" text-anchor="middle">未給化品圖</text>
 
-            <rect x="270" y="24" width="66" height="118" rx="5" fill="#DC2626" stroke="#FACC15" stroke-width="2"/>
-            <text x="303" y="18" fill="#FACC15" font-size="10.5" font-weight="bold" text-anchor="middle">50–1000萬</text>
-            <text x="303" y="80" fill="#FFF" font-size="9.5" font-weight="bold" text-anchor="middle">§43-1③</text>
-            <text x="303" y="94" fill="#FEF08A" font-size="8.5" text-anchor="middle">未派專人</text>
-            <text x="303" y="108" fill="#FEE2E2" font-size="8" text-anchor="middle">(無化品5-300)</text>
+            <rect class="svg-pulse" x="284" y="50" width="76" height="126" rx="8" fill="#DC2626" stroke="#FACC15" stroke-width="2"/>
+            <text x="322" y="42" fill="#FACC15" font-size="11" font-weight="bold" text-anchor="middle">50～1000萬</text>
+            <text x="322" y="104" fill="#FFF" font-size="10.5" font-weight="bold" text-anchor="middle">第 3 項</text>
+            <text x="322" y="122" fill="#FEF08A" font-size="9.5" font-weight="bold" text-anchor="middle">未派專人</text>
+            <text x="322" y="138" fill="#FEE2E2" font-size="8.5" text-anchor="middle">無化品 5-300</text>
           </svg>`,
-        caption: "【明揚大火修法 S 級必考】口訣「板 2-150、圖 5-300、化 10-500、人 50-1000」；處罰對象均為「管理權人」，其中 §43-1④ 危害風險標示板平時未設即開罰，不須等火災發生！"
+        caption: "【明揚大火修法 S 級必考】口訣「板 2-150、圖 5-300、化 10-500、人 50-1000」；處罰對象均為「管理權人」，其中第43-1條第4項危害風險標示板平時未設即開罰，不須等火災發生！"
       };
     }
   },
 
   "anim-ems-system": {
-    title: "🚑 緊急醫療救護法流程・114 EMT新制・§41–§52 罰則階梯",
+    title: "🚑 緊急醫療救護法：救護全流程・114 EMT 新制・衛生機關罰則圖解",
     defaultStep: "flow",
     tabs: [
       { id: "flow", label: "🚨 救護全流程" },
-      { id: "emt", label: "🩺 114 EMT新制" },
-      { id: "fines", label: "💰 §41–§52罰則" }
+      { id: "emt", label: "🩺 114 EMT 三級新制" },
+      { id: "fines", label: "💰 罰則 5 階速查" }
     ],
     render(step) {
       if (step === "emt") {
         return {
           svg: `
-            <svg viewBox="0 0 360 158" xmlns="http://www.w3.org/2000/svg">
-              <rect width="360" height="158" fill="#0F172A"/>
-              <rect x="12" y="14" width="108" height="130" rx="10" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
-              <text x="66" y="34" fill="#6EE7B7" font-size="11" font-weight="bold" text-anchor="middle">EMT-1 (§13)</text>
-              <text x="66" y="50" fill="#FEF08A" font-size="9.5" font-weight="bold" text-anchor="middle">3年複訓 24hr</text>
-              <text x="66" y="70" fill="#FFF" font-size="9" text-anchor="middle">CPR / AED / 給氧</text>
-              <text x="66" y="86" fill="#FDE047" font-size="9" font-weight="bold" text-anchor="middle">🆕 抽吸分泌物</text>
-              <text x="66" y="102" fill="#FDE047" font-size="9" font-weight="bold" text-anchor="middle">🆕 12導程心電圖</text>
-              <text x="66" y="118" fill="#FDE047" font-size="9" font-weight="bold" text-anchor="middle">🆕 血糖/口服糖</text>
+            <svg viewBox="0 0 380 182" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="182" fill="#0F172A"/>
+              <text x="190" y="19" fill="#6EE7B7" font-size="11.2" font-weight="bold" text-anchor="middle">114/01/01 施行：救護技術員（EMT）三級業務與複訓</text>
+              <!-- EMT-1 -->
+              <rect x="14" y="28" width="112" height="140" rx="12" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
+              <text x="70" y="49" fill="#6EE7B7" font-size="12" font-weight="bold" text-anchor="middle">EMT-1</text>
+              <text x="70" y="64" fill="#A7F3D0" font-size="9.5" text-anchor="middle">第 13 條・初級</text>
+              <rect x="24" y="72" width="92" height="20" rx="10" fill="#047857"/>
+              <text x="70" y="85" fill="#FEF08A" font-size="9.5" font-weight="bold" text-anchor="middle">3 年複訓 24 hr</text>
+              <text x="70" y="108" fill="#FFF" font-size="9.5" text-anchor="middle">CPR・AED・給氧</text>
+              <text x="70" y="126" fill="#FDE047" font-size="9.5" font-weight="bold" text-anchor="middle">🆕 抽吸分泌物</text>
+              <text x="70" y="143" fill="#FDE047" font-size="9.5" font-weight="bold" text-anchor="middle">🆕 12 導程心電圖</text>
+              <text x="70" y="159" fill="#FDE047" font-size="9.5" font-weight="bold" text-anchor="middle">🆕 測血糖/口服糖</text>
 
-              <rect x="126" y="14" width="108" height="130" rx="10" fill="#78350F" stroke="#FACC15" stroke-width="2"/>
-              <text x="180" y="34" fill="#FDE68A" font-size="11" font-weight="bold" text-anchor="middle">EMT-2 (§14)</text>
-              <text x="180" y="50" fill="#FEF08A" font-size="9.5" font-weight="bold" text-anchor="middle">3年複訓 72hr</text>
-              <text x="180" y="70" fill="#FFF" font-size="9" text-anchor="middle">含 EMT-1 全項</text>
-              <text x="180" y="86" fill="#FFF" font-size="9" text-anchor="middle">周邊靜脈輸液</text>
-              <text x="180" y="102" fill="#FFF" font-size="9" text-anchor="middle">LMA 聲門上呼吸道</text>
-              <text x="180" y="118" fill="#FDE047" font-size="9" font-weight="bold" text-anchor="middle">EpiPen/NTG/EtCO₂</text>
+              <!-- EMT-2 -->
+              <rect x="134" y="28" width="112" height="140" rx="12" fill="#78350F" stroke="#FACC15" stroke-width="2"/>
+              <text x="190" y="49" fill="#FDE68A" font-size="12" font-weight="bold" text-anchor="middle">EMT-2</text>
+              <text x="190" y="64" fill="#FDE68A" font-size="9.5" text-anchor="middle">第 14 條・中級</text>
+              <rect x="144" y="72" width="92" height="20" rx="10" fill="#B45309"/>
+              <text x="190" y="85" fill="#FEF08A" font-size="9.5" font-weight="bold" text-anchor="middle">3 年複訓 72 hr</text>
+              <text x="190" y="108" fill="#FFF" font-size="9.5" text-anchor="middle">含 EMT-1 全項</text>
+              <text x="190" y="126" fill="#FFF" font-size="9.5" text-anchor="middle">周邊靜脈輸液</text>
+              <text x="190" y="143" fill="#FFF" font-size="9.5" text-anchor="middle">LMA 聲門上呼吸道</text>
+              <text x="190" y="159" fill="#FDE047" font-size="9.5" font-weight="bold" text-anchor="middle">EpiPen・NTG・EtCO₂</text>
 
-              <rect x="240" y="14" width="108" height="130" rx="10" fill="#7F1D1D" stroke="#F87171" stroke-width="2"/>
-              <text x="294" y="34" fill="#FCA5A5" font-size="11" font-weight="bold" text-anchor="middle">EMT-P (§15)</text>
-              <text x="294" y="50" fill="#FEF08A" font-size="9.5" font-weight="bold" text-anchor="middle">3年複訓 96hr</text>
-              <text x="294" y="70" fill="#FFF" font-size="9" text-anchor="middle">依預立醫療流程</text>
-              <text x="294" y="86" fill="#FFF" font-size="9" text-anchor="middle">氣管插管/給藥</text>
-              <text x="294" y="102" fill="#FFF" font-size="9" text-anchor="middle">手動電擊/節律器</text>
-              <text x="294" y="118" fill="#FDE047" font-size="9" font-weight="bold" text-anchor="middle">指導醫師核簽!</text>
+              <!-- EMT-P -->
+              <rect x="254" y="28" width="112" height="140" rx="12" fill="#7F1D1D" stroke="#F87171" stroke-width="2"/>
+              <text x="310" y="49" fill="#FCA5A5" font-size="12" font-weight="bold" text-anchor="middle">EMT-P</text>
+              <text x="310" y="64" fill="#FECACA" font-size="9.5" text-anchor="middle">第 15 條・高級</text>
+              <rect x="264" y="72" width="92" height="20" rx="10" fill="#B91C1C"/>
+              <text x="310" y="85" fill="#FEF08A" font-size="9.5" font-weight="bold" text-anchor="middle">3 年複訓 96 hr</text>
+              <text x="310" y="108" fill="#FFF" font-size="9.5" text-anchor="middle">依預立醫療流程</text>
+              <text x="310" y="126" fill="#FFF" font-size="9.5" text-anchor="middle">氣管插管・給藥</text>
+              <text x="310" y="143" fill="#FFF" font-size="9.5" text-anchor="middle">手動電擊・節律器</text>
+              <text x="310" y="159" fill="#FDE047" font-size="9.5" font-weight="bold" text-anchor="middle">指導醫師核簽！</text>
             </svg>`,
-          caption: "【114/01/01 施行最新 EMT 辦法！】舊補習班講義已過時！現行 §13 已將「抽吸呼吸道分泌物、12 導程心電圖、血糖監測及給予口服葡萄糖」下放給 EMT-1；§11 懷孕/重病/服役屆滿 3 月前可展延 1 年！"
+          caption: "【114/01/01 施行最新 EMT 辦法！】舊補習班講義已過時！現行第13條已將「抽吸呼吸道分泌物、12 導程心電圖、血糖監測及給予口服葡萄糖」下放給 EMT-1；第11條懷孕/重病/服役屆滿 3 個月前可申請展延 1 年！"
         };
       }
       if (step === "fines") {
         return {
           svg: `
-            <svg viewBox="0 0 360 162" xmlns="http://www.w3.org/2000/svg">
-              <rect width="360" height="162" fill="#0F172A"/>
-              <rect x="14" y="10" width="332" height="24" rx="6" fill="#991B1B"/>
-              <text x="22" y="26" fill="#FEF08A" font-size="9.5" font-weight="bold">§41 (10–50萬限改/重廢照)：§18出勤2人&amp;加護車・擅設救護車</text>
-              <rect x="14" y="38" width="332" height="24" rx="6" fill="#9A3412"/>
-              <text x="22" y="54" fill="#FFEDD5" font-size="9.5" font-weight="bold">§42 (6–30萬)：§17②警鳴紅燈・§34①未存7年・§20超收</text>
-              <rect x="14" y="66" width="332" height="24" rx="6" fill="#854D0E"/>
-              <text x="22" y="82" fill="#FEF9C3" font-size="9.5" font-weight="bold">§43 (5–25萬)：§21②拒年檢・§33不依指揮・§40拒派車</text>
-              <rect x="14" y="94" width="332" height="24" rx="6" fill="#1E3A5F"/>
-              <text x="22" y="110" fill="#E0F2FE" font-size="9.5" font-weight="bold">§44限改 / §45直罰 (1–5萬)：併病歷｜EMT地點§26/程序§27/洩密§35</text>
-              <rect x="14" y="122" width="332" height="24" rx="6" fill="#065F46"/>
-              <text x="22" y="138" fill="#D1FAE5" font-size="9.5" font-weight="bold">§46限改 / §47直罰 (5千–2.5萬)：外觀消毒｜冒用§28・未填紀錄§34①</text>
-              <text x="180" y="158" fill="#FACC15" font-size="9.5" font-weight="bold" text-anchor="middle">§51廢照3年不得再申請｜§52一律由直轄市/縣市衛生主管機關裁罰！</text>
+            <svg viewBox="0 0 380 218" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="218" fill="#0F172A"/>
+              <text x="190" y="18" fill="#FACC15" font-size="11.2" font-weight="bold" text-anchor="middle">緊急醫療救護法：地方衛生機關罰鍰 5 階梯（第 41～47 條）</text>
+
+              <!-- Row 1: 41 -->
+              <rect x="14" y="26" width="352" height="30" rx="8" fill="#991B1B" stroke="#FCA5A5" stroke-width="1.2"/>
+              <rect x="20" y="31" width="112" height="20" rx="6" fill="#450A0A"/>
+              <text x="76" y="45" fill="#FEF08A" font-size="10.2" font-weight="bold" text-anchor="middle">第 41 條｜10～50萬</text>
+              <text x="140" y="45" fill="#FFF" font-size="10.2" font-weight="bold">出勤未達 2 人・擅設救護車・加護車違規</text>
+
+              <!-- Row 2: 42 -->
+              <rect x="14" y="61" width="352" height="30" rx="8" fill="#9A3412" stroke="#FDBA74" stroke-width="1.2"/>
+              <rect x="20" y="66" width="112" height="20" rx="6" fill="#431407"/>
+              <text x="76" y="80" fill="#FFEDD5" font-size="10.2" font-weight="bold" text-anchor="middle">第 42 條｜6～30萬</text>
+              <text x="140" y="80" fill="#FFF" font-size="10.2" font-weight="bold">濫用警鳴紅燈・未存紀錄 7 年・超收費用</text>
+
+              <!-- Row 3: 43 -->
+              <rect x="14" y="96" width="352" height="30" rx="8" fill="#854D0E" stroke="#FDE047" stroke-width="1.2"/>
+              <rect x="20" y="101" width="112" height="20" rx="6" fill="#422006"/>
+              <text x="76" y="115" fill="#FEF9C3" font-size="10.2" font-weight="bold" text-anchor="middle">第 43 條｜5～25萬</text>
+              <text x="140" y="115" fill="#FFF" font-size="10.2" font-weight="bold">拒受年度檢查・不從指揮派遣・拒派救護車</text>
+
+              <!-- Row 4: 44/45 -->
+              <rect x="14" y="131" width="352" height="30" rx="8" fill="#1E3A5F" stroke="#7DD3FC" stroke-width="1.2"/>
+              <rect x="20" y="136" width="112" height="20" rx="6" fill="#0C4A6E"/>
+              <text x="76" y="150" fill="#E0F2FE" font-size="10.2" font-weight="bold" text-anchor="middle">第44/45條｜1～5萬</text>
+              <text x="140" y="150" fill="#FFF" font-size="10.2" font-weight="bold">未併病歷(限改) ｜ 越界救護・洩密(直罰)</text>
+
+              <!-- Row 5: 46/47 -->
+              <rect x="14" y="166" width="352" height="30" rx="8" fill="#065F46" stroke="#6EE7B7" stroke-width="1.2"/>
+              <rect x="20" y="171" width="112" height="20" rx="6" fill="#064E3B"/>
+              <text x="76" y="185" fill="#D1FAE5" font-size="10" font-weight="bold" text-anchor="middle">第46/47條｜5千-2.5萬</text>
+              <text x="140" y="185" fill="#FFF" font-size="10.2" font-weight="bold">外觀/消毒(限改) ｜ 冒用名稱・未填紀錄(直罰)</text>
+
+              <text x="190" y="211" fill="#FACC15" font-size="10" font-weight="bold" text-anchor="middle">第 51 條：廢照 3 年內不得再申請 ｜ 第 52 條：地方衛生主管機關裁罰</text>
             </svg>`,
-          caption: "【MOJ 核實緊醫法罰則口訣】「41十至五十、42六至三十、43五至二十五；44偶限改/45奇直罰(1–5萬)；46偶限改/47奇直罰(5千–2.5萬)」！全部由地方衛生主管機關處罰（§52）。"
+          caption: "【MOJ 核實緊醫法罰則口訣】「41 十至五十、42 六至三十、43 五至二十五；44 偶限改／45 奇直罰（1～5 萬）；46 偶限改／47 奇直罰（5 千～2.5 萬）」！全部由直轄市、縣（市）衛生主管機關處罰（第52條）。"
         };
       }
       return {
         svg: `
-          <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
-            <rect width="360" height="155" fill="#0F172A"/>
-            <rect x="12" y="26" width="96" height="58" rx="9" fill="#1E3A5F" stroke="#38BDF8" stroke-width="2"/>
-            <text x="60" y="48" fill="#7DD3FC" font-size="10" font-weight="bold" text-anchor="middle">119 指揮中心</text>
-            <text x="60" y="64" fill="#FFF" font-size="9" text-anchor="middle">§12 限「送醫前」</text>
-            <text x="60" y="76" fill="#FCA5A5" font-size="8.5" text-anchor="middle">不指揮民間救護車</text>
+          <svg viewBox="0 0 380 195" xmlns="http://www.w3.org/2000/svg">
+            <rect width="380" height="195" fill="#0F172A"/>
+            <!-- Top Illustrated Scene: 119 Signal -> Animated Ambulance -> Hospital -->
+            <!-- 119 Dispatch Icon -->
+            <circle class="svg-shock" cx="56" cy="36" r="18" fill="rgba(56,189,248,0.28)"/>
+            <circle cx="56" cy="36" r="13" fill="#0284C7" stroke="#7DD3FC" stroke-width="1.8"/>
+            <text x="56" y="40" fill="#FFF" font-size="10" font-weight="bold" text-anchor="middle">119</text>
+            <path class="svg-flow" d="M76 36 L136 36" stroke="#FACC15" stroke-width="3"/>
+            <polygon points="142,36 132,31 132,41" fill="#FACC15"/>
 
-            <path class="svg-flow" d="M110 55 L130 55" stroke="#FACC15" stroke-width="3"/>
-            <rect x="132" y="26" width="96" height="58" rx="9" fill="#7F1D1D" stroke="#FACC15" stroke-width="2"/>
-            <text x="180" y="48" fill="#FEF08A" font-size="10" font-weight="bold" text-anchor="middle">救護隊 / 救護車</text>
-            <text x="180" y="64" fill="#FFF" font-size="9" text-anchor="middle">§14 1車7人專職過半</text>
-            <text x="180" y="76" fill="#FDE68A" font-size="8.5" text-anchor="middle">§18 出勤≥2人/每月消毒</text>
+            <!-- Illustrated Ambulance Silhouette -->
+            <g>
+              <rect x="150" y="20" width="54" height="30" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+              <path d="M204 26 L220 26 L226 36 L226 50 L204 50 Z" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1.5"/>
+              <rect x="207" y="29" width="12" height="9" rx="2" fill="#38BDF8"/>
+              <rect x="150" y="39" width="76" height="4" fill="#DC2626"/>
+              <!-- Red Cross on ambulance -->
+              <rect x="173" y="24" width="4" height="12" fill="#DC2626"/>
+              <rect x="169" y="28" width="12" height="4" fill="#DC2626"/>
+              <!-- Pulsing emergency beacon -->
+              <rect class="svg-pulse" x="184" y="13" width="12" height="7" rx="3" fill="#EF4444" stroke="#FEF08A" stroke-width="1"/>
+              <!-- Wheels -->
+              <circle cx="166" cy="51" r="6" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+              <circle cx="212" cy="51" r="6" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+            </g>
 
-            <path class="svg-flow" d="M230 55 L250 55" stroke="#FACC15" stroke-width="3"/>
-            <rect x="252" y="26" width="96" height="58" rx="9" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
-            <text x="300" y="48" fill="#6EE7B7" font-size="10" font-weight="bold" text-anchor="middle">就近適當醫院</text>
-            <text x="300" y="64" fill="#FFF" font-size="9" text-anchor="middle">§29 / 救護辦法§5</text>
-            <text x="300" y="76" fill="#A7F3D0" font-size="8.5" text-anchor="middle">§34 紀錄保存≥7年</text>
+            <path class="svg-flow" d="M234 36 L292 36" stroke="#34D399" stroke-width="3"/>
+            <polygon points="298,36 288,31 288,41" fill="#34D399"/>
 
-            <rect x="22" y="102" width="316" height="38" rx="8" fill="#1E293B" stroke="#94A3B8"/>
-            <text x="180" y="118" fill="#FACC15" font-size="10" font-weight="bold" text-anchor="middle">§26 EMT 施行三地點：①現場 ②送醫/轉診途中 ③抵院醫護尚未處置前</text>
-            <text x="180" y="133" fill="#FCA5A5" font-size="9.5" text-anchor="middle">🚫 不含醫院急診室內！｜§25 醫療指導醫師｜§21 地方衛生每年定期檢查</text>
+            <!-- Hospital Icon -->
+            <rect x="304" y="16" width="40" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1.8"/>
+            <rect x="321" y="23" width="6" height="18" fill="#EF4444"/>
+            <rect x="315" y="29" width="18" height="6" fill="#EF4444"/>
+            <text x="324" y="50" fill="#A7F3D0" font-size="8" font-weight="bold" text-anchor="middle">急救醫院</text>
+
+            <!-- 3 Spacious Flow Cards -->
+            <rect x="14" y="66" width="110" height="68" rx="10" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.6"/>
+            <text x="69" y="85" fill="#7DD3FC" font-size="11" font-weight="bold" text-anchor="middle">① 指揮中心</text>
+            <text x="69" y="102" fill="#FEF08A" font-size="9.8" font-weight="bold" text-anchor="middle">第 12 條・限送醫前</text>
+            <text x="69" y="119" fill="#E2E8F0" font-size="9.2" text-anchor="middle">不指揮民間救護車</text>
+
+            <rect x="135" y="66" width="110" height="68" rx="10" fill="#7F1D1D" stroke="#FACC15" stroke-width="1.6"/>
+            <text x="190" y="85" fill="#FEF08A" font-size="11" font-weight="bold" text-anchor="middle">② 救護隊與車輛</text>
+            <text x="190" y="102" fill="#FFF" font-size="9.8" font-weight="bold" text-anchor="middle">第 14 條・1 車 7 人</text>
+            <text x="190" y="119" fill="#FDE68A" font-size="9.2" text-anchor="middle">第 18 條・出勤 ≥2 人</text>
+
+            <rect x="256" y="66" width="110" height="68" rx="10" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
+            <text x="311" y="85" fill="#6EE7B7" font-size="11" font-weight="bold" text-anchor="middle">③ 送醫與紀錄</text>
+            <text x="311" y="102" fill="#FFF" font-size="9.8" font-weight="bold" text-anchor="middle">第 29 條・就近適當</text>
+            <text x="311" y="119" fill="#A7F3D0" font-size="9.2" text-anchor="middle">第 34 條・保存 7 年</text>
+
+            <!-- Bottom Key Rule Banner -->
+            <rect x="14" y="144" width="352" height="42" rx="10" fill="#1E293B" stroke="#94A3B8" stroke-width="1.4"/>
+            <text x="190" y="161" fill="#FACC15" font-size="10.5" font-weight="bold" text-anchor="middle">第 26 條 救護三地點：①現場 ②送醫途中 ③抵院醫護處置前</text>
+            <text x="190" y="177" fill="#FCA5A5" font-size="9.8" text-anchor="middle">🚫 不含醫院急診室內！ ｜ 第 21 條 地方衛生每年檢查一次</text>
           </svg>`,
-        caption: "【緊急醫療救護法全流程 6 大條號一次記牢】§12 指揮中心 → §14 1車7人 → §18 出勤2人 → §26 三地點（不含急診室）→ §29 送就近適當醫院 → §34 紀錄存 7 年！"
+        caption: "【緊急醫療救護法全流程 6 大條號一次記牢】第12條指揮中心（限送醫前）→ 第14條 1 車 7 人專職過半 → 第18條出勤至少 2 人 → 第26條三地點（不含急診室）→ 第29條就近適當醫院 → 第34條紀錄保存 7 年！"
       };
     }
   },
+
   "anim-ev-battery": {
-    title: "🔋 電動車／鋰電池火災：熱失控四階段・劇毒危害・115消防署實證搶救",
+    title: "🔋 電動車／鋰電池火災：熱失控機理・劇毒危害・115 實證搶救圖解",
     defaultStep: "runaway",
     tabs: [
       { id: "runaway", label: "🔥 熱失控四階段" },
-      { id: "toxicity", label: "☠️ 毒氣與HF危害" },
-      { id: "tactics", label: "🚒 115實證SOP＆禁忌" }
+      { id: "toxicity", label: "☠️ 毒氣與 HF 危害" },
+      { id: "tactics", label: "🚒 115 實證 SOP＆禁忌" }
     ],
     render(step) {
       if (step === "toxicity") {
         return {
           svg: `
-            <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
-              <rect width="360" height="175" fill="#0F172A"/>
-              <text x="180" y="18" fill="#FACC15" font-size="10.5" font-weight="bold" text-anchor="middle">UL FSRI 實測：鋰電池熱失控未燃氣體組成＆劇毒二次危害</text>
+            <svg viewBox="0 0 380 190" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="190" fill="#0F172A"/>
+              <text x="190" y="20" fill="#FACC15" font-size="11.2" font-weight="bold" text-anchor="middle">UL FSRI 實測：鋰電池熱失控未燃排氣組成＆致命毒物</text>
 
-              <rect x="14" y="28" width="166" height="94" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
-              <text x="97" y="43" fill="#7DD3FC" font-size="9.5" font-weight="bold" text-anchor="middle">排氣主成分（極易閃火爆燃）</text>
-              <text x="22" y="61" fill="#CBD5E1" font-size="9">CO₂</text>
-              <rect x="52" y="52" width="84" height="11" rx="3" fill="#64748B"/>
-              <text x="141" y="61" fill="#E2E8F0" font-size="9" font-weight="bold">29.0%</text>
+              <!-- Left: Gas Composition Bars -->
+              <rect x="14" y="30" width="178" height="104" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+              <text x="103" y="48" fill="#7DD3FC" font-size="10.2" font-weight="bold" text-anchor="middle">未燃排氣主成分（極易閃爆）</text>
 
-              <text x="22" y="79" fill="#FEF08A" font-size="9" font-weight="bold">H₂</text>
-              <rect class="svg-pulse" x="52" y="70" width="83" height="11" rx="3" fill="#F59E0B"/>
-              <text x="141" y="79" fill="#FEF08A" font-size="9" font-weight="bold">28.7%</text>
+              <text x="24" y="68" fill="#CBD5E1" font-size="10">CO₂</text>
+              <rect x="56" y="58" width="84" height="12" rx="4" fill="#64748B"/>
+              <text x="146" y="68" fill="#E2E8F0" font-size="10" font-weight="bold">29.0%</text>
 
-              <text x="22" y="97" fill="#FCA5A5" font-size="9" font-weight="bold">CO</text>
-              <rect x="52" y="88" width="77" height="11" rx="3" fill="#EF4444"/>
-              <text x="141" y="97" fill="#FCA5A5" font-size="9" font-weight="bold">26.7%</text>
+              <text x="24" y="88" fill="#FEF08A" font-size="10" font-weight="bold">H₂</text>
+              <rect class="svg-pulse" x="56" y="78" width="83" height="12" rx="4" fill="#F59E0B"/>
+              <text x="146" y="88" fill="#FEF08A" font-size="10" font-weight="bold">28.7%</text>
 
-              <text x="22" y="114" fill="#A7F3D0" font-size="9">HC</text>
-              <rect x="52" y="105" width="46" height="11" rx="3" fill="#10B981"/>
-              <text x="103" y="114" fill="#A7F3D0" font-size="8.5" font-weight="bold">15.5% 烴類</text>
+              <text x="24" y="108" fill="#FCA5A5" font-size="10" font-weight="bold">CO</text>
+              <rect x="56" y="98" width="77" height="12" rx="4" fill="#EF4444"/>
+              <text x="146" y="108" fill="#FCA5A5" font-size="10" font-weight="bold">26.7%</text>
 
-              <rect x="188" y="28" width="158" height="94" rx="8" fill="#450A0A" stroke="#F87171" stroke-width="1.5"/>
-              <text x="267" y="43" fill="#FCA5A5" font-size="9.5" font-weight="bold" text-anchor="middle">☠️ 兩大隱形致死毒物</text>
-              <text x="196" y="61" fill="#FEF08A" font-size="9.5" font-weight="bold">① 氫氟酸 HF（溶骨阻鈣）</text>
-              <text x="196" y="74" fill="#FECACA" font-size="8.5">LiPF₆ / PVDF 遇水／汗水解</text>
-              <text x="196" y="86" fill="#FECACA" font-size="8.5">50–250 ppm 數分鐘致死！</text>
-              <text x="196" y="102" fill="#93C5FD" font-size="9.5" font-weight="bold">② 正極重金屬微粒</text>
-              <text x="196" y="115" fill="#E0F2FE" font-size="8.5">Ni 鎳超 IDLH(10mg/m³)・Co・Mn</text>
+              <text x="24" y="126" fill="#A7F3D0" font-size="10">烴類</text>
+              <rect x="56" y="116" width="46" height="12" rx="4" fill="#10B981"/>
+              <text x="108" y="126" fill="#A7F3D0" font-size="10" font-weight="bold">15.5%</text>
 
-              <rect x="14" y="130" width="332" height="36" rx="7" fill="#3B0764" stroke="#C084FC" stroke-width="1.5"/>
-              <text x="180" y="145" fill="#F3E8FF" font-size="9.5" font-weight="bold" text-anchor="middle">⚠️ H₂ 爆炸範圍 4%–75% 極廣！密閉排氣蓄積遇火源即劇烈爆燃</text>
-              <text x="180" y="159" fill="#DDD6FE" font-size="9" text-anchor="middle">全程（含殘火與移交）強制佩戴 SCBA ＋ 現場立即 Gross Decon 初步水霧除污！</text>
+              <!-- Right: Fatal Toxins -->
+              <rect x="200" y="30" width="166" height="104" rx="10" fill="#450A0A" stroke="#F87171" stroke-width="1.6"/>
+              <text x="283" y="48" fill="#FCA5A5" font-size="10.2" font-weight="bold" text-anchor="middle">☠️ 兩大隱形致死毒物</text>
+              <text x="210" y="68" fill="#FEF08A" font-size="10.2" font-weight="bold">① 氫氟酸 HF（溶骨阻鈣）</text>
+              <text x="210" y="83" fill="#FECACA" font-size="9.2">電解質遇水／汗水解生成</text>
+              <text x="210" y="97" fill="#FECACA" font-size="9.2">50～250 ppm 數分鐘致死</text>
+              <text x="210" y="114" fill="#93C5FD" font-size="10.2" font-weight="bold">② 正極重金屬微粒</text>
+              <text x="210" y="128" fill="#E0F2FE" font-size="9">鎳超 IDLH(10mg/m³)・鈷・錳</text>
+
+              <!-- Bottom Protection Banner -->
+              <rect x="14" y="142" width="352" height="40" rx="9" fill="#3B0764" stroke="#C084FC" stroke-width="1.5"/>
+              <text x="190" y="159" fill="#F3E8FF" font-size="10.2" font-weight="bold" text-anchor="middle">⚠️ 氫氣爆炸範圍 4%～75% 極廣！密閉排氣遇火源即爆燃</text>
+              <text x="190" y="175" fill="#DDD6FE" font-size="9.5" text-anchor="middle">全程（含殘火與移交）強制佩戴 SCBA ＋ 現場初步水霧除污！</text>
             </svg>`,
           caption: "【UL FSRI 氣體實證】鋰電池熱失控釋出近 29% 氫氣（H₂ 爆炸範圍 4–75%）與 27% 一氧化碳；電解質 LiPF₆ 遇水/汗生成劇毒氫氟酸（HF），煙流鎳微粒常超 NIOSH IDLH（10 mg/m³）！"
         };
@@ -725,85 +875,222 @@ const ANIMATIONS = {
       if (step === "tactics") {
         return {
           svg: `
-            <svg viewBox="0 0 360 178" xmlns="http://www.w3.org/2000/svg">
-              <rect width="360" height="178" fill="#0F172A"/>
-              <text x="180" y="17" fill="#6EE7B7" font-size="10.5" font-weight="bold" text-anchor="middle">消防署 115/09 最新實證搶救 SOP＆三大鐵律禁忌</text>
+            <svg viewBox="0 0 380 195" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="195" fill="#0F172A"/>
+              <text x="190" y="19" fill="#6EE7B7" font-size="11.2" font-weight="bold" text-anchor="middle">消防署 115/09 實證搶救三步驟＆三大鐵律禁忌</text>
 
-              <rect x="12" y="26" width="108" height="60" rx="8" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.5"/>
-              <text x="66" y="42" fill="#7DD3FC" font-size="9.5" font-weight="bold" text-anchor="middle">① 快壓車廂明火</text>
-              <text x="66" y="56" fill="#FFF" font-size="9" text-anchor="middle">&lt;75秒 / ≤200加侖</text>
-              <text x="66" y="69" fill="#BAE6FD" font-size="8.2" text-anchor="middle">約757L 阻斷向下延燒</text>
-              <text x="66" y="81" fill="#FDE68A" font-size="8" text-anchor="middle">隔離帶 ≥5m (12.5kW/m²)</text>
+              <!-- Step 1 -->
+              <rect x="14" y="28" width="110" height="68" rx="10" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.6"/>
+              <text x="69" y="46" fill="#7DD3FC" font-size="10.5" font-weight="bold" text-anchor="middle">① 快壓車廂明火</text>
+              <text x="69" y="62" fill="#FFF" font-size="10" font-weight="bold" text-anchor="middle">＜75秒・≤200加侖</text>
+              <text x="69" y="76" fill="#BAE6FD" font-size="9" text-anchor="middle">約 757L 阻斷延燒</text>
+              <text x="69" y="90" fill="#FDE68A" font-size="8.8" text-anchor="middle">隔離帶 ≥5 公尺</text>
 
-              <path class="svg-flow" d="M122 56 L132 56" stroke="#FACC15" stroke-width="2.5"/>
-              <rect x="134" y="26" width="108" height="60" rx="8" fill="#064E3B" stroke="#34D399" stroke-width="1.5"/>
-              <text x="188" y="42" fill="#6EE7B7" font-size="9.5" font-weight="bold" text-anchor="middle">② 管理性燃燒/冷卻</text>
-              <text x="188" y="56" fill="#FFF" font-size="8.5" text-anchor="middle">密封IP67完好→管理燃燒</text>
-              <text x="188" y="69" fill="#A7F3D0" font-size="8.2" text-anchor="middle">破損外露→持續冷卻降溫</text>
-              <text x="188" y="81" fill="#FDE68A" font-size="8" text-anchor="middle">大型儲能 BESS 警戒≥100m</text>
+              <path class="svg-flow" d="M126 62 L135 62" stroke="#FACC15" stroke-width="2.5"/>
+              <!-- Step 2 -->
+              <rect x="137" y="28" width="110" height="68" rx="10" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
+              <text x="192" y="46" fill="#6EE7B7" font-size="10.5" font-weight="bold" text-anchor="middle">② 管理燃燒/冷卻</text>
+              <text x="192" y="62" fill="#FFF" font-size="9.5" text-anchor="middle">IP67完好→管理燃燒</text>
+              <text x="192" y="76" fill="#A7F3D0" font-size="9" text-anchor="middle">外殼破損→持續冷卻</text>
+              <text x="192" y="90" fill="#FDE68A" font-size="8.8" text-anchor="middle">儲能站警戒 ≥100m</text>
 
-              <path class="svg-flow" d="M244 56 L254 56" stroke="#FACC15" stroke-width="2.5"/>
-              <rect x="256" y="26" width="92" height="60" rx="8" fill="#312E81" stroke="#818CF8" stroke-width="1.5"/>
-              <text x="302" y="42" fill="#C7D2FE" font-size="9.5" font-weight="bold" text-anchor="middle">③ 防復燃移交</text>
-              <text x="302" y="56" fill="#FFF" font-size="8.5" text-anchor="middle">TIC 連續 ≥45 分</text>
-              <text x="302" y="69" fill="#E0E7FF" font-size="8.2" text-anchor="middle">無煙無音降溫</text>
-              <text x="302" y="81" fill="#FDE68A" font-size="8" text-anchor="middle">平板拖吊・淨空≥15m</text>
+              <path class="svg-flow" d="M249 62 L258 62" stroke="#FACC15" stroke-width="2.5"/>
+              <!-- Step 3 -->
+              <rect x="260" y="28" width="106" height="68" rx="10" fill="#312E81" stroke="#818CF8" stroke-width="1.6"/>
+              <text x="313" y="46" fill="#C7D2FE" font-size="10.5" font-weight="bold" text-anchor="middle">③ 防復燃移交</text>
+              <text x="313" y="62" fill="#FFF" font-size="9.5" font-weight="bold" text-anchor="middle">TIC 監測 ≥45 分</text>
+              <text x="313" y="76" fill="#E0E7FF" font-size="9" text-anchor="middle">無煙無聲確認降溫</text>
+              <text x="313" y="90" fill="#FDE68A" font-size="8.8" text-anchor="middle">平板拖吊・淨空≥15m</text>
 
-              <rect x="12" y="95" width="336" height="75" rx="8" fill="#7F1D1D" stroke="#F87171" stroke-width="1.8"/>
-              <text x="180" y="111" fill="#FEF08A" font-size="9.5" font-weight="bold" text-anchor="middle">🚫 116 必考三大救災禁忌（破除舊迷思！）</text>
-              <text x="20" y="128" fill="#FFF" font-size="8.4">❌ 嚴禁室內／地下停車場用滅火毯（蓄 H₂/CO 爆燃）且禁配車底噴嘴！</text>
-              <text x="20" y="144" fill="#FFF" font-size="8.4">❌ 嚴禁撬棒／穿刺噴嘴「刺穿」電池包（防連鎖短路爆炸與高壓觸電）！</text>
-              <text x="20" y="160" fill="#FECACA" font-size="8.4">❌ 嚴禁貿然開冒煙「密閉儲能貨櫃門」（防爆燃）；並截流重金屬廢水！</text>
+              <!-- 3 Prohibitions -->
+              <rect x="14" y="106" width="352" height="80" rx="10" fill="#7F1D1D" stroke="#F87171" stroke-width="1.8"/>
+              <text x="190" y="123" fill="#FEF08A" font-size="10.8" font-weight="bold" text-anchor="middle">🚫 116 必考三大救災禁忌（破除舊迷思！）</text>
+              <text x="24" y="142" fill="#FFF" font-size="9.5">❌ 嚴禁室內／地下室用滅火毯（蓄氫氣爆燃）且禁搭車底噴嘴！</text>
+              <text x="24" y="159" fill="#FFF" font-size="9.5">❌ 嚴禁撬棒或穿刺噴嘴「刺穿」電池包（防短路爆燃與高壓觸電）</text>
+              <text x="24" y="176" fill="#FECACA" font-size="9.5">❌ 嚴禁貿然打開冒煙「儲能貨櫃門」（防爆燃）；並截流重金屬廢水</text>
             </svg>`,
           caption: "【消防署 115/09 實證突破】EV 與燃油車自由燃燒 HRR Max 皆約 5–10 MW！勿對密封電池包盲目狂灌水：先 <75 秒快壓車廂、完整密封採管理性燃燒＋周邊防護、室內禁用滅火毯、TIC 監測 ≥45 分鐘＋暫存區 ≥15m 淨空！"
         };
       }
       return {
         svg: `
-          <svg viewBox="0 0 360 176" xmlns="http://www.w3.org/2000/svg">
-            <rect width="360" height="176" fill="#0F172A"/>
-            <text x="180" y="17" fill="#FACC15" font-size="10.2" font-weight="bold" text-anchor="middle">鋰離子電池「熱失控 (Thermal Runaway)」四階段連鎖機理</text>
+          <svg viewBox="0 0 380 202" xmlns="http://www.w3.org/2000/svg">
+            <rect width="380" height="202" fill="#0F172A"/>
+            <text x="190" y="18" fill="#FACC15" font-size="11.2" font-weight="bold" text-anchor="middle">電動車底盤鋰電池「熱失控」視覺剖面＆四階段連鎖</text>
 
-            <rect x="10" y="28" width="78" height="84" rx="7" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.5"/>
-            <text x="49" y="44" fill="#7DD3FC" font-size="9.5" font-weight="bold" text-anchor="middle">① SEI 膜分解</text>
-            <text x="49" y="59" fill="#FEF08A" font-size="10" font-weight="bold" text-anchor="middle">80–120℃</text>
-            <text x="49" y="75" fill="#E2E8F0" font-size="8.2" text-anchor="middle">機械/電氣/熱濫用</text>
-            <text x="49" y="88" fill="#CBD5E1" font-size="8.2" text-anchor="middle">負極與電解液反應</text>
-            <text x="49" y="101" fill="#BAE6FD" font-size="8.2" text-anchor="middle">開始放熱產氣</text>
+            <!-- Top Illustrated EV Car with Underbody Battery Pack, Jetting Flame & White Smoke -->
+            <!-- Rising White Toxic Smoke Plume -->
+            <ellipse class="svg-rise" cx="272" cy="40" rx="22" ry="12" fill="rgba(226,232,240,0.45)"/>
+            <ellipse class="svg-rise" cx="305" cy="34" rx="28" ry="14" fill="rgba(203,213,225,0.35)"/>
+            <text x="316" y="54" fill="#E2E8F0" font-size="9" font-weight="bold" text-anchor="middle">白煙 (H₂/CO/HF)</text>
 
-            <path class="svg-flow" d="M90 70 L98 70" stroke="#FACC15" stroke-width="2.5"/>
-            <rect x="100" y="28" width="78" height="84" rx="7" fill="#78350F" stroke="#FBBF24" stroke-width="1.5"/>
-            <text x="139" y="44" fill="#FDE68A" font-size="9.5" font-weight="bold" text-anchor="middle">② 隔膜熔融</text>
-            <text x="139" y="59" fill="#FEF08A" font-size="10" font-weight="bold" text-anchor="middle">130–170℃</text>
-            <text x="139" y="75" fill="#FFF" font-size="8.2" text-anchor="middle">PE/PP 隔膜收縮</text>
-            <text x="139" y="88" fill="#FDE68A" font-size="8.2" text-anchor="middle">正負極內部短路</text>
-            <text x="139" y="101" fill="#FED7AA" font-size="8.2" text-anchor="middle">鼓脹排白煙(H₂/CO)</text>
+            <!-- EV Car Silhouette -->
+            <path d="M52 72 L78 44 L168 42 L208 62 L238 66 L242 84 L46 84 Z" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+            <!-- Car Windows -->
+            <path d="M84 48 L128 47 L128 63 L69 63 Z" fill="#0EA5E9" opacity="0.45"/>
+            <path d="M134 47 L166 47 L194 63 L134 63 Z" fill="#0EA5E9" opacity="0.45"/>
+            <!-- Glowing Underbody Lithium Battery Pack -->
+            <rect class="svg-pulse" x="94" y="75" width="102" height="11" rx="3" fill="#DC2626" stroke="#FEF08A" stroke-width="1.6"/>
+            <text x="145" y="83" fill="#FEF08A" font-size="7.5" font-weight="bold" text-anchor="middle">底盤高壓電池包 (IP67)</text>
+            <!-- Wheels -->
+            <circle cx="80" cy="86" r="11" fill="#0F172A" stroke="#CBD5E1" stroke-width="2.5"/>
+            <circle cx="208" cy="86" r="11" fill="#0F172A" stroke="#CBD5E1" stroke-width="2.5"/>
+            <!-- Side Jetting Flame (2.5m) -->
+            <path class="svg-flame" d="M236 78 Q266 64 294 76 Q270 84 236 86 Z" fill="#F97316"/>
+            <path class="svg-flame" d="M238 80 Q258 72 276 78 Q258 83 238 84 Z" fill="#FEF08A"/>
+            <text x="304" y="84" fill="#FDBA74" font-size="9.5" font-weight="bold" text-anchor="middle">2.5m 噴射焰！</text>
 
-            <path class="svg-flow" d="M180 70 L188 70" stroke="#F97316" stroke-width="2.5"/>
-            <rect x="190" y="28" width="78" height="84" rx="7" fill="#9A3412" stroke="#FB923C" stroke-width="1.8"/>
-            <text x="229" y="44" fill="#FFEDD5" font-size="9.5" font-weight="bold" text-anchor="middle">③ 正極釋氧</text>
-            <text x="229" y="59" fill="#FEF08A" font-size="10" font-weight="bold" text-anchor="middle">180–250℃</text>
-            <text x="229" y="75" fill="#FFF" font-size="8.2" text-anchor="middle">NMC/NCA 熱分解</text>
-            <text x="229" y="88" fill="#FEF08A" font-size="8.5" font-weight="bold" text-anchor="middle">自行釋放 O₂！</text>
-            <text x="229" y="101" fill="#FED7AA" font-size="8.2" text-anchor="middle">窒息法完全無效</text>
+            <!-- 4 Crisp Stages Below -->
+            <rect x="12" y="106" width="84" height="58" rx="8" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="54" y="122" fill="#7DD3FC" font-size="10" font-weight="bold" text-anchor="middle">① SEI 膜分解</text>
+            <text x="54" y="138" fill="#FEF08A" font-size="10.2" font-weight="bold" text-anchor="middle">80–120℃</text>
+            <text x="54" y="154" fill="#CBD5E1" font-size="8.6" text-anchor="middle">放熱產氣起始</text>
 
-            <path class="svg-flow" d="M270 70 L278 70" stroke="#EF4444" stroke-width="2.5"/>
-            <rect class="svg-pulse" x="280" y="28" width="72" height="84" rx="7" fill="#7F1D1D" stroke="#F87171" stroke-width="2"/>
-            <text x="316" y="44" fill="#FCA5A5" font-size="9.5" font-weight="bold" text-anchor="middle">④ 噴射火焰</text>
-            <text x="316" y="59" fill="#FEF08A" font-size="9.5" font-weight="bold" text-anchor="middle">&gt;300–1000℃</text>
-            <text x="316" y="75" fill="#FFF" font-size="8.2" text-anchor="middle">2.5m 噴射焰</text>
-            <text x="316" y="88" fill="#FECACA" font-size="8.2" text-anchor="middle">熱傳導連鎖擴散</text>
-            <text x="316" y="101" fill="#FEF08A" font-size="8.2" text-anchor="middle">殘餘電能易復燃</text>
+            <rect x="103" y="106" width="84" height="58" rx="8" fill="#78350F" stroke="#FBBF24" stroke-width="1.5"/>
+            <text x="145" y="122" fill="#FDE68A" font-size="10" font-weight="bold" text-anchor="middle">② 隔膜熔融</text>
+            <text x="145" y="138" fill="#FEF08A" font-size="10.2" font-weight="bold" text-anchor="middle">130–170℃</text>
+            <text x="145" y="154" fill="#FED7AA" font-size="8.6" text-anchor="middle">內短路排白煙</text>
 
-            <rect x="12" y="122" width="336" height="44" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.4"/>
-            <text x="180" y="139" fill="#FDE68A" font-size="8.5" font-weight="bold" text-anchor="middle">🔥 三元鋰(NMC/NCA)自產 O₂；磷酸鐵鋰(LFP)較穩但排氣 H₂ 仍易爆</text>
-            <text x="180" y="155" fill="#CBD5E1" font-size="8.2" text-anchor="middle">&gt;1,000℃ 鋁殼熔融電池脫落・殘餘電能(Stranded Energy)致延遲復燃</text>
+            <rect x="194" y="106" width="84" height="58" rx="8" fill="#9A3412" stroke="#FB923C" stroke-width="1.8"/>
+            <text x="236" y="122" fill="#FFEDD5" font-size="10" font-weight="bold" text-anchor="middle">③ 正極釋氧</text>
+            <text x="236" y="138" fill="#FEF08A" font-size="10.2" font-weight="bold" text-anchor="middle">180–250℃</text>
+            <text x="236" y="154" fill="#FEF08A" font-size="8.8" font-weight="bold" text-anchor="middle">自產O₂禁窒息</text>
+
+            <rect class="svg-pulse" x="285" y="106" width="83" height="58" rx="8" fill="#7F1D1D" stroke="#F87171" stroke-width="2"/>
+            <text x="326" y="122" fill="#FCA5A5" font-size="10" font-weight="bold" text-anchor="middle">④ 噴射爆燃</text>
+            <text x="326" y="138" fill="#FEF08A" font-size="9.8" font-weight="bold" text-anchor="middle">＞300–1000℃</text>
+            <text x="326" y="154" fill="#FECACA" font-size="8.6" text-anchor="middle">殘餘電能復燃</text>
+
+            <text x="190" y="185" fill="#FDE68A" font-size="9.6" font-weight="bold" text-anchor="middle">🔥 三元鋰(NMC)自產 O₂；磷酸鐵鋰(LFP)較穩但排氣 H₂ 仍極易爆燃！</text>
           </svg>`,
         caption: "【116 S級必背四階段】80–120℃ SEI膜分解 → 130–170℃ 隔膜熔融內短路 → 180–250℃ 正極熱分解「自產 O₂」（窒息法失效元凶！）→ >300–1,000℃ 2.5m 噴射火焰＆連鎖傳播，撲滅後因殘餘電能極易延遲復燃！"
       };
     }
+  },
+
+  "anim-disaster-system": {
+    title: "🌪️ 災害防救法：中央四組織・三級計畫檢討・警戒區第55條＆搜救費",
+    defaultStep: "org",
+    tabs: [
+      { id: "org", label: "🏛️ 中央四組織（第7條）" },
+      { id: "plan", label: "📅 三級計畫檢討" },
+      { id: "zone", label: "🚧 警戒區罰則＆搜救費" }
+    ],
+    render(step) {
+      if (step === "plan") {
+        return {
+          svg: `
+            <svg viewBox="0 0 380 185" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="185" fill="#0F172A"/>
+              <text x="190" y="20" fill="#FACC15" font-size="11.2" font-weight="bold" text-anchor="middle">災害防救三級計畫架構＆法定定期檢討年限（細則第 6～8 條）</text>
+
+              <!-- Tier 1: Basic Plan -->
+              <rect x="76" y="32" width="228" height="36" rx="10" fill="#991B1B" stroke="#FACC15" stroke-width="2"/>
+              <text x="190" y="49" fill="#FEF08A" font-size="11.5" font-weight="bold" text-anchor="middle">① 災害防救基本計畫（中央會報核定）</text>
+              <text x="190" y="63" fill="#FFF" font-size="9.8" font-weight="bold" text-anchor="middle">每 5 年檢討一次（最高位階・由行政院會報核定）</text>
+
+              <path class="svg-fall" d="M190 69 L190 82" stroke="#FACC15" stroke-width="3"/>
+
+              <!-- Tier 2: Operational Plan -->
+              <rect x="44" y="84" width="292" height="36" rx="10" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.8"/>
+              <text x="190" y="101" fill="#7DD3FC" font-size="11.5" font-weight="bold" text-anchor="middle">② 災害防救業務計畫（中央主管部會／公共事業）</text>
+              <text x="190" y="115" fill="#E0F2FE" font-size="9.8" font-weight="bold" text-anchor="middle">每 2 年檢討一次（依基本計畫擬訂・報中央會報核定）</text>
+
+              <path class="svg-fall" d="M190 121 L190 134" stroke="#38BDF8" stroke-width="3"/>
+
+              <!-- Tier 3: Regional Plan -->
+              <rect x="14" y="136" width="352" height="36" rx="10" fill="#064E3B" stroke="#34D399" stroke-width="1.8"/>
+              <text x="190" y="153" fill="#6EE7B7" font-size="11.5" font-weight="bold" text-anchor="middle">③ 地區災害防救計畫（直轄市・縣市・鄉鎮市區）</text>
+              <text x="190" y="167" fill="#D1FAE5" font-size="9.8" font-weight="bold" text-anchor="middle">每 2 年檢討一次（不得牴觸上位計畫・報中央會報備查）</text>
+            </svg>`,
+          caption: "【三級計畫年限口訣「基 5 業 2 地 2」】依災防法施行細則第6、7、8條：基本計畫「每 5 年」檢討；業務計畫、地區計畫皆「每 2 年」檢討！縣市地區計畫由縣市會報核定後報中央會報「備查」（非核定）。"
+        };
+      }
+      if (step === "zone") {
+        return {
+          svg: `
+            <svg viewBox="0 0 380 188" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="188" fill="#0F172A"/>
+              <text x="190" y="20" fill="#FACC15" font-size="11.2" font-weight="bold" text-anchor="middle">闖入災害警戒區罰鍰對比 ＆ 第 30 條第 3 項搜救費追償</text>
+
+              <!-- Left: Disaster Law Art 55 -->
+              <rect x="14" y="32" width="172" height="92" rx="12" fill="#7F1D1D" stroke="#FACC15" stroke-width="2"/>
+              <text x="100" y="54" fill="#FEF08A" font-size="12" font-weight="bold" text-anchor="middle">🚧 災防法第 55 條</text>
+              <rect x="30" y="62" width="140" height="22" rx="11" fill="#DC2626"/>
+              <text x="100" y="77" fill="#FFF" font-size="10.5" font-weight="bold" text-anchor="middle">直接罰！無須先勸導</text>
+              <text x="100" y="101" fill="#FEF08A" font-size="14" font-weight="bold" text-anchor="middle">5 萬 ～ 25 萬元</text>
+              <text x="100" y="117" fill="#FECACA" font-size="9.2" text-anchor="middle">擅闖颱風/土石流警戒區</text>
+
+              <!-- Right: Fire Law Art 36 comparison -->
+              <rect x="194" y="32" width="172" height="92" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/>
+              <text x="280" y="54" fill="#7DD3FC" font-size="12" font-weight="bold" text-anchor="middle">🚒 消防法第 36 條對照</text>
+              <rect x="210" y="62" width="140" height="22" rx="11" fill="#0369A1"/>
+              <text x="280" y="77" fill="#FFF" font-size="10.5" font-weight="bold" text-anchor="middle">火災現場警戒區</text>
+              <text x="280" y="101" fill="#38BDF8" font-size="14" font-weight="bold" text-anchor="middle">1 萬 ～ 5 萬元</text>
+              <text x="280" y="117" fill="#CBD5E1" font-size="9.2" text-anchor="middle">不聽從火場指揮官管制</text>
+
+              <!-- Bottom: Rescue Fee Art 30(3) -->
+              <rect x="14" y="134" width="352" height="44" rx="10" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
+              <text x="190" y="153" fill="#FEF08A" font-size="10.8" font-weight="bold" text-anchor="middle">🏔️ 災防法第 30 條第 3 項：強闖警戒區遇難 → 追償搜救費！</text>
+              <text x="190" y="170" fill="#D1FAE5" font-size="9.5" text-anchor="middle">由直轄市、縣（市）政府以「書面」命當事人繳納（須有過失且違反管制）</text>
+            </svg>`,
+          caption: "【114/115 雙年狂考】① 111 年修法後災防法第55條已刪除「經勸導不聽」，強闖颱風/登山警戒區即直接處「5～25 萬」；② 消防法第36條火場警戒區為「1～5 萬」；③ 遇難搜救費依第30條第3項由地方政府「書面」命繳納！"
+        };
+      }
+      return {
+        svg: `
+          <svg viewBox="0 0 380 192" xmlns="http://www.w3.org/2000/svg">
+            <rect width="380" height="192" fill="#0F172A"/>
+            <text x="190" y="19" fill="#FACC15" font-size="11.2" font-weight="bold" text-anchor="middle">災害防救法第 7 條：中央四大防救組織架構（111 修法精簡版）</text>
+
+            <!-- Top Center: Executive Yuan -->
+            <rect x="105" y="28" width="170" height="32" rx="10" fill="#991B1B" stroke="#FACC15" stroke-width="2"/>
+            <text x="190" y="43" fill="#FEF08A" font-size="11" font-weight="bold" text-anchor="middle">第 1 項：中央災防會報</text>
+            <text x="190" y="56" fill="#FFF" font-size="9" text-anchor="middle">行政院設・院長任召集人</text>
+
+            <!-- Connecting lines -->
+            <path class="svg-flow" d="M140 60 L95 78 M240 60 L285 78" stroke="#FACC15" stroke-width="2"/>
+
+            <!-- Row 2 Left & Right -->
+            <rect x="14" y="78" width="170" height="58" rx="10" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.6"/>
+            <text x="99" y="96" fill="#7DD3FC" font-size="10.8" font-weight="bold" text-anchor="middle">第 2 項：執行與幕僚</text>
+            <text x="99" y="113" fill="#FFF" font-size="9.8" text-anchor="middle">行政院災防委員會</text>
+            <text x="99" y="128" fill="#BAE6FD" font-size="9.5" font-weight="bold" text-anchor="middle">＋ 行政院災防辦公室</text>
+
+            <rect x="196" y="78" width="170" height="58" rx="10" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
+            <text x="281" y="96" fill="#6EE7B7" font-size="10.8" font-weight="bold" text-anchor="middle">第 3 項：科學與諮詢</text>
+            <text x="281" y="113" fill="#FFF" font-size="9.8" text-anchor="middle">災防專家諮詢委員會</text>
+            <text x="281" y="128" fill="#A7F3D0" font-size="9.5" font-weight="bold" text-anchor="middle">＋ 國家災防科技中心</text>
+
+            <!-- Bottom Full Row: National Rescue Command Center + Reform Note -->
+            <rect x="14" y="146" width="352" height="38" rx="9" fill="#312E81" stroke="#818CF8" stroke-width="1.5"/>
+            <text x="190" y="162" fill="#FEF08A" font-size="10.5" font-weight="bold" text-anchor="middle">第 4 項：行政院國家搜救指揮中心（統籌海陸空重大搜救）</text>
+            <text x="190" y="177" fill="#C7D2FE" font-size="9.2" text-anchor="middle">⚠️ 111 年修法已刪除舊第 5、6 項（內政部特種搜救隊移列條文他處）</text>
+          </svg>`,
+        caption: "【災防法第7條申論必背】中央四大組織：①第1項中央災防會報（院長召集）；②第2項災防委員會＋災防辦；③第3項專家諮詢＋災防科技中心；④第4項行政院國搜中心。特別留意 111 年已刪除舊第5、6項！"
+      };
+    }
   }
 };
+
+export const ANIMATION_META = [
+  { id: "anim-ev-battery", group: "sci", icon: "🔋", shortTitle: "電動車／鋰電池熱失控", coachId: "ch16" },
+  { id: "anim-flashover-backdraft", group: "sci", icon: "🔥", shortTitle: "閃燃 vs 複燃剖面", coachId: "ch5" },
+  { id: "anim-stack-effect", group: "sci", icon: "🏙️", shortTitle: "煙囪效應＆中性帶", coachId: "ch6" },
+  { id: "anim-heat-transfer", group: "sci", icon: "🌡️", shortTitle: "熱傳三態＆計算公式", coachId: "ch6" },
+  { id: "anim-plugholing", group: "sci", icon: "🌀", shortTitle: "排煙抽孔現象", coachId: "ch16" },
+  { id: "anim-boilover-bleve", group: "sci", icon: "💥", shortTitle: "沸溢・濺溢・BLEVE", coachId: "ch5" },
+  { id: "anim-extinguishing", group: "sci", icon: "🔺", shortTitle: "燃燒四面體＆滅火法", coachId: "ch10" },
+  { id: "anim-ems-system", group: "law", icon: "🚑", shortTitle: "緊醫法流程＆EMT罰則", coachId: "ch9" },
+  { id: "anim-fire-law-fines", group: "law", icon: "💰", shortTitle: "113消防法罰則階梯", coachId: "ch3" },
+  { id: "anim-disaster-system", group: "law", icon: "🌪️", shortTitle: "災防法體系＆警戒區", coachId: "ch7" },
+  { id: "anim-hazmat-warehouse", group: "law", icon: "☣️", shortTitle: "公危倉庫・防液堤・距離", coachId: "ch8" },
+  { id: "anim-lpg-cascade", group: "law", icon: "🔥", shortTitle: "LPG 串接四級距門檻", coachId: "ch8" }
+];
+
+export function getAnimationMeta(animId) {
+  return ANIMATION_META.find((m) => m.id === animId) || null;
+}
 
 export function hasAnimation(animId) {
   return Boolean(animId && ANIMATIONS[animId]);
@@ -816,16 +1103,16 @@ export function renderAnimationHtml(animId, animStates = {}) {
   const out = def.render(activeStep);
   return `
     <div class="anim-box col-sm">
-      <div style="font-size:11.5px;font-weight:900;" class="text-yellow">${escapeHtml(def.title)}</div>
+      <div style="font-size:12px;font-weight:900;line-height:1.45;" class="text-yellow">${escapeHtml(formatLawReadable(def.title))}</div>
       <div class="row wrap" style="gap:5px;">
         ${def.tabs.map((t) => `
           <button type="button" class="btn btn-xs ${activeStep === t.id ? "btn-yellow" : "btn-glass"}" data-action="anim-step" data-animid="${escapeHtml(animId)}" data-step="${escapeHtml(t.id)}">
-            ${escapeHtml(t.label)}
+            ${escapeHtml(formatLawReadable(t.label))}
           </button>
         `).join("")}
       </div>
       <div class="anim-stage">${out.svg}</div>
-      <div class="anim-caption">${escapeHtml(out.caption)}</div>
+      <div class="anim-caption">${escapeHtml(formatLawReadable(out.caption))}</div>
     </div>
   `;
 }
