@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./favicon.svg">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=4.2.1">
 </head>
 <body>
   <div class="app-shell">
@@ -28,6 +28,7 @@
           </div>
         </button>
         <div class="header-actions">
+          <button type="button" class="hdr-btn hdr-btn-yellow" data-action="open-anim-gallery" title="開啟 12 組互動動畫＆圖解館">🎬 動畫</button>
           <button type="button" class="hdr-btn hdr-btn-ghost" data-action="open-law-vault" data-subtab="laws">📜 母法</button>
           <button type="button" class="hdr-btn hdr-btn-red" data-action="open-sync-modal">☁️ 存檔</button>
         </div>
@@ -77,6 +78,39 @@
   <div id="modal-root"></div>
   <div id="toast-root" aria-live="polite"></div>
 
-  <script type="module" src="./src/main.js"></script>
+  <script>
+    (function () {
+      var APP_VER = "4.2.1";
+      window.__fe116Recover = function () {
+        if (sessionStorage.getItem("fe116_recover_" + APP_VER)) return;
+        sessionStorage.setItem("fe116_recover_" + APP_VER, "1");
+        var tasks = [];
+        if ("caches" in window) {
+          tasks.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+        }
+        if ("serviceWorker" in navigator) {
+          tasks.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+        }
+        Promise.all(tasks).catch(function () {}).finally(function () { window.location.reload(); });
+      };
+      if ("serviceWorker" in navigator && window.location.protocol.indexOf("http") === 0) {
+        var reloaded = false;
+        var hadCtrl = Boolean(navigator.serviceWorker.controller);
+        navigator.serviceWorker.addEventListener("controllerchange", function () {
+          if (hadCtrl && !reloaded) {
+            reloaded = true;
+            window.location.reload();
+          }
+        });
+        navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then(function (reg) {
+          reg.update().catch(function () {});
+          document.addEventListener("visibilitychange", function () {
+            if (document.visibilityState === "visible") reg.update().catch(function () {});
+          });
+        }).catch(function () {});
+      }
+    })();
+  </script>
+  <script type="module" src="./src/main.js?v=4.2.1" onerror="window.__fe116Recover && window.__fe116Recover()"></script>
 </body>
 </html>

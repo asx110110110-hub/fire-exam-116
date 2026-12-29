@@ -1,6 +1,7 @@
 import { BLUEPRINT_15, SUBJECT_CONFIG } from "../data/config.js";
 import { computeProgressMetrics, computeTagDiagnostics } from "../core/scoring.js";
 import { escapeHtml } from "../core/utils.js";
+import { formatLawReadable } from "../core/lawFormat.js";
 
 function renderDiagnosticGroup(title, subtitle, rows) {
   return `
@@ -23,7 +24,7 @@ function renderDiagnosticGroup(title, subtitle, rows) {
           <div class="diag-row">
             <div class="row-between" style="gap:6px;">
               <div class="min-w-0">
-                <div style="font-size:12px;font-weight:900;">${r.icon} ${escapeHtml(r.label)}</div>
+                <div style="font-size:12px;font-weight:900;">${r.icon} ${escapeHtml(formatLawReadable(r.label))}</div>
                 <div style="font-size:10px;" class="text-muted">
                   已測 ${r.answered}/${r.total} 題 •
                   ${r.answered > 0
@@ -78,7 +79,7 @@ export function renderProgress(container, ctx) {
         <div>
           <div style="font-size:10.5px;color:#CBD5E1;font-weight:700;">
             ${state.progressGaugeMode === "target"
-              ? "官方加權目標總成績（一般警察規則§11）"
+              ? "官方加權目標總成績（一般警察規則第11條）"
               : "官方加權實戰預估（含首刷真功夫＋申論/作文）"}
           </div>
           <div style="font-size:38px;font-weight:900;line-height:1.1;margin-top:3px;color:${gaugeColor};">
@@ -235,7 +236,7 @@ export function renderProgress(container, ctx) {
                 <span style="font-size:15px;">${done ? "✅" : "⬜"}</span>
                 <div class="min-w-0">
                   <span class="pill pill-mist" style="margin-right:4px;">${escapeHtml(bp.subj)}</span>
-                  <span style="font-size:12px;font-weight:800;${done ? "text-decoration:line-through;color:var(--ink-muted);" : ""}">${escapeHtml(bp.title)}</span>
+                  <span style="font-size:12px;font-weight:800;${done ? "text-decoration:line-through;color:var(--ink-muted);" : ""}">${escapeHtml(formatLawReadable(bp.title))}</span>
                 </div>
               </button>
               ${bp.coachId ? `<button type="button" class="btn btn-xs btn-white shrink-0 text-red" data-action="open-coach-ch" data-chid="${bp.coachId}">去學</button>` : ""}

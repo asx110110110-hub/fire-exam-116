@@ -1,11 +1,12 @@
 import { LAWS_MASTER } from "../data/laws.js";
 import { escapeHtml } from "../core/utils.js";
-import { ANIMATION_IDS, renderAnimationHtml } from "./animations.js";
-import { renderQuestionCardHtml } from "./questionCard.js";
+import { formatLawParagraphsHtml, formatLawReadable } from "../core/lawFormat.js";
+import { ANIMATION_IDS, renderAnimationHtml } from "./animations.js?v=4.2.1";
+import { renderQuestionCardHtml } from "./questionCard.js?v=4.2.1";
 
 function formatCloakText(raw, cloakOn, revealedMap, cardKey) {
   let tokenIdx = 0;
-  return escapeHtml(raw).replace(/\{\{(.+?)\}\}/g, (_, word) => {
+  return escapeHtml(formatLawReadable(raw)).replace(/\{\{(.+?)\}\}/g, (_, word) => {
     const key = `${cardKey}-${tokenIdx++}`;
     if (!cloakOn) return `<span class="cloak-token cloak-off">${word}</span>`;
     const isRev = Boolean(revealedMap[key]);
@@ -36,10 +37,13 @@ export function renderCoach(container, ctx) {
 
     container.innerHTML = `
       <div class="card card-navy col-sm fade-in">
-        <div style="font-size:12px;font-weight:900;" class="text-yellow">🎓 116 旗艦動畫陪跑教室（${allChapters.length} 大藍圖全覆蓋）</div>
+        <div class="row-between wrap" style="gap:6px;">
+          <div style="font-size:12px;font-weight:900;" class="text-yellow">🎓 116 旗艦動畫陪跑教室（${allChapters.length} 大藍圖全覆蓋）</div>
+          <button type="button" class="btn btn-xs btn-yellow" data-action="open-anim-gallery">🎬 直接看全部 ${ANIMATION_IDS.length} 組動畫 ➔</button>
+        </div>
         <div style="font-size:16px;font-weight:900;">互動動畫圖解 ➔ 遮蔽挖空背誦 ➔ 立即快考</div>
         <div style="font-size:11.5px;color:#CBD5E1;line-height:1.5;">
-          全 ${allChapters.length} 課 ${allChapters.reduce((a, c) => a + c.cards.length, 0)} 張高頻圖卡，兩大加權主科（70%）獨家內建 ${ANIMATION_IDS.length} 組互動動畫圖解（含電動車鋰電池熱失控）與 MOJ 核實法條，翻卡即自動存檔！
+          全 ${allChapters.length} 課 ${allChapters.reduce((a, c) => a + c.cards.length, 0)} 張高頻圖卡，兩大加權主科（70%）獨家內建 ${ANIMATION_IDS.length} 組互動動畫圖解與清爽中文條號，翻卡即自動存檔！
         </div>
       </div>
 
@@ -68,9 +72,9 @@ export function renderCoach(container, ctx) {
                     <div class="row wrap" style="gap:4px;">
                       <span class="pill pill-red">${escapeHtml(ch.num)}</span>
                       ${animCount > 0 ? `<span class="pill pill-navy">🎬 動畫×${animCount}</span>` : ""}
-                      <span style="font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" class="text-muted">${escapeHtml(ch.lawBadge)}</span>
+                      <span style="font-size:10.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" class="text-muted">${escapeHtml(formatLawReadable(ch.lawBadge))}</span>
                     </div>
-                    <div style="font-size:14px;font-weight:900;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(ch.title)}</div>
+                    <div style="font-size:14px;font-weight:900;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(formatLawReadable(ch.title))}</div>
                     <div style="font-size:11px;font-weight:700;margin-top:2px;" class="text-muted">
                       ${stars} • 已讀 ${readCount}/${totalCount} 卡 • 最高 ${p.bestScore}/${p.bestTotal}
                     </div>
@@ -134,20 +138,20 @@ export function renderCoach(container, ctx) {
         <div class="row">
           <span style="width:42px;height:42px;border-radius:14px;background:#FEF2F2;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">${card.icon}</span>
           <div>
-            <div style="font-size:11px;font-weight:900;" class="text-red">${escapeHtml(ch.subject)} • ${escapeHtml(ch.title)}</div>
-            <div style="font-size:16px;font-weight:900;margin-top:2px;">${escapeHtml(card.title)}</div>
+            <div style="font-size:11px;font-weight:900;" class="text-red">${escapeHtml(ch.subject)} • ${escapeHtml(formatLawReadable(ch.title))}</div>
+            <div style="font-size:16px;font-weight:900;margin-top:2px;">${escapeHtml(formatLawReadable(card.title))}</div>
           </div>
         </div>
 
         ${card.animId ? renderAnimationHtml(card.animId, runtime.animStates) : ""}
 
-        <div class="card card-amber" style="padding:10px 12px;font-size:12.5px;font-weight:900;line-height:1.55;">
-          🗣️ 口訣：${escapeHtml(card.rhyme)}
+        <div class="card card-amber" style="padding:10px 12px;font-size:12.5px;font-weight:900;line-height:1.6;">
+          🗣️ 口訣：${escapeHtml(formatLawReadable(card.rhyme))}
         </div>
 
         <div class="col">
           ${card.points.map((pt, pi) => `
-            <div style="padding:11px 12px;border-radius:14px;background:var(--fire-mist);font-size:12.5px;line-height:1.7;font-weight:600;">
+            <div style="padding:11px 12px;border-radius:14px;background:var(--fire-mist);font-size:13px;line-height:1.75;font-weight:600;">
               <span class="text-red" style="font-weight:900;margin-right:4px;">▸</span>${formatCloakText(pt, cv.cloakOn, cv.revealed, `c${safeIdx}p${pi}`)}
             </div>
           `).join("")}
@@ -155,8 +159,8 @@ export function renderCoach(container, ctx) {
 
         ${law ? `
           <details class="law-details">
-            <summary>📜 檢視核實母法原文：${escapeHtml(law.lawName)} ${escapeHtml(law.articleNo)} (${escapeHtml(law.amendedLabel)})</summary>
-            <div class="law-details-body">${escapeHtml(law.fullText)}</div>
+            <summary>📜 檢視核實母法原文：${escapeHtml(law.lawName)} ${escapeHtml(formatLawReadable(law.articleNo))} (${escapeHtml(formatLawReadable(law.amendedLabel))})</summary>
+            <div class="law-details-body">${formatLawParagraphsHtml(law.fullText)}</div>
           </details>
         ` : ""}
       </div>

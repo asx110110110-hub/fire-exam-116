@@ -1,5 +1,5 @@
 import { BLUEPRINT_15, DIAGNOSTIC_TAGS, FINE_MATCH_PAIRS, GITHUB_ACTION_YAML, SUBJECT_CONFIG } from "./data/config.js";
-import { COACHING_CHAPTERS } from "./data/chapters.js";
+import { COACHING_CHAPTERS } from "./data/chapters.js?v=4.2.1";
 import { getCombinedEssays, getCombinedQuestions, loadPastExamBanks } from "./data/bankLoader.js";
 import {
   AutoSaveEngine,
@@ -21,13 +21,19 @@ import {
   showToast,
   shuffleArray
 } from "./core/utils.js";
-import { renderHome } from "./ui/home.js";
-import { renderProgress } from "./ui/progress.js";
-import { renderCoach } from "./ui/coach.js";
-import { getFilteredPracticeQs, renderPractice } from "./ui/practice.js";
-import { renderWrong } from "./ui/wrong.js";
-import { renderEssay } from "./ui/essay.js";
-import { closeModal, GAS_QUICK_GUIDE, renderLawVaultModal, renderSyncModal } from "./ui/modals.js";
+import { renderHome } from "./ui/home.js?v=4.2.1";
+import { renderProgress } from "./ui/progress.js?v=4.2.1";
+import { renderCoach } from "./ui/coach.js?v=4.2.1";
+import { getFilteredPracticeQs, renderPractice } from "./ui/practice.js?v=4.2.1";
+import { renderWrong } from "./ui/wrong.js?v=4.2.1";
+import { renderEssay } from "./ui/essay.js?v=4.2.1";
+import {
+  closeModal,
+  GAS_QUICK_GUIDE,
+  renderAnimationGalleryModal,
+  renderLawVaultModal,
+  renderSyncModal
+} from "./ui/modals.js?v=4.2.1";
 
 function createFineGameRound(size = 8) {
   const count = Math.min(size, FINE_MATCH_PAIRS.length);
@@ -66,6 +72,8 @@ const runtime = {
   wrongDrillIds: null,
   tagDrill: null, // { kind: "tag" | "law", label: string, qIds: string[] }
   animStates: {}, // animId -> active step key
+  homeAnimId: "anim-ev-battery",
+  animGallery: { open: false, animId: "anim-ev-battery", group: "ALL" },
   lawVaultGroup: "ALL",
   game: createFineGameRound(8),
   mockTimerId: null,
@@ -366,10 +374,14 @@ document.addEventListener("click", async (e) => {
   const action = target.dataset.action;
 
   if (action === "modal-backdrop") {
-    if (e.target === target) closeModal();
+    if (e.target === target) {
+      runtime.animGallery.open = false;
+      closeModal();
+    }
     return;
   }
   if (action === "close-modal") {
+    runtime.animGallery.open = false;
     closeModal();
     return;
   }
@@ -446,7 +458,11 @@ document.addEventListener("click", async (e) => {
   }
 
   // --- Coach Actions ---
-  if (action === "open-coach-ch") {
+  if (action === "open-coach-ch" || action === "gallery-open-coach") {
+    if (runtime.animGallery.open) {
+      runtime.animGallery.open = false;
+      closeModal();
+    }
     const chId = target.dataset.chid;
     runtime.tab = "coach";
     const savedC = state.readingSession.coach;
@@ -720,6 +736,17 @@ document.addEventListener("click", async (e) => {
     const step = target.dataset.step;
     if (animId && step) {
       runtime.animStates[animId] = step;
+      render();
+      if (runtime.animGallery.open) {
+        renderAnimationGalleryModal(runtime.animGallery.animId, runtime.animStates, runtime.animGallery.group);
+      }
+    }
+    return;
+  }
+  if (action === "home-anim-pick") {
+    const animId = target.dataset.animid;
+    if (animId) {
+      runtime.homeAnimId = animId;
       render();
     }
     return;
@@ -1069,12 +1096,49 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
-  // --- Modals: Sync & Law Vault ---
+  // --- Modals: Sync, Law Vault & Animation Gallery ---
+  if (action === "open-anim-gallery") {
+    runtime.animGallery.open = true;
+    if (target.dataset.animid) runtime.animGallery.animId = target.dataset.animid;
+    renderAnimationGalleryModal(runtime.animGallery.animId, runtime.animStates, runtime.animGallery.group);
+    return;
+  }
+  if (action === "anim-gallery-group") {
+    runtime.animGallery.open = true;
+    runtime.animGallery.group = target.dataset.group || "ALL";
+    renderAnimationGalleryModal(runtime.animGallery.animId, runtime.animStates, runtime.animGallery.group);
+    return;
+  }
+  if (action === "anim-gallery-select") {
+    runtime.animGallery.open = true;
+    runtime.animGallery.animId = target.dataset.animid || runtime.animGallery.animId;
+    renderAnimationGalleryModal(runtime.animGallery.animId, runtime.animStates, runtime.animGallery.group);
+    return;
+  }
+  if (action === "force-pwa-refresh") {
+    showToast("🔄 正在清除舊版快取並更新至最新版（存檔完全保留）...");
+    try {
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(regs.map((r) => r.unregister()));
+      }
+    } catch {
+      // Ignore storage/SW cleanup errors and reload anyway
+    }
+    window.location.reload();
+    return;
+  }
   if (action === "open-sync-modal") {
+    runtime.animGallery.open = false;
     await renderSyncModal(target.dataset.subtab || "cloud", { state, autoSave });
     return;
   }
   if (action === "open-law-vault") {
+    runtime.animGallery.open = false;
     const subtab = target.dataset.subtab || "laws";
     renderLawVaultModal(subtab, "", {
       allQuestions: getAllQuestions(),
@@ -1389,10 +1453,7 @@ async function boot() {
     ensureMockTimer();
   }
 
-  // Register offline Service Worker (when served over http/https)
-  if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  }
+  // Service Worker registration, update checks, and one-shot auto-reload are handled early in index.html.
 
   // Load 111-115 MOEX past exam banks asynchronously & re-render immediately once loaded
   loadPastExamBanks().then(() => {

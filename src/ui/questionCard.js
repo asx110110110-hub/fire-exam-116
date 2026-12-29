@@ -2,7 +2,8 @@ import { DIAGNOSTIC_TAGS } from "../data/config.js";
 import { LAWS_MASTER } from "../data/laws.js";
 import { buildLocalMnemonic } from "../core/ai.js";
 import { escapeHtml, formatAcceptedAnswers, getAcceptedAnswers, isCorrectAnswer } from "../core/utils.js";
-import { renderAnimationHtml } from "./animations.js";
+import { formatLawParagraphsHtml, formatLawReadable } from "../core/lawFormat.js";
+import { renderAnimationHtml } from "./animations.js?v=4.2.1";
 
 const TAG_MAP = new Map(DIAGNOSTIC_TAGS.map((t) => [t.id, t]));
 
@@ -11,7 +12,7 @@ export function renderFigureHtml(q) {
   return `
     <div class="q-figure-box" style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;">
       ${q.figure_svg ? `<div style="width:100%;max-width:340px;display:flex;justify-content:center;">${q.figure_svg}</div>` : ""}
-      ${q.figure_caption ? `<div style="font-size:11px;font-weight:700;color:#475569;text-align:center;line-height:1.45;">📐 ${escapeHtml(q.figure_caption)}</div>` : ""}
+      ${q.figure_caption ? `<div style="font-size:11px;font-weight:700;color:#475569;text-align:center;line-height:1.45;">📐 ${escapeHtml(formatLawReadable(q.figure_caption))}</div>` : ""}
     </div>
   `;
 }
@@ -41,14 +42,14 @@ export function renderMnemonicCardHtml(q, style, chosenOpt, ctxPrefix, pocketCar
           </button>
         `).join("")}
       </div>
-      <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:10px;font-size:12px;font-weight:900;line-height:1.55;" class="text-yellow">
-        🗣️ ${escapeHtml(res.rhyme)}
+      <div style="background:rgba(255,255,255,0.1);border-radius:12px;padding:10px;font-size:12.5px;font-weight:900;line-height:1.6;" class="text-yellow">
+        🗣️ ${escapeHtml(formatLawReadable(res.rhyme))}
       </div>
       <div class="row wrap" style="gap:5px;">
-        ${res.triggers.map((t) => `<span class="pill pill-red">🎯 ${escapeHtml(t)}</span>`).join("")}
+        ${res.triggers.map((t) => `<span class="pill pill-red">🎯 ${escapeHtml(formatLawReadable(t))}</span>`).join("")}
       </div>
-      <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:9px 10px;font-size:11.5px;color:#E2E8F0;line-height:1.55;">
-        <span style="font-weight:900;" class="text-orange">⚡ 破盲點：</span>${escapeHtml(res.blindspot)}
+      <div style="background:rgba(255,255,255,0.08);border-radius:12px;padding:9px 10px;font-size:12px;color:#E2E8F0;line-height:1.6;">
+        <span style="font-weight:900;" class="text-orange">⚡ 破盲點：</span>${escapeHtml(formatLawReadable(res.blindspot))}
       </div>
     </div>
   `;
@@ -78,7 +79,7 @@ export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix,
         ${tagDefs.map((t) => `<span class="pill pill-mist">${t.icon} ${escapeHtml(t.label)}</span>`).join("")}
       </div>
 
-      <div style="font-size:14.5px;font-weight:900;line-height:1.6;">${escapeHtml(q.stem)}</div>
+      <div style="font-size:14.5px;font-weight:900;line-height:1.65;">${escapeHtml(formatLawReadable(q.stem))}</div>
 
       ${renderFigureHtml(q)}
 
@@ -93,7 +94,7 @@ export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix,
           return `
             <button type="button" class="opt-btn card-press ${cls}" data-action="${pickAction}" data-opt="${opt}" ${sel ? "disabled" : ""}>
               <span class="opt-badge">${opt}</span>
-              <span>${escapeHtml(q.options[opt])}</span>
+              <span>${escapeHtml(formatLawReadable(q.options[opt]))}</span>
             </button>
           `;
         }).join("")}
@@ -105,26 +106,26 @@ export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix,
             <div style="font-size:12.5px;font-weight:900;" class="${isCorrect ? "text-green" : "text-red"}">
               ${isCorrect ? `✅ 答對了！+15 XP（正解 ${ansLabel}・已即時備份）` : `❌ 答錯了！現行正解是 ${ansLabel}（已收入錯題並即時備份）`}
             </div>
-            <div style="margin-top:4px;font-size:12px;font-weight:700;line-height:1.55;">
-              ${escapeHtml(q.card_explanation.one_liner)}
+            <div style="margin-top:4px;font-size:12.5px;font-weight:700;line-height:1.65;">
+              ${escapeHtml(formatLawReadable(q.card_explanation.one_liner))}
             </div>
           </div>
 
           ${q.legal_status === "AMENDED_ANS_CHANGED" ? `
-            <div class="card card-amber" style="padding:10px 12px;font-size:11.5px;font-weight:900;line-height:1.5;">
-              ⚠️ 舊題新解防呆：${escapeHtml(q.amendment_note || `當年考選部答案 (${q.official_original_answer}) 已因修法變動，116 年現行母法正解為 ${ansLabel}！`)}
+            <div class="card card-amber" style="padding:10px 12px;font-size:12px;font-weight:900;line-height:1.55;">
+              ⚠️ 舊題新解防呆：${escapeHtml(formatLawReadable(q.amendment_note || `當年考選部答案 (${q.official_original_answer}) 已因修法變動，116 年現行母法正解為 ${ansLabel}！`))}
             </div>
           ` : ""}
 
           <!-- 四選項逐項拆彈勘誤 -->
           <div class="col-sm" style="background:var(--fire-mist);padding:10px 11px;border-radius:14px;">
-            <div style="font-size:11px;font-weight:900;color:var(--fire-navy);">💣 四選項逐項拆彈勘誤</div>
+            <div style="font-size:11.5px;font-weight:900;color:var(--fire-navy);">💣 四選項逐項拆彈勘誤</div>
             <div class="opt-light-grid">
               ${["A", "B", "C", "D"].map((o) => {
                 const ok = accepted.includes(o);
                 return `
                   <div class="opt-light-item ${ok ? "opt-light-correct" : "opt-light-wrong"}">
-                    <b>(${o})</b> ${escapeHtml(q.card_explanation.option_lights?.[o] || (ok ? "✅ 正解。" : "❌ 錯誤選項。"))}
+                    <b>(${o})</b> ${escapeHtml(formatLawReadable(q.card_explanation.option_lights?.[o] || (ok ? "✅ 正解。" : "❌ 錯誤選項。")))}
                   </div>
                 `;
               }).join("")}
@@ -140,8 +141,8 @@ export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix,
 
           ${laws.length > 0 ? laws.map((law) => `
             <details class="law-details">
-              <summary>📜 檢視 MOJ 核實母法：${escapeHtml(law.lawName)} ${escapeHtml(law.articleNo)} (${escapeHtml(law.amendedLabel)})</summary>
-              <div class="law-details-body">${escapeHtml(law.fullText)}</div>
+              <summary>📜 檢視 MOJ 核實母法：${escapeHtml(law.lawName)} ${escapeHtml(formatLawReadable(law.articleNo))} (${escapeHtml(formatLawReadable(law.amendedLabel))})</summary>
+              <div class="law-details-body">${formatLawParagraphsHtml(law.fullText)}</div>
             </details>
           `).join("") : ""}
 
