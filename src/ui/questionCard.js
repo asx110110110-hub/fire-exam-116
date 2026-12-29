@@ -1,6 +1,10 @@
+import { DIAGNOSTIC_TAGS } from "../data/config.js";
 import { LAWS_MASTER } from "../data/laws.js";
 import { buildLocalMnemonic } from "../core/ai.js";
 import { escapeHtml, formatAcceptedAnswers, getAcceptedAnswers, isCorrectAnswer } from "../core/utils.js";
+import { renderAnimationHtml } from "./animations.js";
+
+const TAG_MAP = new Map(DIAGNOSTIC_TAGS.map((t) => [t.id, t]));
 
 export function renderFigureHtml(q) {
   if (!q?.figure_svg && !q?.figure_caption) return "";
@@ -50,11 +54,17 @@ export function renderMnemonicCardHtml(q, style, chosenOpt, ctxPrefix, pocketCar
   `;
 }
 
-export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix, aiStyle, pocketCards) {
+export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix, aiStyle, pocketCards, animStates = {}) {
   const accepted = getAcceptedAnswers(q);
   const isCorrect = isCorrectAnswer(q, sel);
   const ansLabel = formatAcceptedAnswers(q);
-  const law = q.law_ref_ids && q.law_ref_ids[0] ? LAWS_MASTER[q.law_ref_ids[0]] : null;
+  const laws = (Array.isArray(q.law_ref_ids) ? q.law_ref_ids : [])
+    .map((id) => LAWS_MASTER[id])
+    .filter(Boolean);
+  const tagDefs = (Array.isArray(q.exam_tags) ? q.exam_tags : [])
+    .map((id) => TAG_MAP.get(id))
+    .filter(Boolean)
+    .slice(0, 3);
 
   return `
     <div class="card col-lg fade-in">
@@ -65,6 +75,7 @@ export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix,
         ${q.legal_status === "AMENDED_ANS_CHANGED" ? '<span class="pill pill-orange">⚠️ 舊題新解</span>' : ""}
         ${accepted.length > 1 ? '<span class="pill pill-green">✅ 考選部更正多解</span>' : ""}
         ${q.legal_status === "OUT_OF_SCOPE_116" ? '<span class="pill pill-mist">🚫 非116外軌</span>' : ""}
+        ${tagDefs.map((t) => `<span class="pill pill-mist">${t.icon} ${escapeHtml(t.label)}</span>`).join("")}
       </div>
 
       <div style="font-size:14.5px;font-weight:900;line-height:1.6;">${escapeHtml(q.stem)}</div>
@@ -105,16 +116,34 @@ export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix,
             </div>
           ` : ""}
 
-          <div class="col-sm" style="background:var(--fire-mist);padding:10px 12px;border-radius:14px;font-size:11.5px;line-height:1.55;">
-            ${["A", "B", "C", "D"].map((o) => `<div><b>(${o})</b> ${escapeHtml(q.card_explanation.option_lights[o])}</div>`).join("")}
+          <!-- 四選項逐項拆彈勘誤 -->
+          <div class="col-sm" style="background:var(--fire-mist);padding:10px 11px;border-radius:14px;">
+            <div style="font-size:11px;font-weight:900;color:var(--fire-navy);">💣 四選項逐項拆彈勘誤</div>
+            <div class="opt-light-grid">
+              ${["A", "B", "C", "D"].map((o) => {
+                const ok = accepted.includes(o);
+                return `
+                  <div class="opt-light-item ${ok ? "opt-light-correct" : "opt-light-wrong"}">
+                    <b>(${o})</b> ${escapeHtml(q.card_explanation.option_lights?.[o] || (ok ? "✅ 正解。" : "❌ 錯誤選項。"))}
+                  </div>
+                `;
+              }).join("")}
+            </div>
           </div>
 
-          ${law ? `
-            <details class="law-details">
-              <summary>📜 檢視核實母法：${escapeHtml(law.lawName)} ${escapeHtml(law.articleNo)} (${escapeHtml(law.amendedLabel)})</summary>
-              <div class="law-details-body">${escapeHtml(law.fullText)}</div>
+          ${q.anim_id ? `
+            <details class="law-details" open>
+              <summary>🎬 本題連動互動動畫圖解（點按頁籤切換階段）</summary>
+              <div style="margin-top:8px;">${renderAnimationHtml(q.anim_id, animStates)}</div>
             </details>
           ` : ""}
+
+          ${laws.length > 0 ? laws.map((law) => `
+            <details class="law-details">
+              <summary>📜 檢視 MOJ 核實母法：${escapeHtml(law.lawName)} ${escapeHtml(law.articleNo)} (${escapeHtml(law.amendedLabel)})</summary>
+              <div class="law-details-body">${escapeHtml(law.fullText)}</div>
+            </details>
+          `).join("") : ""}
 
           ${renderMnemonicCardHtml(q, aiStyle, sel, aiPrefix, pocketCards)}
 
@@ -124,4 +153,3 @@ export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix,
     </div>
   `;
 }
-

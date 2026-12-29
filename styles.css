@@ -387,7 +387,7 @@ button:disabled {
 
 .gauge-wrap {
   position: relative;
-  padding: 20px 0 22px;
+  padding: 22px 0 22px;
 }
 .gauge-marker {
   position: absolute;
@@ -397,10 +397,118 @@ button:disabled {
   align-items: center;
   pointer-events: none;
 }
-.gauge-marker-55 { left: 55%; top: 18px; }
+.gauge-marker-50 { left: 50%; top: 0; }
+.gauge-marker-55 { left: 55%; top: 20px; }
 .gauge-marker-60 { left: 60%; top: 0; }
 .gauge-line { width: 2px; height: 22px; }
 .gauge-lbl { font-size: 9px; font-weight: 900; white-space: nowrap; }
+
+/* Diagnostic Radar Rows */
+.diag-row {
+  background: var(--fire-mist);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 9px 11px;
+}
+
+/* Four-Option Light Breakdown */
+.opt-light-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.opt-light-item {
+  border-radius: 11px;
+  padding: 7px 10px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: #fff;
+}
+.opt-light-correct {
+  background: #ECFDF5;
+  border-color: rgba(30, 148, 132, 0.5);
+  color: #0F5132;
+}
+.opt-light-wrong {
+  background: #FFF5F5;
+  border-color: rgba(200, 16, 46, 0.25);
+  color: #334155;
+}
+
+/* Law Numbers Quick-Ref Table */
+.num-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.num-table th, .num-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.45;
+}
+.num-table th {
+  background: var(--fire-navy);
+  color: var(--fire-yellow);
+  font-weight: 900;
+  font-size: 10.5px;
+}
+.num-table tr:nth-child(even) td {
+  background: #F8FAFC;
+}
+
+/* Interactive Animation Stage */
+.anim-box {
+  background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+  border: 2px solid #334155;
+  border-radius: 16px;
+  padding: 11px;
+  color: #F8FAFC;
+}
+.anim-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+}
+.anim-caption {
+  margin-top: 8px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #E2E8F0;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+@keyframes riseSmoke {
+  0% { transform: translateY(8px); opacity: 0.25; }
+  50% { opacity: 0.9; }
+  100% { transform: translateY(-18px); opacity: 0.1; }
+}
+@keyframes fallArrow {
+  0% { transform: translateY(-8px); opacity: 0.25; }
+  50% { opacity: 0.95; }
+  100% { transform: translateY(14px); opacity: 0.15; }
+}
+@keyframes flameFlicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.92; }
+  50% { transform: scaleY(1.12) scaleX(0.95); opacity: 1; }
+}
+@keyframes dashFlow {
+  to { stroke-dashoffset: -28; }
+}
+@keyframes shockPulse {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(1.25); opacity: 0.15; }
+}
+.svg-rise { animation: riseSmoke 2.2s ease-in-out infinite; }
+.svg-fall { animation: fallArrow 2.2s ease-in-out infinite; }
+.svg-flame { transform-box: fill-box; transform-origin: center bottom; animation: flameFlicker 1.2s ease-in-out infinite; }
+.svg-flow { stroke-dasharray: 7 7; animation: dashFlow 1.2s linear infinite; }
+.svg-shock { transform-box: fill-box; transform-origin: center; animation: shockPulse 1.5s ease-out infinite; }
 
 /* Stat Box */
 .stat-grid {
@@ -600,6 +708,29 @@ button:disabled {
   animation: fadeIn 0.18s ease-out;
 }
 .toast-warn { background: var(--fire-red); color: #fff; }
+
+/* Essay Handwritten Photo Upload */
+.essay-photo-box {
+  background: #F8FAFC;
+  border: 1.5px solid var(--border);
+  border-radius: 15px;
+  padding: 11px 12px;
+}
+.essay-photo-preview {
+  background: #fff;
+  border: 1.5px solid rgba(30, 148, 132, 0.35);
+  border-radius: 12px;
+  padding: 8px;
+}
+.essay-photo-thumb {
+  width: 76px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: #E2E8F0;
+  flex-shrink: 0;
+}
 
 /* Animations */
 .fade-in { animation: fadeIn 0.2s ease-out; }

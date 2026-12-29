@@ -1,5 +1,6 @@
 import { LAWS_MASTER } from "../data/laws.js";
 import { escapeHtml } from "../core/utils.js";
+import { renderAnimationHtml } from "./animations.js";
 import { renderQuestionCardHtml } from "./questionCard.js";
 
 function formatCloakText(raw, cloakOn, revealedMap, cardKey) {
@@ -20,8 +21,8 @@ export function renderCoach(container, ctx) {
     const subjFilter = cv.subjectFilter || "ALL";
     const filterGroups = [
       { id: "ALL", label: `全部 (${allChapters.length})` },
-      { id: "消防法規", label: "📜 消防法規" },
-      { id: "火災學", label: "🔥 火災學" },
+      { id: "消防法規", label: "📜 消防法規 (35%)" },
+      { id: "火災學", label: "🔥 火災學 (35%)" },
       { id: "物理化學", label: "⚗️ 物化" },
       { id: "法學英文", label: "⚖️ 法英" },
       { id: "國文", label: "✍️ 國文" }
@@ -35,10 +36,10 @@ export function renderCoach(container, ctx) {
 
     container.innerHTML = `
       <div class="card card-navy col-sm fade-in">
-        <div style="font-size:12px;font-weight:900;" class="text-yellow">🎓 116 全五科陪跑教室（15 大藍圖全覆蓋）</div>
-        <div style="font-size:16px;font-weight:900;">先開重點遮蔽背圖卡 ➔ 讀完立即快考</div>
+        <div style="font-size:12px;font-weight:900;" class="text-yellow">🎓 116 旗艦動畫陪跑教室（${allChapters.length} 大藍圖全覆蓋）</div>
+        <div style="font-size:16px;font-weight:900;">互動動畫圖解 ➔ 遮蔽挖空背誦 ➔ 立即快考</div>
         <div style="font-size:11.5px;color:#CBD5E1;line-height:1.5;">
-          全 ${allChapters.length} 課 ${allChapters.reduce((a, c) => a + c.cards.length, 0)} 張高頻重點卡皆對應 116 考選部命題重心，閱讀紀錄與快考星等即時自動備份！
+          全 ${allChapters.length} 課 ${allChapters.reduce((a, c) => a + c.cards.length, 0)} 張高頻圖卡，兩大加權主科（70%）獨家內建 10 組互動動畫圖解與 MOJ 核實法條，翻卡即自動存檔！
         </div>
       </div>
 
@@ -57,15 +58,17 @@ export function renderCoach(container, ctx) {
           const totalCount = ch.cards.length;
           const readPct = Math.round((readCount / Math.max(1, totalCount)) * 100);
           const stars = "⭐".repeat(p.stars || 0) + "☆".repeat(3 - (p.stars || 0));
+          const animCount = ch.cards.filter((c) => c.animId).length;
           return `
             <button type="button" class="card card-press col-sm" style="width:100%;text-align:left;" data-action="open-coach-ch" data-chid="${ch.id}">
               <div class="row-between">
                 <div class="row min-w-0">
                   <div style="width:46px;height:46px;border-radius:15px;background:var(--fire-mist);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">${ch.icon}</div>
                   <div class="min-w-0">
-                    <div class="row" style="gap:5px;">
+                    <div class="row wrap" style="gap:4px;">
                       <span class="pill pill-red">${escapeHtml(ch.num)}</span>
-                      <span style="font-size:10.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" class="text-muted">${escapeHtml(ch.lawBadge)}</span>
+                      ${animCount > 0 ? `<span class="pill pill-navy">🎬 動畫×${animCount}</span>` : ""}
+                      <span style="font-size:10px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" class="text-muted">${escapeHtml(ch.lawBadge)}</span>
                     </div>
                     <div style="font-size:14px;font-weight:900;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(ch.title)}</div>
                     <div style="font-size:11px;font-weight:700;margin-top:2px;" class="text-muted">
@@ -136,6 +139,8 @@ export function renderCoach(container, ctx) {
           </div>
         </div>
 
+        ${card.animId ? renderAnimationHtml(card.animId, runtime.animStates) : ""}
+
         <div class="card card-amber" style="padding:10px 12px;font-size:12.5px;font-weight:900;line-height:1.55;">
           🗣️ 口訣：${escapeHtml(card.rhyme)}
         </div>
@@ -194,6 +199,6 @@ export function renderCoach(container, ctx) {
       <button type="button" class="btn btn-sm btn-white" data-action="coach-return-cards">← 回圖卡</button>
       <span style="font-size:12px;font-weight:900;">⚡ ${escapeHtml(ch.num)} 快考第 ${cv.quizIdx + 1} / ${cv.quizQs.length} 題</span>
     </div>
-    ${renderQuestionCardHtml(q, cv.quizSelected, "coach-pick", "coach-next", "coach", cv.aiStyle, state.pocketCards)}
+    ${renderQuestionCardHtml(q, cv.quizSelected, "coach-pick", "coach-next", "coach", cv.aiStyle, state.pocketCards, runtime.animStates)}
   `;
 }

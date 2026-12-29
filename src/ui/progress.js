@@ -1,21 +1,73 @@
 import { BLUEPRINT_15, SUBJECT_CONFIG } from "../data/config.js";
-import { computeProgressMetrics } from "../core/scoring.js";
+import { computeProgressMetrics, computeTagDiagnostics } from "../core/scoring.js";
 import { escapeHtml } from "../core/utils.js";
+
+function renderDiagnosticGroup(title, subtitle, rows) {
+  return `
+    <div class="col-sm" style="margin-top:6px;">
+      <div class="row-between">
+        <div style="font-size:12px;font-weight:900;">${title}</div>
+        <span style="font-size:10px;" class="text-muted">${subtitle}</span>
+      </div>
+      ${rows.map((r) => {
+        const barPct = r.firstAcc !== null ? r.firstAcc : 0;
+        const barColor =
+          r.status === "strong"
+            ? "var(--fire-green)"
+            : r.status === "mid"
+              ? "var(--fire-orange)"
+              : r.status === "weak"
+                ? "var(--fire-red)"
+                : "#CBD5E1";
+        return `
+          <div class="diag-row">
+            <div class="row-between" style="gap:6px;">
+              <div class="min-w-0">
+                <div style="font-size:12px;font-weight:900;">${r.icon} ${escapeHtml(r.label)}</div>
+                <div style="font-size:10px;" class="text-muted">
+                  已測 ${r.answered}/${r.total} 題 •
+                  ${r.answered > 0
+                    ? `<b>首刷 ${r.firstAcc}%</b> vs 目前 ${r.latestAcc}%${r.illusionGap >= 15 ? ` <span class="text-orange">⚠️ 複習虛高+${r.illusionGap}%</span>` : ""}`
+                    : "尚未作答，點右側直接開刷"}
+                </div>
+              </div>
+              <div class="row shrink-0" style="gap:5px;">
+                <span class="pill ${r.pillCls}">${r.statusLabel}</span>
+                <button type="button" class="btn btn-xs btn-navy" data-action="drill-tag" data-tag="${r.id}" data-mode="${r.answered > 0 && r.weakQIds.length > 0 ? "weak" : "all"}" ${r.total === 0 ? "disabled" : ""}>
+                  🎯 專刷
+                </button>
+              </div>
+            </div>
+            <div class="bar-track" style="height:6px;margin-top:6px;">
+              <div class="bar-fill" style="width:${barPct}%;background:${barColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
 
 export function renderProgress(container, ctx) {
   const { state, allQuestions, allChapters, allEssays } = ctx;
   const m = computeProgressMetrics(state, allQuestions, allChapters, allEssays);
+  const diag = computeTagDiagnostics(state, allQuestions);
   const gaugePct = Math.min(100, Math.max(0, m.displayAvg));
   const years = [111, 112, 113, 114, 115];
 
   const gaugeColor =
-    m.displayAvg >= 60 ? "var(--fire-green)" : m.displayAvg >= 55 ? "var(--fire-yellow)" : "var(--fire-red)";
+    m.displayAvg >= 60
+      ? "var(--fire-green)"
+      : m.displayAvg >= 50
+        ? "var(--fire-yellow)"
+        : "var(--fire-red)";
+  const coreContrib = state.progressGaugeMode === "target" ? m.weightedCoreTarget : m.weightedCoreScore;
 
   container.innerHTML = `
-    <!-- 55 / 60 上榜雙線儀表板 -->
+    <!-- 官方加權 50 / 55 / 60 上榜三線儀表板 -->
     <div class="card card-navy col-lg fade-in">
       <div class="row-between">
-        <div style="font-size:12.5px;font-weight:900;" class="text-yellow">🎯 116 上榜門檻雙線儀表板</div>
+        <div style="font-size:12px;font-weight:900;" class="text-yellow">🎯 116 考選部官方加權儀表板（35/35/10/10/10）</div>
         <div style="background:rgba(255,255,255,0.12);padding:3px;border-radius:11px;display:flex;gap:3px;">
           <button type="button" class="btn btn-xs ${state.progressGaugeMode === "actual" ? "btn-yellow" : "btn-glass"}" data-action="set-gauge-mode" data-mode="actual">實戰估算</button>
           <button type="button" class="btn btn-xs ${state.progressGaugeMode === "target" ? "btn-yellow" : "btn-glass"}" data-action="set-gauge-mode" data-mode="target">目標沙盤</button>
@@ -24,16 +76,22 @@ export function renderProgress(container, ctx) {
 
       <div class="row-between" style="align-items:flex-end;">
         <div>
-          <div style="font-size:11px;color:#CBD5E1;font-weight:700;">
-            ${state.progressGaugeMode === "target" ? "五科戰略配分平均" : "即時實戰預估平均（含選擇＋申論/作文加權）"}
+          <div style="font-size:10.5px;color:#CBD5E1;font-weight:700;">
+            ${state.progressGaugeMode === "target"
+              ? "官方加權目標總成績（一般警察規則§11）"
+              : "官方加權實戰預估（含首刷真功夫＋申論/作文）"}
           </div>
           <div style="font-size:38px;font-weight:900;line-height:1.1;margin-top:3px;color:${gaugeColor};">
             ${m.displayAvg}<span style="font-size:14px;margin-left:3px;">分</span>
           </div>
+          <div style="font-size:10.5px;color:#94A3B8;font-weight:700;margin-top:2px;">
+            兩大加權科貢獻 <b class="text-yellow">${coreContrib} / 70 分</b>${state.progressGaugeMode === "actual" ? `（五科均 ${m.simpleAvg} 分）` : ""}
+          </div>
         </div>
-        <div style="text-align:right;font-size:10.5px;line-height:1.6;">
-          <div class="text-yellow" style="font-weight:900;">🟡 55.00分 錄取目標 (275/500)</div>
-          <div class="text-green" style="font-weight:900;">🟢 60.00分 安全穩榜 (300/500)</div>
+        <div style="text-align:right;font-size:10px;line-height:1.65;">
+          <div style="color:#FDE047;font-weight:900;">🟡 50.00 近5年錄取線</div>
+          <div style="color:#FB923C;font-weight:900;">🟠 55.00 安全穩上線</div>
+          <div class="text-green" style="font-weight:900;">🟢 60.00 高分前段班</div>
         </div>
       </div>
 
@@ -41,21 +99,38 @@ export function renderProgress(container, ctx) {
         <div class="bar-track bar-track-dark">
           <div class="bar-fill" style="width:${gaugePct}%;background:${gaugeColor};"></div>
         </div>
+        <div class="gauge-marker gauge-marker-50">
+          <span class="gauge-lbl" style="color:#FDE047;">50錄取</span>
+          <div class="gauge-line" style="background:#FDE047;"></div>
+        </div>
         <div class="gauge-marker gauge-marker-55">
-          <div class="gauge-line" style="background:var(--fire-yellow);"></div>
-          <span class="gauge-lbl text-yellow">55錄取</span>
+          <div class="gauge-line" style="background:#FB923C;"></div>
+          <span class="gauge-lbl" style="color:#FB923C;">55穩上</span>
         </div>
         <div class="gauge-marker gauge-marker-60">
-          <span class="gauge-lbl text-green">60安全</span>
+          <span class="gauge-lbl text-green">60前段</span>
           <div class="gauge-line" style="background:var(--fire-green);"></div>
         </div>
       </div>
 
       <div class="grid-3" style="text-align:center;">
-        <div class="pill ${m.displayAvg >= 55 ? "pill-green" : "pill-red"}" style="justify-content:center;padding:6px;">${m.displayAvg >= 55 ? "🟢" : "🔴"} 總均≥55</div>
+        <div class="pill ${m.displayAvg >= 50 ? "pill-green" : "pill-red"}" style="justify-content:center;padding:6px;">${m.displayAvg >= 50 ? "🟢" : "🔴"} 加權≥50</div>
         <div class="pill ${!m.hasZeroSubject ? "pill-green" : "pill-red"}" style="justify-content:center;padding:6px;">${!m.hasZeroSubject ? "🟢" : "🔴"} 無單科零分</div>
         <div class="pill pill-yellow" style="justify-content:center;padding:6px;">🏃 體測10/9</div>
       </div>
+    </div>
+
+    <!-- 🎯 兩大加權科考點弱點診斷雷達（首次正確率 vs 複習正確率） -->
+    <div class="card col fade-in" style="border:2px solid var(--fire-red);">
+      <div class="row-between">
+        <div>
+          <div style="font-size:13px;font-weight:900;">🎯 兩大加權科（占70%）考點弱點診斷雷達</div>
+          <div style="font-size:10.5px;" class="text-muted">區分「首次盲做正確率」vs「複習正確率」，戳破背答案假象・點「專刷」直擊弱點</div>
+        </div>
+      </div>
+      ${renderDiagnosticGroup("📜 消防與災害防救法規概要（35%）", "4 大法規＋3 大高頻題型", diag.fireLaw)}
+      <div style="height:1px;background:var(--border);margin:6px 0;"></div>
+      ${renderDiagnosticGroup("🔥 火災學概要（35%）", "7 大命題核心分類", diag.fireSci)}
     </div>
 
     <!-- 進度節奏雷達 -->
@@ -83,38 +158,49 @@ export function renderProgress(container, ctx) {
         </div>
       </div>
       <div class="card card-amber" style="padding:10px 12px;font-size:11.5px;font-weight:700;line-height:1.55;">
-        ⚡ <b>本週補洞處方</b>：優先拉升「<span class="text-red">${escapeHtml(m.weakest.short)}</span>」，每日 ${state.dailyMinutes} 分鐘＝陪跑遮蔽背 1 課＋刷題 ${m.dailyNeeded} 題＋每週至少寫 1 篇申論／作文。
+        ⚡ <b>加權投報率最高處方</b>：優先攻克「<span class="text-red">${escapeHtml(m.weakest.short)}（權重 ${Math.round(m.weakest.examWeight * 100)}%）</span>」，每日 ${state.dailyMinutes} 分鐘＝動畫圖卡遮蔽 1 課＋專刷弱點 ${m.dailyNeeded} 題＋每週練寫 1 篇申論。
       </div>
     </div>
 
     <!-- 五大考科戰略配分沙盤 -->
     <div class="col">
-      <div style="font-size:12.5px;font-weight:900;padding:0 2px;">📚 五大考科實戰估分 & 配分沙盤（目標均 ${m.targetAvg} 分）</div>
+      <div style="font-size:12.5px;font-weight:900;padding:0 2px;">📚 五大考科加權實戰估分 & 配分沙盤（加權目標 ${m.targetAvg} 分）</div>
       ${m.perSubject.map((s) => {
-        const pillCls = s.estScore >= 60 ? "pill-green" : s.estScore >= 55 ? "pill-yellow" : "pill-red";
-        const pillTxt = s.estScore >= 60 ? "🟢 達60安全" : s.estScore >= 55 ? "🟡 達55錄取" : "🔴 未達55線";
+        const pillCls = s.estScore >= 65 ? "pill-green" : s.estScore >= 50 ? "pill-yellow" : "pill-red";
+        const pillTxt = s.estScore >= 65 ? "🟢 強科領先" : s.estScore >= 50 ? "🟡 達50基本" : "🔴 待拉抬";
         const needEssayWarn = s.essayWeight > 0 && s.essayPracticedCount === 0;
+        const maxWeightPts = Math.round(s.examWeight * 100);
         return `
-          <div class="card col-sm">
+          <div class="card col-sm" style="${s.isCoreWeighted ? "border-left:4px solid var(--fire-red);" : ""}">
             <div class="row-between">
               <div>
-                <div style="font-size:13px;font-weight:900;">${s.icon} ${escapeHtml(s.short)}</div>
-                <div style="font-size:10px;" class="text-muted">${escapeHtml(s.examFormat)}</div>
+                <div class="row" style="gap:5px;">
+                  <span style="font-size:13px;font-weight:900;">${s.icon} ${escapeHtml(s.short)}</span>
+                  <span class="pill ${s.isCoreWeighted ? "pill-red" : "pill-mist"}">加權 ${maxWeightPts}%</span>
+                </div>
+                <div style="font-size:10px;margin-top:2px;" class="text-muted">${escapeHtml(s.examFormat)}</div>
               </div>
-              <span class="pill ${pillCls}">${pillTxt} (估${s.estScore}分)</span>
+              <div style="text-align:right;">
+                <span class="pill ${pillCls}">${pillTxt} (估${s.estScore}分)</span>
+                <div style="font-size:10px;font-weight:900;margin-top:2px;" class="text-muted">加權貢獻 ${s.weightedPoints}/${maxWeightPts}</div>
+              </div>
             </div>
 
-            ${s.essayWeight > 0 ? `
-              <div class="row wrap" style="gap:6px;font-size:10.5px;font-weight:800;">
-                <span class="pill pill-mist">選擇估 ${s.mcqEst} 分 (${Math.round(s.mcqWeight * 100)}%)</span>
+            <div class="row wrap" style="gap:5px;font-size:10.5px;font-weight:800;">
+              ${s.appDone > 0 ? `
+                <span class="pill pill-navy">首刷 ${s.firstAcc}%</span>
+                <span class="pill pill-mist">目前 ${s.acc}%</span>
+              ` : ""}
+              ${s.essayWeight > 0 ? `
+                <span class="pill pill-mist">選擇估 ${s.mcqEst} 分</span>
                 <span class="pill ${needEssayWarn ? "pill-orange" : "pill-green"}">
-                  ${s.id === "chinese" ? "作文" : "申論"}估 ${s.essayEst} 分 (${Math.round(s.essayWeight * 100)}%)${needEssayWarn ? "・尚未練寫" : ""}
+                  ${s.id === "chinese" ? "作文" : "申論"}估 ${s.essayEst} 分${needEssayWarn ? "・尚未練寫" : ""}
                 </span>
-              </div>
-            ` : ""}
+              ` : ""}
+            </div>
 
             <div class="bar-track" style="height:8px;">
-              <div class="bar-fill" style="width:${s.pct}%;background:var(--fire-navy);"></div>
+              <div class="bar-fill" style="width:${s.pct}%;background:${s.isCoreWeighted ? "var(--fire-red)" : "var(--fire-navy)"};"></div>
             </div>
 
             <div class="row-between" style="font-size:11px;font-weight:700;">
@@ -134,10 +220,10 @@ export function renderProgress(container, ctx) {
       }).join("")}
     </div>
 
-    <!-- 15 大核心章節藍圖 -->
+    <!-- 核心章節藍圖 -->
     <div class="card col">
       <div class="row-between">
-        <div style="font-size:12.5px;font-weight:900;">🗺️ 116 考科 15 大核心章節 (${m.blueprintDone}/15)</div>
+        <div style="font-size:12.5px;font-weight:900;">🗺️ 116 考科 ${BLUEPRINT_15.length} 大核心章節 (${m.blueprintDone}/${BLUEPRINT_15.length})</div>
         <button type="button" class="btn btn-xs btn-navy" data-action="sync-blueprint">⚡ 同步陪跑</button>
       </div>
       <div class="col-sm">

@@ -22,7 +22,13 @@ export function renderHome(container, ctx) {
     : state.readingSession?.lastActivityLabel;
 
   const borderColor =
-    m.displayAvg >= 60 ? "var(--fire-green)" : m.displayAvg >= 55 ? "var(--fire-yellow)" : "var(--fire-red)";
+    m.displayAvg >= 60
+      ? "var(--fire-green)"
+      : m.displayAvg >= 50
+        ? "var(--fire-yellow)"
+        : "var(--fire-red)";
+
+  const coreVal = state.progressGaugeMode === "target" ? m.weightedCoreTarget : m.weightedCoreScore;
 
   container.innerHTML = `
     <!-- 雙倒數 -->
@@ -51,36 +57,36 @@ export function renderHome(container, ctx) {
       </button>
     ` : ""}
 
-    <!-- 上榜門檻摘要卡 -->
+    <!-- 上榜門檻摘要卡（考選部官方 35/35/10/10/10 加權） -->
     <div class="card card-press col fade-in" style="border:2px solid ${borderColor};cursor:pointer;" data-action="switch-tab" data-tab="progress">
       <div class="row-between">
-        <div style="font-size:12.5px;font-weight:900;">📊 116 上榜門檻雷達（實戰含申論/作文）</div>
+        <div style="font-size:12px;font-weight:900;">📊 116 官方加權落點雷達（法規35%＋火災學35%）</div>
         <span class="pill ${m.paceStatus === "ahead" ? "pill-green" : m.paceStatus === "behind" ? "pill-red" : "pill-navy"}">${m.paceLabel}</span>
       </div>
       <div class="stat-grid">
         <div class="stat-cell">
-          <div class="stat-lbl">預估總平均</div>
-          <div class="stat-val ${m.displayAvg >= 60 ? "text-green" : m.displayAvg >= 55 ? "text-orange" : "text-red"}">${m.displayAvg}<span style="font-size:11px;">分</span></div>
+          <div class="stat-lbl">官方加權總分</div>
+          <div class="stat-val ${m.displayAvg >= 60 ? "text-green" : m.displayAvg >= 50 ? "text-orange" : "text-red"}">${m.displayAvg}<span style="font-size:11px;">分</span></div>
         </div>
         <div class="stat-cell">
-          <div class="stat-lbl">陪跑圖卡已讀</div>
+          <div class="stat-lbl">兩大專業(占70)</div>
+          <div class="stat-val text-red">${coreVal}<span style="font-size:11px;" class="text-muted">/70</span></div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-lbl">精讀圖卡 / 藍圖</div>
           <div class="stat-val">${m.readCards}<span style="font-size:11px;" class="text-muted">/${m.totalCards}</span></div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-lbl">核心藍圖</div>
-          <div class="stat-val">${m.blueprintDone}<span style="font-size:11px;" class="text-muted">/15</span></div>
         </div>
       </div>
       <div class="row-between" style="font-size:11px;font-weight:700;">
         <span class="text-muted">今日戰績：答 ${m.todayLog.answers} 題・讀 ${m.todayLog.cardsRead} 卡・申論 ${m.todayLog.essays} 篇</span>
-        <span class="text-red" style="font-weight:900;">進度詳情 ➔</span>
+        <span class="text-red" style="font-weight:900;">弱點診斷 ➔</span>
       </div>
     </div>
 
-    <!-- 母法核實徽章 -->
+    <!-- 母法核實 & 116 範圍汰除快速入口 -->
     <button type="button" class="card card-green card-press row-between" style="width:100%;padding:10px 13px;text-align:left;" data-action="open-law-vault" data-subtab="laws">
       <div style="font-size:11px;font-weight:900;line-height:1.45;" class="text-green">
-        ✅ 中華民國現行母法核實｜消防法113/11/29・檢修辦法115/02/25・災防法114/05/28・緊醫法納考
+        ✅ MOJ 現行母法 60+ 條逐條核實｜考頻熱度・數字罰則速查表・116 必考vs汰除範圍
       </div>
       <span class="text-green shrink-0" style="font-weight:900;">↗</span>
     </button>
@@ -88,15 +94,15 @@ export function renderHome(container, ctx) {
     <!-- 陪跑教室 Hero -->
     <div class="card card-navy card-press col" style="cursor:pointer;" data-action="switch-tab" data-tab="coach" data-submode="list">
       <div class="row-between">
-        <span class="pill pill-yellow">🎓 陪跑教室 SOP 2.2</span>
-        <span style="font-size:11px;font-weight:700;color:#CBD5E1;">${allChapters.length} 大章節・閱讀即自動存檔</span>
+        <span class="pill pill-yellow">🎓 旗艦動畫陪跑 v4.0</span>
+        <span style="font-size:11px;font-weight:700;color:#CBD5E1;">${allChapters.length} 大章節・互動圖解＋遮蔽背誦</span>
       </div>
-      <div style="font-size:17px;font-weight:900;">圖卡重點遮蔽 ➔ 讀完立即快考</div>
+      <div style="font-size:17px;font-weight:900;">互動動畫圖解 ➔ 遮蔽挖空 ➔ 立即快考</div>
       <div style="font-size:12px;color:#CBD5E1;line-height:1.5;">
-        涵蓋消防法、災防法(114新修)、緊醫法、公共危險物品與火災學核心。每次翻卡、挖空揭曉皆即時自動備份！
+        兩大加權主科（70%）獨家內建閃燃/複燃、煙囪效應、抽孔、沸溢/BLEVE、公危倉庫、LPG串接與113新法罰則等互動動畫圖卡！
       </div>
       <div class="row-between text-yellow" style="font-size:12px;font-weight:900;padding-top:4px;">
-        <span>🔥 進入陪跑教室</span>
+        <span>🔥 進入旗艦陪跑教室</span>
         <span>開始學習 ➔</span>
       </div>
     </div>
@@ -109,8 +115,8 @@ export function renderHome(container, ctx) {
           <span class="pill pill-red">${allQuestions.filter((q) => q.legal_status !== "OUT_OF_SCOPE_116").length} 題</span>
         </div>
         <div>
-          <div style="font-size:14px;font-weight:900;">翻卡刷題＆快閃</div>
-          <div style="font-size:11px;" class="text-muted">舊題新解＋關鍵字搜尋</div>
+          <div style="font-size:14px;font-weight:900;">四選項拆彈刷題</div>
+          <div style="font-size:11px;" class="text-muted">A/B/C/D逐項勘誤＋標籤專刷</div>
         </div>
       </button>
 
@@ -121,18 +127,18 @@ export function renderHome(container, ctx) {
         </div>
         <div>
           <div style="font-size:14px;font-weight:900;">1:1 全真模擬考</div>
-          <div style="font-size:11px;" class="text-muted">倒數畫卡＋交卷逐題詳解</div>
+          <div style="font-size:11px;" class="text-muted">111–115 原卷＋逐題詳解</div>
         </div>
       </button>
 
       <button type="button" class="card card-press col" style="text-align:left;min-height:112px;justify-content:space-between;" data-action="switch-tab" data-tab="essay">
         <div class="row-between">
           <span style="font-size:22px;">✍️</span>
-          <span class="pill pill-orange">含國文作文</span>
+          <span class="pill pill-orange">含拍照AI批改</span>
         </div>
         <div>
           <div style="font-size:14px;font-weight:900;">申論＆作文工坊</div>
-          <div style="font-size:11px;" class="text-muted">草稿即時存＋AI批改</div>
+          <div style="font-size:11px;" class="text-muted">30題高分擬答＋手寫拍照批改</div>
         </div>
       </button>
 

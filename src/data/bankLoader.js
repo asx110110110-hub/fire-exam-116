@@ -53,6 +53,8 @@ function normalizeQuestion(item) {
     legal_status: item.legal_status || "VALID",
     calc_level: item.calc_level || "CONCEPT_ZERO_FORMULA",
     law_ref_ids: Array.isArray(item.law_ref_ids) ? item.law_ref_ids : [],
+    exam_tags: Array.isArray(item.exam_tags) ? item.exam_tags : [],
+    anim_id: item.anim_id || null,
     stem: item.stem,
     options: item.options || { A: "", B: "", C: "", D: "" },
     official_original_answer: orig,

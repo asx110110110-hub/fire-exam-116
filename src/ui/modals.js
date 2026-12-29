@@ -1,5 +1,6 @@
-import { GITHUB_ACTION_YAML } from "../data/config.js";
-import { LAWS_MASTER } from "../data/laws.js";
+import { GITHUB_ACTION_YAML, SYLLABUS_116_SCOPE } from "../data/config.js";
+import { LAW_NUMBERS_TABLE, LAWS_MASTER } from "../data/laws.js";
+import { computeLawFrequency } from "../core/scoring.js";
 import { listSnapshots } from "../core/storage.js";
 import { escapeHtml, formatDateTimeShort } from "../core/utils.js";
 
@@ -124,8 +125,8 @@ export async function renderSyncModal(subTab, ctx) {
             </div>
 
             <div class="col-sm" style="padding-top:10px;border-top:1.5px solid var(--border);">
-              <div style="font-size:12.5px;font-weight:900;">🤖 Gemini API Key（選填・僅存本機）</div>
-              <div style="font-size:11px;" class="text-muted">填入免費 Google AI Studio Key 後，申論工坊可使用 Gemini 2.5 Flash 逐點批改給分。</div>
+              <div style="font-size:12.5px;font-weight:900;">🤖 Gemini API Key（免費・僅存本機）</div>
+              <div style="font-size:11px;" class="text-muted">填入免費 Google AI Studio Key 後，申論工坊可使用 Gemini 2.5 Flash 進行文字＆「手寫申論紙拍照」多模態逐點閱卷！</div>
               <input id="gemini-key-input" type="password" class="input" placeholder="AIzaSy..." value="${escapeHtml(state.geminiApiKey || "")}">
               <button type="button" class="btn btn-green btn-sm" data-action="save-gemini-key">💾 儲存 API Key</button>
             </div>
@@ -154,14 +155,52 @@ export async function renderSyncModal(subTab, ctx) {
   `;
 }
 
-export function renderLawVaultModal(subTab, searchQuery = "") {
+function renderNumbersSection(title, rows) {
+  return `
+    <div class="col-sm">
+      <div style="font-size:12.5px;font-weight:900;color:var(--fire-navy);">${title}</div>
+      <div style="overflow-x:auto;border:1.5px solid var(--border);border-radius:12px;">
+        <table class="num-table">
+          <thead>
+            <tr>
+              <th style="width:36%;">考點事項</th>
+              <th style="width:20%;">法條</th>
+              <th style="width:24%;">必背數字/罰則</th>
+              <th style="width:20%;">考場陷阱</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r) => `
+              <tr>
+                <td style="font-weight:800;">${escapeHtml(r.item)}</td>
+                <td class="text-muted" style="font-weight:700;">${escapeHtml(r.law)}</td>
+                <td class="text-red" style="font-weight:900;">${escapeHtml(r.val)}</td>
+                <td class="text-muted">${escapeHtml(r.note)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+export function renderLawVaultModal(subTab = "laws", searchQuery = "", opts = {}) {
   const root = document.getElementById("modal-root");
   if (!root) return;
 
+  const allQuestions = opts.allQuestions || [];
+  const lawGroup = opts.lawGroup || "ALL";
+  const freqMap = computeLawFrequency(allQuestions);
+  const outScopeQs = allQuestions.filter((q) => q.legal_status === "OUT_OF_SCOPE_116");
+  const totalLaws = Object.keys(LAWS_MASTER).length;
   const kw = searchQuery.trim().toLowerCase();
-  const laws = Object.values(LAWS_MASTER).filter((l) => {
+
+  const lawEntries = Object.entries(LAWS_MASTER).filter(([id, l]) => {
+    if (lawGroup !== "ALL" && l.lawGroup !== lawGroup) return false;
     if (!kw) return true;
     return (
+      id.toLowerCase().includes(kw) ||
       l.lawName.toLowerCase().includes(kw) ||
       l.articleNo.toLowerCase().includes(kw) ||
       l.fullText.toLowerCase().includes(kw) ||
@@ -169,47 +208,128 @@ export function renderLawVaultModal(subTab, searchQuery = "") {
     );
   });
 
+  // Sort laws by frequency desc when searching/viewing all so hot exam articles rise up when relevant, keeping law order tie-break
+  const groupChips = [
+    { id: "ALL", label: `全部 (${totalLaws})` },
+    { id: "fire", label: "🚒 消防法" },
+    { id: "hazmat", label: "☣️ 公危＆LPG" },
+    { id: "disaster", label: "🌪️ 災防法" },
+    { id: "ems", label: "🚑 緊醫法＆EMT" }
+  ];
+
   root.innerHTML = `
     <div class="modal-backdrop" data-action="modal-backdrop">
       <div class="modal-panel">
         <div class="modal-header">
-          <div style="font-size:14.5px;font-weight:900;" class="text-yellow">📜 中華民國現行母法主檔 (${Object.keys(LAWS_MASTER).length} 條)</div>
+          <div>
+            <div style="font-size:14px;font-weight:900;" class="text-yellow">📜 MOJ 現行母法庫・考頻・數字表・116範圍</div>
+            <div style="font-size:10px;color:#CBD5E1;margin-top:2px;">逐條核實全國法規資料庫（${totalLaws} 條現行核心條文）</div>
+          </div>
           <button type="button" class="modal-close" data-action="close-modal">✕</button>
         </div>
 
-        <div class="grid-3" style="padding:10px 14px 0;">
-          <button type="button" class="btn btn-sm ${subTab === "laws" ? "btn-navy" : "btn-mist"}" data-action="open-law-vault" data-subtab="laws">現行母法</button>
-          <button type="button" class="btn btn-sm ${subTab === "import" ? "btn-navy" : "btn-mist"}" data-action="open-law-vault" data-subtab="import">匯入題庫</button>
-          <button type="button" class="btn btn-sm ${subTab === "cron" ? "btn-navy" : "btn-mist"}" data-action="open-law-vault" data-subtab="cron">每月核對</button>
+        <div class="grid-4" style="padding:10px 14px 0;">
+          <button type="button" class="btn btn-xs ${subTab === "laws" ? "btn-navy" : "btn-mist"}" data-action="open-law-vault" data-subtab="laws">📜 現行母法</button>
+          <button type="button" class="btn btn-xs ${subTab === "numbers" ? "btn-navy" : "btn-mist"}" data-action="open-law-vault" data-subtab="numbers">🔢 數字罰則</button>
+          <button type="button" class="btn btn-xs ${subTab === "scope" ? "btn-navy" : "btn-mist"}" data-action="open-law-vault" data-subtab="scope">🎯 116範圍</button>
+          <button type="button" class="btn btn-xs ${subTab === "tools" || subTab === "import" || subTab === "cron" ? "btn-navy" : "btn-mist"}" data-action="open-law-vault" data-subtab="tools">⚙️ 匯入排程</button>
         </div>
 
         <div class="modal-body">
           ${subTab === "laws" ? `
-            <input type="search" id="law-search-input" class="input" placeholder="🔍 搜尋條號或關鍵字（例：43-1、倉庫、吹哨、警戒區...）" value="${escapeHtml(searchQuery)}">
-            ${laws.map((l) => `
-              <div class="card col-sm" style="padding:12px;background:var(--fire-mist);">
-                <div class="row-between">
-                  <span style="font-size:12.5px;font-weight:900;">${escapeHtml(l.lawName)} ${escapeHtml(l.articleNo)}</span>
-                  <span class="pill pill-green">${escapeHtml(l.amendedLabel)}</span>
+            <div class="chip-row">
+              ${groupChips.map((g) => `
+                <button type="button" class="btn btn-xs shrink-0 ${lawGroup === g.id ? "btn-red" : "btn-mist"}" data-action="law-vault-group" data-group="${g.id}">${g.label}</button>
+              `).join("")}
+            </div>
+            <input type="search" id="law-search-input" class="input" placeholder="🔍 搜尋條號或關鍵字（例：43-1、§73-1、EMT、30倍、15人、消毒...）" value="${escapeHtml(searchQuery)}">
+            ${lawEntries.length === 0 ? `
+              <div class="card" style="text-align:center;padding:18px;font-size:12px;" class="text-muted">找不到符合「${escapeHtml(searchQuery)}」的條文。</div>
+            ` : lawEntries.map(([lawId, l]) => {
+              const freq = freqMap[lawId];
+              const hitCount = freq ? freq.count : 0;
+              const hitYears = freq && freq.years.length > 0 ? freq.years.join("/") : "";
+              return `
+                <div class="card col-sm" style="padding:12px;background:var(--fire-mist);">
+                  <div class="row-between" style="align-items:flex-start;">
+                    <div class="min-w-0">
+                      <div style="font-size:12.5px;font-weight:900;">${escapeHtml(l.lawName)} ${escapeHtml(l.articleNo)}</div>
+                      <div style="font-size:9.5px;" class="text-muted">PCODE: ${escapeHtml(l.pcode)}</div>
+                    </div>
+                    <span class="pill ${l.lawGroup === "out" ? "pill-orange" : "pill-green"} shrink-0">${escapeHtml(l.amendedLabel)}</span>
+                  </div>
+                  <div class="row wrap" style="gap:4px;">
+                    ${hitCount > 0 ? `<span class="pill pill-red">🔥 111–115 考過 ${hitCount} 次（${hitYears}年）</span>` : ""}
+                    ${l.badges.map((b) => `<span class="pill pill-mist text-red">${escapeHtml(b)}</span>`).join("")}
+                  </div>
+                  <div style="font-size:11.5px;line-height:1.6;color:#334155;">${escapeHtml(l.fullText)}</div>
+                  ${hitCount > 0 ? `
+                    <div style="padding-top:4px;">
+                      <button type="button" class="btn btn-xs btn-navy" data-action="drill-law" data-lawid="${escapeHtml(lawId)}" data-label="${escapeHtml(`${l.lawName} ${l.articleNo}`)}">
+                        🎯 一鍵專刷本條 ${hitCount} 題考古題 ➔
+                      </button>
+                    </div>
+                  ` : ""}
                 </div>
-                <div class="row wrap" style="gap:4px;">
-                  ${l.badges.map((b) => `<span class="pill pill-mist text-red">${escapeHtml(b)}</span>`).join("")}
+              `;
+            }).join("")}
+          ` : subTab === "numbers" ? `
+            <div class="card card-amber" style="padding:10px 12px;font-size:11px;font-weight:800;line-height:1.55;">
+              ⚡ 四大母法（消防法 113/11/29・公危辦法 113/07/16・災防法 114/05/28・緊醫法＋EMT 114/01/01）全部數字與罰則一次對照，考前 10 分鐘狂掃必勝！
+            </div>
+            ${renderNumbersSection("💰 一、罰鍰金額＆刑責階梯總表（3千 → 1,000萬）", LAW_NUMBERS_TABLE.fines)}
+            ${renderNumbersSection("⏱️ 二、期限・天數・年數・頻率總表", LAW_NUMBERS_TABLE.deadlines)}
+            ${renderNumbersSection("📐 三、距離・高度・面積・容量・重量總表", LAW_NUMBERS_TABLE.dimensions)}
+            ${renderNumbersSection("🔢 四、倍數・人數・比例・組織門檻總表", LAW_NUMBERS_TABLE.thresholds)}
+          ` : subTab === "scope" ? `
+            <div class="card card-navy col-sm" style="padding:12px;">
+              <div style="font-size:12px;font-weight:900;" class="text-yellow">⚖️ ${escapeHtml(SYLLABUS_116_SCOPE.officialRule)}</div>
+              <div style="font-size:11.5px;font-weight:900;color:#fff;">${escapeHtml(SYLLABUS_116_SCOPE.weightingFormula)}</div>
+              <div style="font-size:11px;color:#CBD5E1;line-height:1.55;">${escapeHtml(SYLLABUS_116_SCOPE.admissionRule)}</div>
+            </div>
+
+            <div class="col-sm">
+              <div style="font-size:12.5px;font-weight:900;color:var(--fire-green);">✅ 116 四等外軌必考核心範圍（占總分 70%）</div>
+              ${SYLLABUS_116_SCOPE.mustStudy.map((m) => `
+                <div class="card card-green col-sm" style="padding:11px;">
+                  <div class="row-between">
+                    <span style="font-size:12px;font-weight:900;">${escapeHtml(m.title)}</span>
+                    <span class="pill pill-green">${escapeHtml(m.weight)}</span>
+                  </div>
+                  <div style="font-size:10px;font-weight:800;" class="text-green">${escapeHtml(m.code)} • ${escapeHtml(m.date)}</div>
+                  <div style="font-size:11px;line-height:1.55;color:#1E293B;">${escapeHtml(m.notes)}</div>
                 </div>
-                <div style="font-size:11.5px;line-height:1.6;color:#334155;">${escapeHtml(l.fullText)}</div>
+              `).join("")}
+            </div>
+
+            <div class="col-sm">
+              <div style="font-size:12.5px;font-weight:900;color:var(--fire-red);">🚫 116 明確汰除／不會考範圍（絕不浪費時間！）</div>
+              ${SYLLABUS_116_SCOPE.excludedOutOfScope.map((ex) => `
+                <div class="card col-sm" style="padding:11px;background:#FFF5F5;border-color:rgba(200,16,46,0.3);">
+                  <div style="font-size:12px;font-weight:900;color:var(--fire-red);">${escapeHtml(ex.title)}</div>
+                  <div style="font-size:11px;line-height:1.5;color:#334155;"><b>淘汰依據：</b>${escapeHtml(ex.reason)}</div>
+                  <div style="font-size:11px;line-height:1.5;color:#0F5132;"><b>App 處置：</b>${escapeHtml(ex.action)}</div>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="card col-sm" style="padding:11px;background:var(--fire-mist);">
+              <div style="font-size:11.5px;font-weight:900;">🗑️ 題庫已自動隱藏之非 116 舊題清單（共 ${outScopeQs.length} 題爆竹舊題）</div>
+              <div style="font-size:10.5px;line-height:1.55;" class="text-muted">
+                ${outScopeQs.map((q) => `• <b>${escapeHtml(q.q_id)}</b>（${q.exam_year}年）：${escapeHtml(q.stem.slice(0, 34))}…`).join("<br>") || "目前無隱藏舊題"}
               </div>
-            `).join("")}
-          ` : subTab === "import" ? `
-            <div style="font-size:12px;font-weight:700;" class="text-muted">
-              貼上 111–115 歷屆真題 JSON 陣列直接擴充題庫（自動去重 q_id 並即時同步存檔）：
             </div>
-            <textarea id="json-import-box" rows="8" class="textarea textarea-dark" placeholder='[{"q_id":"FL-114-01","subject":"消防與災害防救法規概要","exam_year":114,"stem":"...","options":{"A":"...","B":"...","C":"...","D":"..."},"current_valid_answer":"A"}]'></textarea>
-            <button type="button" class="btn btn-red btn-full" data-action="import-custom-qs">✅ 驗證去重並匯入題庫</button>
           ` : `
-            <div style="font-size:12px;font-weight:700;line-height:1.6;" class="text-muted">
-              搭配 GitHub Actions 每月 1 日免費自動比對全國法規資料庫：
+            <div class="col-sm">
+              <div style="font-size:12px;font-weight:900;">📥 匯入自訂題庫 JSON（自動去重並即時同步）</div>
+              <textarea id="json-import-box" rows="6" class="textarea textarea-dark" placeholder='[{"q_id":"FL-116-01","subject":"消防與災害防救法規概要","exam_year":116,"stem":"...","options":{"A":"...","B":"...","C":"...","D":"..."},"current_valid_answer":"A"}]'></textarea>
+              <button type="button" class="btn btn-red btn-full" data-action="import-custom-qs">✅ 驗證去重並匯入題庫</button>
             </div>
-            <textarea readonly rows="10" class="textarea textarea-dark">${escapeHtml(GITHUB_ACTION_YAML)}</textarea>
-            <button type="button" class="btn btn-green btn-full" data-action="copy-github-yaml">📋 複製免費排程 YAML</button>
+            <div class="col-sm" style="padding-top:10px;border-top:1.5px solid var(--border);">
+              <div style="font-size:12px;font-weight:900;">🤖 免費 GitHub Actions 每月 1 日自動核對母法排程</div>
+              <textarea readonly rows="8" class="textarea textarea-dark">${escapeHtml(GITHUB_ACTION_YAML)}</textarea>
+              <button type="button" class="btn btn-green btn-full" data-action="copy-github-yaml">📋 複製免費排程 YAML</button>
+            </div>
           `}
         </div>
       </div>

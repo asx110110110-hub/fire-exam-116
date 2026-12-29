@@ -1,4 +1,4 @@
-import { BLUEPRINT_15, FINE_MATCH_PAIRS, GITHUB_ACTION_YAML, SUBJECT_CONFIG } from "./data/config.js";
+import { BLUEPRINT_15, DIAGNOSTIC_TAGS, FINE_MATCH_PAIRS, GITHUB_ACTION_YAML, SUBJECT_CONFIG } from "./data/config.js";
 import { COACHING_CHAPTERS } from "./data/chapters.js";
 import { getCombinedEssays, getCombinedQuestions, loadPastExamBanks } from "./data/bankLoader.js";
 import {
@@ -9,7 +9,7 @@ import {
   saveAutoSnapshot,
   smartMergeStates
 } from "./core/storage.js";
-import { getRankInfo } from "./core/scoring.js";
+import { computeTagDiagnostics, getRankInfo } from "./core/scoring.js";
 import { gradeEssayLocally, gradeEssayWithGemini } from "./core/ai.js";
 import {
   copyTextSafe,
@@ -28,6 +28,18 @@ import { getFilteredPracticeQs, renderPractice } from "./ui/practice.js";
 import { renderWrong } from "./ui/wrong.js";
 import { renderEssay } from "./ui/essay.js";
 import { closeModal, GAS_QUICK_GUIDE, renderLawVaultModal, renderSyncModal } from "./ui/modals.js";
+
+function createFineGameRound(size = 8) {
+  const count = Math.min(size, FINE_MATCH_PAIRS.length);
+  const roundPairs = shuffleArray(FINE_MATCH_PAIRS).slice(0, count);
+  return {
+    roundSize: count,
+    roundPairs,
+    matchSelectedAct: null,
+    matchedIds: [],
+    shuffledFineOrder: shuffleArray(roundPairs)
+  };
+}
 
 // =========================================================================
 // Application State & Runtime Controllers
@@ -52,11 +64,10 @@ const runtime = {
   practiceSelected: null,
   practiceAiStyle: "rhyme",
   wrongDrillIds: null,
-  game: {
-    matchSelectedAct: null,
-    matchedIds: [],
-    shuffledFineOrder: shuffleArray(FINE_MATCH_PAIRS)
-  },
+  tagDrill: null, // { kind: "tag" | "law", label: string, qIds: string[] }
+  animStates: {}, // animId -> active step key
+  lawVaultGroup: "ALL",
+  game: createFineGameRound(8),
   mockTimerId: null,
   mockReport: null,
   mockPaperYear: 115,
@@ -64,7 +75,8 @@ const runtime = {
   essayRunning: false,
   essayGrading: false,
   essaySubjectFilter: "ALL",
-  essayDraftSaveTimer: null
+  essayDraftSaveTimer: null,
+  essayPhoto: null // { dataUrl, mimeType, base64, name }
 };
 
 function getAllChapters() {
@@ -148,7 +160,13 @@ function markCardRead(chId, cardIdx) {
 
 function recordAnswer(q, chosen) {
   const isCorrect = isCorrectAnswer(q, chosen);
-  const prev = state.answeredMap[q.q_id] || { correctCount: 0, wrongCount: 0, lastCorrect: false };
+  const existing = state.answeredMap[q.q_id];
+  const prev = existing
+    ? { ...existing }
+    : { correctCount: 0, wrongCount: 0, firstCorrect: isCorrect, lastCorrect: false };
+  if (typeof prev.firstCorrect !== "boolean") {
+    prev.firstCorrect = (prev.wrongCount || 0) === 0 && (prev.correctCount || 0) > 0;
+  }
   if (isCorrect) {
     prev.correctCount++;
     prev.lastCorrect = true;
@@ -229,7 +247,10 @@ function switchTab(tab, subMode) {
   state.readingSession.lastTab = tab;
   if (tab === "practice" && subMode) {
     state.readingSession.practice.mode = subMode;
-    if (subMode !== "card") runtime.wrongDrillIds = null;
+    if (subMode !== "card") {
+      runtime.wrongDrillIds = null;
+      runtime.tagDrill = null;
+    }
   }
   if (tab === "coach" && subMode === "list") {
     runtime.coach.mode = "list";
@@ -595,7 +616,10 @@ document.addEventListener("click", async (e) => {
   // --- Practice Actions ---
   if (action === "practice-mode") {
     state.readingSession.practice.mode = target.dataset.mode;
-    if (target.dataset.mode !== "card") runtime.wrongDrillIds = null;
+    if (target.dataset.mode !== "card") {
+      runtime.wrongDrillIds = null;
+      runtime.tagDrill = null;
+    }
     persist(`刷題模式 ${target.dataset.mode}`);
     render();
     return;
@@ -605,6 +629,14 @@ document.addEventListener("click", async (e) => {
     state.readingSession.practice.currentQId = null;
     runtime.practiceSelected = null;
     persist("篩選題庫");
+    render();
+    return;
+  }
+  if (action === "practice-tag") {
+    state.readingSession.practice.tag = target.dataset.tag || "ALL";
+    state.readingSession.practice.currentQId = null;
+    runtime.practiceSelected = null;
+    persist(`考點標籤 ${state.readingSession.practice.tag}`);
     render();
     return;
   }
@@ -630,6 +662,66 @@ document.addEventListener("click", async (e) => {
     runtime.practiceSelected = null;
     persist("切換非116範圍顯示");
     render();
+    return;
+  }
+  if (action === "drill-tag") {
+    const tagId = target.dataset.tag;
+    const drillMode = target.dataset.mode || "all";
+    const diag = computeTagDiagnostics(state, getAllQuestions());
+    const row = diag.all.find((r) => r.id === tagId);
+    const ids = row ? (drillMode === "weak" ? row.weakQIds : row.qIds) : [];
+    if (!row || ids.length === 0) {
+      showToast("⚠️ 該考點目前尚無符合題目", true);
+      return;
+    }
+    runtime.wrongDrillIds = null;
+    runtime.tagDrill = {
+      kind: "tag",
+      label: `${row.icon} ${row.label}${drillMode === "weak" ? "（弱點優先）" : ""}`,
+      qIds: ids
+    };
+    state.readingSession.practice.mode = "card";
+    state.readingSession.practice.currentQId = ids[0];
+    runtime.practiceSelected = null;
+    switchTab("practice", "card");
+    return;
+  }
+  if (action === "drill-law") {
+    const lawId = target.dataset.lawid;
+    const label = target.dataset.label || lawId;
+    const ids = getAllQuestions()
+      .filter((q) => q.legal_status !== "OUT_OF_SCOPE_116" && Array.isArray(q.law_ref_ids) && q.law_ref_ids.includes(lawId))
+      .map((q) => q.q_id);
+    if (ids.length === 0) {
+      showToast("⚠️ 本條文在 111–115 選擇題庫尚無直接對應題", true);
+      return;
+    }
+    closeModal();
+    runtime.wrongDrillIds = null;
+    runtime.tagDrill = {
+      kind: "law",
+      label: `⚖️ ${label}`,
+      qIds: ids
+    };
+    state.readingSession.practice.mode = "card";
+    state.readingSession.practice.currentQId = ids[0];
+    runtime.practiceSelected = null;
+    switchTab("practice", "card");
+    return;
+  }
+  if (action === "exit-tag-drill") {
+    runtime.tagDrill = null;
+    runtime.practiceSelected = null;
+    render();
+    return;
+  }
+  if (action === "anim-step") {
+    const animId = target.dataset.animid;
+    const step = target.dataset.step;
+    if (animId && step) {
+      runtime.animStates[animId] = step;
+      render();
+    }
     return;
   }
   if (action === "practice-pick") {
@@ -673,11 +765,8 @@ document.addEventListener("click", async (e) => {
 
   // --- Fine Match Game ---
   if (action === "game-restart") {
-    runtime.game = {
-      matchSelectedAct: null,
-      matchedIds: [],
-      shuffledFineOrder: shuffleArray(FINE_MATCH_PAIRS)
-    };
+    const sz = Number(target.dataset.size) || runtime.game.roundSize || 8;
+    runtime.game = createFineGameRound(sz);
     render();
     return;
   }
@@ -824,9 +913,11 @@ document.addEventListener("click", async (e) => {
   if (action === "wrong-practice-one") {
     const qId = target.dataset.qid;
     runtime.wrongDrillIds = null;
+    runtime.tagDrill = null;
     state.readingSession.practice.mode = "card";
     state.readingSession.practice.filter = "ALL";
     state.readingSession.practice.subject = "ALL";
+    state.readingSession.practice.tag = "ALL";
     state.readingSession.practice.hideOutScope = false;
     state.readingSession.practice.searchQuery = "";
     state.readingSession.practice.currentQId = qId;
@@ -837,6 +928,7 @@ document.addEventListener("click", async (e) => {
   if (action === "wrong-drill-all") {
     const ids = Object.keys(state.wrongMap);
     if (ids.length === 0) return;
+    runtime.tagDrill = null;
     runtime.wrongDrillIds = ids;
     state.readingSession.practice.mode = "card";
     state.readingSession.practice.currentQId = ids[0];
@@ -870,14 +962,22 @@ document.addEventListener("click", async (e) => {
   // --- Essay Workshop ---
   if (action === "essay-filter") {
     runtime.essaySubjectFilter = target.dataset.subj || "ALL";
+    runtime.essayPhoto = null;
     render();
     return;
   }
   if (action === "essay-select") {
     stopEssayTimer();
+    runtime.essayPhoto = null;
     state.readingSession.essaySelectedId = target.dataset.id;
     setLastActivity(`✍️ 申論工坊：${target.dataset.id}`);
     persist(`切換申論題 ${target.dataset.id}`);
+    render();
+    return;
+  }
+  if (action === "essay-clear-photo") {
+    runtime.essayPhoto = null;
+    showToast("🗑️ 已移除手寫申論照片");
     render();
     return;
   }
@@ -944,14 +1044,15 @@ document.addEventListener("click", async (e) => {
     const { topic, rec } = getOrInitEssayDraft(state.readingSession.essaySelectedId);
     const box = document.getElementById("essay-draft-box");
     if (box) rec.draft = box.value;
-    if ((rec.draft || "").trim().length < 20) {
-      showToast("⚠️ 請先輸入至少 20 字作答內容再送出 AI 批改！", true);
+    const hasPhoto = Boolean(runtime.essayPhoto && runtime.essayPhoto.base64);
+    if ((rec.draft || "").trim().length < 20 && !hasPhoto) {
+      showToast("⚠️ 請輸入至少 20 字草稿，或先拍照上傳手寫申論紙！", true);
       return;
     }
     runtime.essayGrading = true;
     render();
     try {
-      const result = await gradeEssayWithGemini(key, topic, rec.draft);
+      const result = await gradeEssayWithGemini(key, topic, rec.draft, runtime.essayPhoto);
       rec.aiResult = result;
       rec.bestScore = Math.max(rec.bestScore || 0, result.score);
       rec.updatedAt = new Date().toISOString();
@@ -974,7 +1075,20 @@ document.addEventListener("click", async (e) => {
     return;
   }
   if (action === "open-law-vault") {
-    renderLawVaultModal(target.dataset.subtab || "laws");
+    const subtab = target.dataset.subtab || "laws";
+    renderLawVaultModal(subtab, "", {
+      allQuestions: getAllQuestions(),
+      lawGroup: runtime.lawVaultGroup || "ALL"
+    });
+    return;
+  }
+  if (action === "law-vault-group") {
+    runtime.lawVaultGroup = target.dataset.group || "ALL";
+    const curVal = document.getElementById("law-search-input")?.value || "";
+    renderLawVaultModal("laws", curVal, {
+      allQuestions: getAllQuestions(),
+      lawGroup: runtime.lawVaultGroup
+    });
     return;
   }
   if (action === "save-sync-config") {
@@ -1155,7 +1269,10 @@ document.addEventListener("input", (e) => {
 
   if (el.id === "law-search-input") {
     const val = el.value;
-    renderLawVaultModal("laws", val);
+    renderLawVaultModal("laws", val, {
+      allQuestions: getAllQuestions(),
+      lawGroup: runtime.lawVaultGroup || "ALL"
+    });
     const nextInput = document.getElementById("law-search-input");
     if (nextInput) {
       nextInput.focus();
@@ -1171,8 +1288,64 @@ document.addEventListener("input", (e) => {
   }
 });
 
-document.addEventListener("change", (e) => {
+function compressImageToJpeg(file, maxSide = 1400, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("讀取圖片失敗"));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("無法解碼圖片格式"));
+      img.onload = () => {
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > maxSide || h > maxSide) {
+          const scale = maxSide / Math.max(w, h);
+          w = Math.round(w * scale);
+          h = Math.round(h * scale);
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, w);
+        canvas.height = Math.max(1, h);
+        const ctx2d = canvas.getContext("2d");
+        ctx2d.fillStyle = "#FFFFFF";
+        ctx2d.fillRect(0, 0, canvas.width, canvas.height);
+        ctx2d.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+        const base64 = dataUrl.split(",")[1] || "";
+        const sizeKB = Math.max(1, Math.round((base64.length * 3) / 4 / 1024));
+        resolve({
+          dataUrl,
+          mimeType: "image/jpeg",
+          base64,
+          name: file.name || "handwritten.jpg",
+          sizeKB
+        });
+      };
+      img.src = String(reader.result || "");
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+document.addEventListener("change", async (e) => {
   const el = e.target;
+  if (el.id === "essay-photo-input") {
+    const file = el.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith("image/")) {
+      showToast("⚠️ 請選擇圖片格式（JPG / PNG / HEIC 等）", true);
+      return;
+    }
+    try {
+      const compressed = await compressImageToJpeg(file, 1400, 0.82);
+      runtime.essayPhoto = compressed;
+      showToast(`📷 已載入手寫申論照片（壓縮至 ${compressed.sizeKB} KB），可按 AI 批改！`);
+      render();
+    } catch (err) {
+      showToast(`❌ 圖片處理失敗：${err.message}`, true);
+    }
+    return;
+  }
   if (el.dataset.action === "range-target") {
     const subj = el.dataset.subj;
     state.targetScores[subj] = Number(el.value);
@@ -1182,6 +1355,7 @@ document.addEventListener("change", (e) => {
   }
   if (el.dataset.action === "practice-subject") {
     state.readingSession.practice.subject = el.value;
+    state.readingSession.practice.tag = "ALL";
     state.readingSession.practice.currentQId = null;
     runtime.practiceSelected = null;
     persist("切換刷題考科");
