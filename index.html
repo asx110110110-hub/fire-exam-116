@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#141E30">
+  <meta name="description" content="FireExam 116｜116年四等外軌消防警察特考實戰備戰系統（離線可用・即時自動儲存・現行母法核實）">
+  <title>FireExam 116｜116年四等外軌消防特考實戰系統</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Sticky Header -->
+    <header class="app-header">
+      <div class="header-row">
+        <button type="button" class="brand-btn" data-action="switch-tab" data-tab="home" aria-label="回到首頁">
+          <div class="brand-icon">🚒</div>
+          <div class="brand-text">
+            <div class="brand-title">FireExam <span class="text-yellow">116</span></div>
+            <div id="header-rank-line" class="brand-sub">見習消防員 • Lv.1 • 0 XP</div>
+          </div>
+        </button>
+        <div class="header-actions">
+          <button type="button" class="hdr-btn hdr-btn-ghost" data-action="open-law-vault" data-subtab="laws">📜 母法</button>
+          <button type="button" class="hdr-btn hdr-btn-red" data-action="open-sync-modal">☁️ 存檔</button>
+        </div>
+      </div>
+      <!-- Live Auto-Save Status Strip -->
+      <button type="button" id="sync-status-bar" class="sync-strip" data-action="open-sync-modal" title="檢視即時自動儲存與雲端同步設定">
+        <span id="sync-status-dot" class="sync-dot dot-local"></span>
+        <span id="sync-status-text" class="sync-text">💾 本機即時自動儲存已啟用</span>
+        <span id="sync-status-meta" class="sync-meta">點擊設定雲端同步 ▸</span>
+      </button>
+    </header>
+
+    <!-- Main Dynamic View Container -->
+    <main id="app-content" class="app-main"></main>
+
+    <!-- Bottom Fixed Navigation Bar (6 Tabs) -->
+    <nav class="app-nav" aria-label="主導覽列">
+      <button type="button" id="nav-home" class="nav-btn active" data-action="switch-tab" data-tab="home">
+        <span class="nav-ico">🏠</span>
+        <span class="nav-lbl">首頁</span>
+      </button>
+      <button type="button" id="nav-progress" class="nav-btn" data-action="switch-tab" data-tab="progress">
+        <span class="nav-ico">📊</span>
+        <span class="nav-lbl">進度</span>
+      </button>
+      <button type="button" id="nav-coach" class="nav-btn" data-action="switch-tab" data-tab="coach">
+        <span class="nav-ico">🎓</span>
+        <span class="nav-lbl">陪跑</span>
+      </button>
+      <button type="button" id="nav-practice" class="nav-btn" data-action="switch-tab" data-tab="practice">
+        <span class="nav-ico">🎴</span>
+        <span class="nav-lbl">刷題</span>
+      </button>
+      <button type="button" id="nav-wrong" class="nav-btn" data-action="switch-tab" data-tab="wrong">
+        <span class="nav-ico">🧯</span>
+        <span class="nav-lbl">錯題</span>
+        <span id="nav-wrong-badge" class="nav-badge hidden">0</span>
+      </button>
+      <button type="button" id="nav-essay" class="nav-btn" data-action="switch-tab" data-tab="essay">
+        <span class="nav-ico">✍️</span>
+        <span class="nav-lbl">申論</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Root & Toast Root -->
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

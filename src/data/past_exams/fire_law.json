@@ -1,0 +1,2765 @@
+[
+  {
+    "q_id": "FL-111-01",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 1,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-13", "D0120001-40"],
+    "stem": "依消防法及施行細則之規定，某餐廳之管理權人為甲先生、防火管理人為乙先生、消防設備士為丙先生、室內裝修人員為丁先生，該場所進行室內裝修，未依規定另定消防防護計畫，以監督施工單位用火、用電情形，下列何者為處罰對象？",
+    "options": {
+      "A": "甲先生",
+      "B": "乙先生",
+      "C": "丙先生",
+      "D": "丁先生"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "消防法§13及§40明定，未另定施工中消防防護計畫之處罰對象為「管理權人」（甲先生），現行供營業場所直罰2萬～30萬元。"
+    }
+  },
+  {
+    "q_id": "FL-111-02",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 2,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120014-22"],
+    "stem": "依災害防救法規定，為減少災害發生或防止災害擴大，各級政府平時應依權責實施之減災事項，下列敘述何者正確？①災害保險之規劃及推動 ②有關弱勢族群災害防救援助必要事項 ③災害防救之訓練、演習 ④國際救災支援之配合",
+    "options": {
+      "A": "①②",
+      "B": "③④",
+      "C": "①③",
+      "D": "②④"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "災防法§22減災事項包含①災害保險之規劃及推動、②弱勢族群災害防救援助必要事項；③訓練演習及④國際救災支援配合屬§23整備事項。"
+    }
+  },
+  {
+    "q_id": "FL-111-03",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 3,
+    "prediction_tier": "S",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120014-3"],
+    "stem": "依災害防救法之規定，下列何者為火山災害之中央災害防救業務主管機關？",
+    "options": {
+      "A": "行政院農業委員會",
+      "B": "內政部",
+      "C": "經濟部",
+      "D": "行政院環境保護署"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "amendment_note": "114/05/28災防法§3修法已配合組改更新部會名稱：行政院農業委員會→農業部、行政院環境保護署→環境部、原子能委員會→核能安全委員會；本題火山災害仍屬內政部(B)，正解未變。",
+    "card_explanation": {
+      "one_liner": "災防法§3①：風災、震災（含土壤液化）、火災、爆炸、火山災害之中央主管機關為內政部（註：114/05/28修法農委會改農業部、環保署改環境部）。"
+    }
+  },
+  {
+    "q_id": "FL-111-04",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 4,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法及施行細則規定，有關災害防救計畫，下列敘述何者錯誤？",
+    "options": {
+      "A": "中央災害防救業務主管機關所訂定之災害防救業務計畫由中央災害防救會報核定",
+      "B": "災害防救業務計畫每 2 年檢討修正",
+      "C": "直轄市、縣（市）地區災害防救計畫應報由中央災害防救會報核定",
+      "D": "鄉（鎮、市）公所地區災害防救計畫應報由縣（市）災害防救會報備查"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "災防法§20：直轄市、縣（市）地區災害防救計畫係由該直轄市、縣（市）災害防救會報「核定」，再報中央災害防救會報「備查」，非由中央核定。"
+    }
+  },
+  {
+    "q_id": "FL-111-05",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 5,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關液化石油氣串接使用量在 300 公斤以上未滿 1000 公斤場所，下列敘述何者錯誤？",
+    "options": {
+      "A": "容器應放置於室外。但放置於室外確有困難，且設置防止氣體滯留之有效通風裝置者，不在此限",
+      "B": "容器直立放置且有防止傾倒之固定措施",
+      "C": "以書面向當地消防機關陳報，並記載場所名稱與地址、負責人姓名與國民身分證統一編號、液化石油氣使用量",
+      "D": "場所之溫度應經常保持攝氏 45 度以下，並有防止日光直射措施"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "管理辦法§73-1：液化石油氣容器串接使用場所溫度應經常保持攝氏「40度」以下，非45度以下。"
+    }
+  },
+  {
+    "q_id": "FL-111-06",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 6,
+    "prediction_tier": "C",
+    "legal_status": "OUT_OF_SCOPE_116",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120027-OUT"],
+    "stem": "依爆竹煙火管理條例規定，有關儲存、販賣場所達中央主管機關所定管制量多少倍，負責人應選任爆竹煙火監督人？",
+    "options": {
+      "A": "5",
+      "B": "10",
+      "C": "20",
+      "D": "30"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "amendment_note": "113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍",
+    "card_explanation": {
+      "one_liner": "🚫 113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍（舊題原答D：管制量30倍以上）。"
+    }
+  },
+  {
+    "q_id": "FL-111-07",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 7,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["L0020045-24"],
+    "stem": "依緊急醫療救護法規定，救護人員施行救護，應填具救護紀錄表，分別交由該救護車設置機關（構）及應診之醫療機構保存至少 X 年；又救護車設置機關（構）受廢止其救護車之設置許可處分者，於 Y 年內不得再申請設置，X+Y 為何？",
+    "options": {
+      "A": "8",
+      "B": "9",
+      "C": "10",
+      "D": "11"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "緊醫法§34救護紀錄表保存至少7年（X=7）；§45受廢止設置許可處分於3年內不得再申請（Y=3），X+Y=10。"
+    }
+  },
+  {
+    "q_id": "FL-111-08",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 8,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-13"],
+    "stem": "依消防法及施行細則規定，有關防火管理人之資格條件，下列敘述何者錯誤？",
+    "options": {
+      "A": "應為管理或監督層次人員",
+      "B": "應經中央消防機關認可之訓練機構或直轄市、縣（市）消防機關講習訓練合格領有證書者",
+      "C": "經防火管理人講習訓練初訓合格後，每 2 年至少應接受複訓 1 次",
+      "D": "防火管理人之講習訓練時數，初訓不得少於 12 小時；複訓不得少於 6 小時"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "消防法施行細則§14：防火管理人初訓不得少於12小時、複訓不得少於6小時，初訓合格後每「3年」至少複訓1次（非2年）。"
+    }
+  },
+  {
+    "q_id": "FL-111-09",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 9,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-11"],
+    "stem": "依消防法及其相關規定，下列何者為非屬應使用附有防焰標示之地毯、窗簾、布幕、展示用廣告板之場所？",
+    "options": {
+      "A": "觀光旅館",
+      "B": "幼兒園",
+      "C": "教堂",
+      "D": "三溫暖"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "消防法§11：防焰場所為11層以上建築物、地下建築物及中央指定場所（含觀光旅館、幼兒園、三溫暖等），一般教堂非屬指定場所。"
+    }
+  },
+  {
+    "q_id": "FL-111-10",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 10,
+    "prediction_tier": "S",
+    "legal_status": "AMENDED_ANS_CHANGED",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-37", "D0120001-40"],
+    "stem": "依消防法規定，下列何者行為得不經通知限期改善，直接處行政罰鍰？",
+    "options": {
+      "A": "未遴用防火管理人者",
+      "B": "未維護消防安全設備者",
+      "C": "未使用防焰物品者",
+      "D": "違反容器有關銷售對象資料之建置、保存與申報等事項者"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "amendment_note": "113/11/29消防法修法（114/6/1施行）重大變動：依§37①及§40①，「供營業使用場所」未維護消防設備(B)、未使用防焰物品(C)及未遴用防火管理人(A)均已改為不經通知限改「直接罰2萬-30萬元」，僅非營業場所先限改；(D)依§42-2仍為無條件直接罰2萬-10萬元。",
+    "card_explanation": {
+      "one_liner": "⚠️ 修法警訊：111年僅(D)直接開罰；113/11/29修法後「供營業場所」違反(A)(B)(C)亦直接開罰2萬～30萬，僅非營業場所仍先限改，無條件直罰仍選(D)。"
+    }
+  },
+  {
+    "q_id": "FL-111-11",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 11,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依消防法規定，有關緊急救護敘述，下列何者錯誤？",
+    "options": {
+      "A": "各級消防機關應設救災救護指揮中心，以統籌指揮、調度、管制及聯繫救護相關事宜",
+      "B": "直轄市、縣（市）消防機關應依實際需要普遍設置救護隊",
+      "C": "救護隊應配置救護車輛及救護人員，負責緊急救護業務",
+      "D": "消防機關救護車輛、裝備、人力配置標準及緊急救護辦法，由中央目的主管機關定之"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "消防法§24③：救護車輛、裝備、人力配置標準及緊急救護辦法，由「中央主管機關會同中央衛生主管機關」定之，非僅中央目的主管機關。"
+    }
+  },
+  {
+    "q_id": "FL-111-12",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 12,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-9", "D0120001-38"],
+    "stem": "依消防法規定，管理權人未定期辦理消防安全設備檢修申報，得處新臺幣罰鍰為：",
+    "options": {
+      "A": "3 千元以上 1 萬 5 千元以下",
+      "B": "5 千元以上 2 萬 5 千元以下",
+      "C": "1 萬元以上 5 萬元以下",
+      "D": "2 萬元以上 10 萬元以下"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "消防法§38②：管理權人違反§9①未定期辦理檢修申報，直接處新臺幣1萬元以上5萬元以下罰鍰，並通知限期改善。"
+    }
+  },
+  {
+    "q_id": "FL-111-13",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 13,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依消防法及其相關規定，有關地方消防機關之消防車輛配置，下列何者為其配置之考量因素？",
+    "options": {
+      "A": "年齡",
+      "B": "身心障礙者",
+      "C": "人口數",
+      "D": "性別"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依《直轄市縣市消防車輛裝備及其人力配置標準》，地方消防機關消防車輛配置係以轄區「人口數」與轄區特性等為主要基準。"
+    }
+  },
+  {
+    "q_id": "FL-111-14",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 14,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-12"],
+    "stem": "依消防法規定，有關消防機具、器材及設備之認可事項，下列敘述何者正確？",
+    "options": {
+      "A": "經公告應實施認可之消防機具、器材及設備，應經經濟部所登錄機構之認可，並附加認可標示",
+      "B": "設置於各類場所之消防用緊急發電機組應附加有認可標示",
+      "C": "個別認可係指已取得型式認可之消防機具器材及設備，於製造生產前，應經直轄市、縣（市）消防機關認定",
+      "D": "未經認可而銷售或設置者，處其銷售或設置人員新臺幣 2 萬元以上 10 萬元以下罰鍰"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "消防法§39：違反§12未經認可銷售或設置者處2萬～10萬元罰鍰(D正確)；(A)為中央主管機關(內政部)登錄機構；(C)個別認可由登錄機構於出廠或輸入前辦理。"
+    }
+  },
+  {
+    "q_id": "FL-111-15",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 15,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，有關各級政府災害防救會報之任務，下列敘述何者錯誤？",
+    "options": {
+      "A": "中央災害防救會報督導縣（市）災害防救相關事項",
+      "B": "鄉公所災害防救會報核定重要災害防救對策",
+      "C": "直轄市災害防救會報核定災害緊急應變措施",
+      "D": "中央災害防救會報核定地區災害防救計畫"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "災防法§6、§9、§11：地區災害防救計畫係由「直轄市、縣（市）或鄉（鎮、市）、山地原住民區災害防救會報」核定，中央災害防救會報核定的是基本計畫與中央業務計畫。"
+    }
+  },
+  {
+    "q_id": "FL-111-16",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 16,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，有關人民因災害應變所受處分，致財產遭受損失，下列敘述何者正確？",
+    "options": {
+      "A": "得請求賠償，自知有損失時起 2 年內請求之",
+      "B": "得請求賠償，自知有損失時起 5 年內請求之",
+      "C": "得請求補償，自知有損失時起 2 年內請求之",
+      "D": "得請求補償，自知有損失時起 5 年內請求之"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "災防法§64：適法徵用處分致財產損失係請求「補償」（非賠償），應於知有損失後「2年內」請求（自損失發生後經過5年不得為之）。"
+    }
+  },
+  {
+    "q_id": "FL-111-17",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 17,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法及其施行細則規定，有關各級政府在災害發生時之應變措施所需費用，下列敘述何者錯誤？",
+    "options": {
+      "A": "由各級政府依法編列",
+      "B": "如有不敷支應時，視需要情形調整下年度收支移緩濟急",
+      "C": "如有不敷支應時，不受預算法第 62 條及第 63 條限制",
+      "D": "運用移緩濟急由各機關原列與災害應變措施相關科目經費支應"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "災防法§57：不敷支應時應視需要情形調整「當年度」收支移緩濟急支應，非「下年度」。"
+    }
+  },
+  {
+    "q_id": "FL-111-18",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 18,
+    "prediction_tier": "C",
+    "legal_status": "OUT_OF_SCOPE_116",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120027-OUT"],
+    "stem": "有關爆竹煙火工作項目之權責劃分，下列何者屬於地方政府主管權責？①輸入一般爆竹煙火之封存 ②煙火監督人講習、訓練之規劃及辦理 ③爆竹煙火成品之輸入許可 ④爆竹煙火製造之許可、變更、撤銷及廢止",
+    "options": {
+      "A": "①④",
+      "B": "①②",
+      "C": "②③",
+      "D": "③④"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "amendment_note": "113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍",
+    "card_explanation": {
+      "one_liner": "🚫 113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍（舊題原答A）。"
+    }
+  },
+  {
+    "q_id": "FL-111-19",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 19,
+    "prediction_tier": "C",
+    "legal_status": "OUT_OF_SCOPE_116",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120027-OUT"],
+    "stem": "依爆竹煙火管理條例施行細則規定，有關爆竹煙火監督人之設置管理及訓練相關規定，下列敘述何者正確？",
+    "options": {
+      "A": "達管制量以上之儲存、販賣場所應設置爆竹煙火監督人",
+      "B": "初訓時間不得少於 24 小時，複訓時間不得少於 8 小時",
+      "C": "每 3 年至少應接受複訓 1 次",
+      "D": "每年至少應實施 1 次演練，每次不得少於 4 小時"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "amendment_note": "113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍",
+    "card_explanation": {
+      "one_liner": "🚫 113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍（舊題原答B）。"
+    }
+  },
+  {
+    "q_id": "FL-111-20",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 20,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關公共危險物品及可燃性高壓氣體場所之定義，下列敘述何者正確？",
+    "options": {
+      "A": "販賣數量達管制量 15 倍以上，未達 50 倍之場所，稱為第二種販賣場所",
+      "B": "位於建築物內以儲槽方式儲存場所，稱為室內儲存場所",
+      "C": "在建築物外地面上設置容量超過 600 公升且不可移動之儲槽，稱為室外儲存場所",
+      "D": "使用液化石油氣作為燃氣來源，其串接使用量達 80 公斤以上之場所，稱為容器串接使用場所"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "管理辦法§10：容器串接使用場所為使用液化石油氣串接使用量達80公斤以上(D正確)；(A)第二種販賣為15倍以上未達40倍；(B)室內儲槽場所；(C)室外儲槽場所。"
+    }
+  },
+  {
+    "q_id": "FL-111-21",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 21,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關某一化工原料行內有儲存達管制量 30 倍之公共危險物品，並用容器分裝，此為何種場所？",
+    "options": {
+      "A": "一般處理場所",
+      "B": "室外儲存場所",
+      "C": "第一種販賣場所",
+      "D": "第二種販賣場所"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "管理辦法§6：販賣裝於容器之六類物品達管制量15倍以上未達40倍為「第二種販賣場所」（30倍落於此區間）。"
+    }
+  },
+  {
+    "q_id": "FL-111-22",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 22,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法規定，下列何者非為救護車之設置機關（構）？",
+    "options": {
+      "A": "消防機關",
+      "B": "醫療機構",
+      "C": "護理機構",
+      "D": "啟智學校"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊醫法§16：救護車設置機關（構）為消防機關、衛生機關、軍事機關、醫療機構、護理機構、救護車營業機構及其他經直轄市、縣（市）衛生主管機關認定需要者，不含啟智學校。"
+    }
+  },
+  {
+    "q_id": "FL-111-23",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 23,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法施行細則規定，救護車至少多久應定期消毒一次，並留存紀錄以供衛生主管機關查核？",
+    "options": {
+      "A": "6 個月",
+      "B": "3 個月",
+      "C": "2 個月",
+      "D": "1 個月"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊醫法施行細則§8（及緊急救護辦法§17）：救護車定期消毒，每月應至少1次（即每1個月）。"
+    }
+  },
+  {
+    "q_id": "FL-111-24",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 24,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依救護技術員管理辦法規定，氣管插管項目應由下列何種人員施行？",
+    "options": {
+      "A": "初級救護技術員",
+      "B": "中級救護技術員",
+      "C": "高級救護技術員",
+      "D": "消防人員"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "救護技術員管理辦法§5：氣管插管屬侵入性高級救命術項目，應由「高級救護技術員（EMTP）」依預立醫療流程施行。"
+    }
+  },
+  {
+    "q_id": "FL-111-25",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 111,
+    "q_num": 25,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["L0020045-24"],
+    "stem": "依緊急救護法令規定，有關緊急傷病患救護，下列敘述何者錯誤？",
+    "options": {
+      "A": "由救災救護指揮中心負責受理",
+      "B": "由救護人員負責生命徵象評估",
+      "C": "由醫院人員負責就醫聯絡",
+      "D": "如遇緊急傷病患或其家屬拒絕送醫，應要求其於救護紀錄表中簽名後，不予運送"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "緊醫法§11：聯絡醫療機構接受緊急傷病患由「救災救護指揮中心」負責，非由醫院人員負責。"
+    }
+  },
+  {
+    "q_id": "FL-112-01",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 1,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，災區受災企業復工營業計畫範圍內所需營業資金，向金融機構貸款之利息補貼，於週轉金最長 X 年、資本性融資最長 Y 年。X、Y 各為下列何者？",
+    "options": {
+      "A": "X=2、Y=2",
+      "B": "X=1、Y=3",
+      "C": "X=2、Y=4",
+      "D": "X=2、Y=3"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "災防法§45：受災企業利息補貼期限，週轉金最長1年（X=1）、資本性融資最長3年（Y=3）。"
+    }
+  },
+  {
+    "q_id": "FL-112-02",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 2,
+    "prediction_tier": "C",
+    "legal_status": "OUT_OF_SCOPE_116",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120027-OUT"],
+    "stem": "依爆竹煙火管理條例及其施行細則之規定，有關爆竹煙火監督人設置及管理，下列敘述何者錯誤？",
+    "options": {
+      "A": "爆竹煙火製造場所，應依法設置",
+      "B": "販賣場所管制量 30 倍以上，應依法設置",
+      "C": "選任 15 日內，應報請直轄市、縣（市）主管機關備查",
+      "D": "初訓時間不得少於 18 小時"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "amendment_note": "113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍",
+    "card_explanation": {
+      "one_liner": "🚫 113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍（舊題原答D：初訓為24小時）。"
+    }
+  },
+  {
+    "q_id": "FL-112-03",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 3,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關液化石油氣容器串接場所，下列敘述何者正確？",
+    "options": {
+      "A": "串接使用量在 100 公斤以上，容器與用火設備應保持 2 公尺以上距離",
+      "B": "串接使用量不得超過 128 公斤",
+      "C": "串接使用量為 250 公斤，不需設置自動緊急遮斷裝置",
+      "D": "串接使用量在 300 公斤以上，未滿 600 公斤者，應設有安全距離"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "管理辦法§73-1：自動緊急遮斷裝置係串接量達「300公斤以上」始須設置，故250公斤不需設置(C正確)；(A)120kg以上；(B)上限1000kg；(D)600kg以上才須安全距離。"
+    }
+  },
+  {
+    "q_id": "FL-112-04",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 4,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法施行細則規定，救護車依法所施行之定期消毒，下列敘述何者正確？",
+    "options": {
+      "A": "每半個月應至少 1 次",
+      "B": "每月應至少 1 次",
+      "C": "每月應至少 3 次",
+      "D": "每 2 個月應至少 1 次"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "緊醫法施行細則§8：救護車定期消毒，每月應至少1次，並留存紀錄供衛生主管機關查核。"
+    }
+  },
+  {
+    "q_id": "FL-112-05",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 5,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-13"],
+    "stem": "依消防法第 13 條所訂一定規模以上供公眾使用建築物，其範圍下列何者正確？",
+    "options": {
+      "A": "總樓地板面積在 200 平方公尺以上之餐廳",
+      "B": "總樓地板面積在 300 平方公尺以上之工廠",
+      "C": "百貨商場、超級市場及遊藝場等場所",
+      "D": "學校、總樓地板面積在 200 平方公尺以上之補習班或訓練班"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依內政部公告之一定規模以上建築物：(D)學校、200㎡以上補習班或訓練班正確；(A)餐廳為300㎡以上；(B)工廠為500㎡且員工30人以上；(C)超級市場須500㎡以上。（註：115年起新增500㎡且30人以上倉庫）"
+    }
+  },
+  {
+    "q_id": "FL-112-06",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 6,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依消防法規定，容器製造或輸入業者違反第 15 條之 3 規定，容器未經個別認可合格或未附加合格標示即銷售，下列罰則何者錯誤？",
+    "options": {
+      "A": "得按次處罰",
+      "B": "處罰鍰後並通知限期改善",
+      "C": "得予以 30 日以下之拘役處分",
+      "D": "其容器並得沒入銷毀"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "消防法§42-2：違反§15-3屬行政罰（2萬～10萬罰鍰、限改、按次處罰、容器得沒入銷毀），無刑罰之「拘役」處分。"
+    }
+  },
+  {
+    "q_id": "FL-112-07",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 7,
+    "prediction_tier": "S",
+    "legal_status": "AMENDED_ANS_CHANGED",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-21-1", "D0120001-43-1"],
+    "stem": "依消防法規定，工廠之管理權人違反第 21 條之 1 未指派專人至現場協助救災，處新臺幣多少罰鍰？",
+    "options": {
+      "A": "50 萬元以上 150 萬元以下",
+      "B": "3 萬元以上 60 萬元以下",
+      "C": "2 萬元以上 10 萬元以下",
+      "D": "1 萬元以上 5 萬元以下"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "amendment_note": "113/11/29消防法§43-1修法（114/6/1施行）大幅加重罰鍰：未立即指派專人至現場並協助救災，已由舊法50萬-150萬元提高為「50萬元以上1,000萬元以下」（無化學品者為5萬-300萬元），本題四個選項均已過時！",
+    "card_explanation": {
+      "one_liner": "⚠️ 舊題金額已過時！112年原答(A)50-150萬；113/11/29修法§43-1已提高為「50萬～1,000萬元」（無化學品場所5萬～300萬元）。"
+    }
+  },
+  {
+    "q_id": "FL-112-08",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 8,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依消防法及其相關規定，有關明火表演安全事項，下列敘述何者錯誤？",
+    "options": {
+      "A": "申請明火表演，應於表演活動開始 15 日前，檢具相關文件報請轄區主管機關審查",
+      "B": "明火表演所產生之火焰高度，不得超過表演區域淨高度之二分之一",
+      "C": "明火表演與觀眾之距離，應維持 5 公尺以上",
+      "D": "未經申請取得許可逕行表演者，處管理權人新臺幣 3 萬元以上 15 萬元以下罰鍰"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "明火表演安全管理辦法§4：應於表演活動開始「30日前」報請轄區主管機關審查（非15日前）。"
+    }
+  },
+  {
+    "q_id": "FL-112-09",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 9,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-13"],
+    "stem": "依消防法及其施行細則規定，消防防護計畫應包括下列那些事項？①緊急昇降設備之維護管理 ②消防安全設備之維護管理 ③防止縱火措施 ④用火用電監督管理 ⑤防火避難設施之自行檢查",
+    "options": {
+      "A": "①②③④",
+      "B": "②③④⑤",
+      "C": "①③④⑤",
+      "D": "①②④⑤"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "消防法施行細則§15：消防防護計畫包含②消防安全設備維護管理、③防止縱火措施、④用火用電監督管理、⑤防火避難設施自行檢查，不含①緊急昇降設備維護管理。"
+    }
+  },
+  {
+    "q_id": "FL-112-10",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 10,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，有關中央災害防救主管機關為達災害防救目的，得採取下列何項必要措施並向立法院報告？",
+    "options": {
+      "A": "財政與國土",
+      "B": "法律與國防",
+      "C": "法律與財政金融",
+      "D": "國土與國防"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "災防法§60：為達災害防救之目的，得採取「法律、財政、金融」之必要措施，並向立法院報告。"
+    }
+  },
+  {
+    "q_id": "FL-112-11",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 11,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，有關規避徵用處分之檢查，下列敘述何者正確？",
+    "options": {
+      "A": "處新臺幣 1 萬元以上 5 萬元以下罰鍰",
+      "B": "處新臺幣 2 萬元以上 10 萬元以下罰鍰",
+      "C": "處新臺幣 3 萬元以上 15 萬元以下罰鍰",
+      "D": "處新臺幣 5 萬元以上 25 萬元以下罰鍰"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "災防法§56：規避、妨礙或拒絕依§31所為徵用、徵購或保管處分之檢查者，處新臺幣3萬元以上15萬元以下罰鍰。"
+    }
+  },
+  {
+    "q_id": "FL-112-12",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 12,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120014-30"],
+    "stem": "依災害防救法規定，有關各級政府於災害應變為保護人民生命財產安全之安置與處置，下列敘述何者錯誤？",
+    "options": {
+      "A": "鄉公所於有災害發生之虞時，應勸告或強制撤離及安置",
+      "B": "鄉公所對於有妨礙救災之物件，應勸告或強制除去該物件",
+      "C": "妨礙救災物件者，處新臺幣 5 萬元以上 25 萬元以下罰鍰",
+      "D": "鄉公所對於有擴大災害之物件，僅能實施勸告所有權人除去"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "災防法§24：對於有擴大災害或妨礙救災之物件，各級政府得勸告或「強制」除去該物件，非僅能勸告。"
+    }
+  },
+  {
+    "q_id": "FL-112-13",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 13,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，有關執行緊急應變措施之整備事項，下列敘述何者錯誤？",
+    "options": {
+      "A": "災害防救演習",
+      "B": "災害防救物資之儲備及檢查",
+      "C": "國際救災支援之配合",
+      "D": "危險建築物之緊急評估"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "災防法§27：「危險建築物之緊急評估」屬於災害發生後之「災害應變」事項，非平時之§23整備事項。"
+    }
+  },
+  {
+    "q_id": "FL-112-14",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 14,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，有關執行災害防救事項人員，下列敘述何者錯誤？",
+    "options": {
+      "A": "死亡者給予 1 次撫卹金 90 個基數",
+      "B": "身心障礙等級鑑定，依身心障礙者權益保障法辦理",
+      "C": "傷病者所需費用由中央政府核發",
+      "D": "因傷病給付基數，以公務人員委任第 5 職等年功俸最高月支俸額為準"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "災防法§62：執行災害防救事項致傷病、身心障礙或死亡之各項給付，由「執行機關」（各級政府）核發，非一律由中央政府核發。"
+    }
+  },
+  {
+    "q_id": "FL-112-15",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 15,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，有關明知不實災害訊息而通報者之處置，下列敘述何者正確？",
+    "options": {
+      "A": "科新臺幣 30 萬元以上 150 萬元以下罰金",
+      "B": "科新臺幣 30 萬元以上 100 萬元以下罰金",
+      "C": "科新臺幣 30 萬元以上 50 萬元以下罰金",
+      "D": "科新臺幣 10 萬元以上 50 萬元以下罰金"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "災防法§53①：明知為有關災害之不實訊息而通報者，科新臺幣30萬元以上50萬元以下罰金。"
+    }
+  },
+  {
+    "q_id": "FL-112-16",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 16,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法及其施行細則規定，有關各級災害應變中心，下列敘述何者錯誤？",
+    "options": {
+      "A": "應有固定之運作處所",
+      "B": "應異地設置備援應變中心",
+      "C": "應每半年至少舉辦演練 1 次",
+      "D": "每年至少實施災害防救器材設備功能測試 1 次"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "災防法施行細則§8：各級災害應變中心應每「半年」至少實施災害防救器材設備功能測試1次（非每年1次）。"
+    }
+  },
+  {
+    "q_id": "FL-112-17",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 17,
+    "prediction_tier": "C",
+    "legal_status": "OUT_OF_SCOPE_116",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120027-OUT"],
+    "stem": "依爆竹煙火管理條例施行細則規定，下列何者非為一般爆竹煙火？",
+    "options": {
+      "A": "升空類",
+      "B": "摔炮類",
+      "C": "舞台煙火類",
+      "D": "煙霧類"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "amendment_note": "113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍",
+    "card_explanation": {
+      "one_liner": "🚫 113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍（舊題原答C：舞台煙火屬專業爆竹煙火）。"
+    }
+  },
+  {
+    "q_id": "FL-112-18",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 18,
+    "prediction_tier": "C",
+    "legal_status": "OUT_OF_SCOPE_116",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120027-OUT"],
+    "stem": "有關專業爆竹煙火施放人員資格及施放作業相關規定，下列敘述何者錯誤？",
+    "options": {
+      "A": "施放人員可由執行業務之爆炸物管理員充任",
+      "B": "施放專業爆竹煙火數量為 800 發，應配置 3 名施放人員",
+      "C": "施放人員每 3 年至少應接受複訓 1 次",
+      "D": "專業爆竹煙火施放結束次日起 3 日內，應將施放結束報告書報請施放地點所在地之主管機關備查"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "amendment_note": "113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍",
+    "card_explanation": {
+      "one_liner": "🚫 113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍（舊題原答C：每2年複訓1次）。"
+    }
+  },
+  {
+    "q_id": "FL-112-19",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 19,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-15-1"],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關公共危險物品之分類，下列敘述何者正確？",
+    "options": {
+      "A": "在一大氣壓時，閃火點 80℃易燃液體屬於第二石油類",
+      "B": "黃磷為氧化性固體",
+      "C": "氯酸鹽類為自反應物質及有機過氧化物",
+      "D": "鎂粉為易燃固體"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "管理辦法§3及附表一：鎂粉為第二類易燃固體(D正確)；(A)80℃為第三石油類(70~200℃)；(B)黃磷為第三類發火性固體；(C)氯酸鹽類為第一類氧化性固體。"
+    }
+  },
+  {
+    "q_id": "FL-112-20",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 20,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-15-1"],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關第一石油類非水溶性液體，其管制量為幾公升？",
+    "options": {
+      "A": "50 公升",
+      "B": "100 公升",
+      "C": "200 公升",
+      "D": "400 公升"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "管理辦法附表一：第四類第一石油類，非水溶性液體管制量為200公升（水溶性為400公升）。"
+    }
+  },
+  {
+    "q_id": "FL-112-21",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 21,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關公共危險物品之危險度分級，下列敘述何者錯誤？",
+    "options": {
+      "A": "管制量數量越低，危險度越高",
+      "B": "危險度一級之危險程度較二級高",
+      "C": "危險度 A 級之危險程度較 B 級高",
+      "D": "危險程度未完成分類前，得以危險程度較低者認定"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "安全從嚴原則：公共危險物品危險程度未完成分類前，應以危險程度「較高」者認定，非較低者。"
+    }
+  },
+  {
+    "q_id": "FL-112-22",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 22,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法規定，救護技術員應依緊急傷病患救護作業程序施行救護，違反者處新臺幣多少罰鍰？",
+    "options": {
+      "A": "10 萬元以上 50 萬元以下",
+      "B": "5 萬元以上 25 萬元以下",
+      "C": "2 萬元以上 10 萬元以下",
+      "D": "1 萬元以上 5 萬元以下"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊醫法§41：救護技術員違反§25（救護作業程序）或§26（救護地點）者，處新臺幣1萬元以上5萬元以下罰鍰。"
+    }
+  },
+  {
+    "q_id": "FL-112-23",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 23,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法規定，救護車於救護傷病患及運送病人時，救護車隨車人員出勤規定，下列敘述何者錯誤？",
+    "options": {
+      "A": "違反救護車隨車人員出勤之規定，處救護車設置機關（構）新臺幣 10 萬元以上 50 萬元以下罰鍰",
+      "B": "加護救護車出勤之救護人員，至少應有 1 名為醫師、護理人員或中級以上救護技術員",
+      "C": "救護人員至少應配置 1 名高級救護技術員",
+      "D": "應有救護人員 2 名以上出勤"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "緊醫法§18：救護車出勤應有救護人員2名以上，加護救護車至少1名為醫師、護理人員或「中級以上」救護技術員，未強制配置高級救護技術員。"
+    }
+  },
+  {
+    "q_id": "FL-112-24",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 24,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["L0020045-14"],
+    "stem": "依緊急醫療救護法及施行細則規定，下列敘述何者正確？",
+    "options": {
+      "A": "大量傷病患：指單一事故、災害發生之傷病患人數達 15 人以上，或預判可能達 15 人以上者",
+      "B": "救護車依緊急醫療救護法規定所施行之定期消毒，每週應至少 1 次，並留存紀錄以供衛生主管機關查核",
+      "C": "緊急傷病患：指緊急傷病之患者及醫院已收治住院者",
+      "D": "救護隊或消防分隊，每隊至少應配置救護車 1 輛及救護人員 5 名，其中專職人員不得少於半數"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "緊醫法施行細則§2：大量傷病患指單一事故傷病患達15人以上或預判可能達15人以上(A正確)；(B)每月1次；(C)不含住院者；(D)§14配置救護人員至少7名。"
+    }
+  },
+  {
+    "q_id": "FL-112-25",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 112,
+    "q_num": 25,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急救護辦法規定，有關緊急傷病患定義，下列敘述何者錯誤？",
+    "options": {
+      "A": "因災害或意外事故急待救護者",
+      "B": "路倒傷病無法行動者",
+      "C": "孕婦待產者",
+      "D": "醫院間轉診"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊急救護辦法§3：緊急傷病患不包含醫療機構間轉診（即醫院間轉診非屬消防救護車緊急救護範疇）。"
+    }
+  },
+  {
+    "q_id": "FL-113-01",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 1,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依消防法規定，液化石油氣容器製造或輸入業者違反有關銷售對象資料之建置、保存與申報等事項，下列罰則何者錯誤？",
+    "options": {
+      "A": "得按次處罰",
+      "B": "處罰鍰後並通知限期改善",
+      "C": "處新臺幣 2 萬元以上 10 萬元以下罰鍰",
+      "D": "其容器並得沒入銷毀"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "消防法§42-2：違反§15-4銷售對象資料建置保存申報者，處2萬～10萬並限改、得按次處罰；「沒入銷毀容器」僅適用於違反§15-3未經個別認可或未附合格標示者。"
+    }
+  },
+  {
+    "q_id": "FL-113-02",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 2,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依消防法規定，中央主管機關為調查消防及義勇消防人員因災害搶救致發生死亡或重傷事故之原因，應聘請相關代表組成下列何種組織？",
+    "options": {
+      "A": "災害事故調查委員會",
+      "B": "災害事故鑑定會",
+      "C": "災害鑑定會",
+      "D": "災害事故調查會"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "消防法§27-1：中央主管機關應聘請相關代表組成「災害事故調查會」（注意無「委員」二字）。"
+    }
+  },
+  {
+    "q_id": "FL-113-03",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 3,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依消防法規定，基於緊急救護需要，下列何機關得調度、運用政府機關、公、民營事業機構救護人員、車輛？",
+    "options": {
+      "A": "鄉（鎮、市、區）公所",
+      "B": "各級消防主管機關",
+      "C": "交通部",
+      "D": "衛生福利部"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "消防法§31：各級消防主管機關基於救災及緊急救護需要，得調度、運用政府機關、公、民營事業機構人員、車輛、船舶、航空器及裝備。"
+    }
+  },
+  {
+    "q_id": "FL-113-04",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 4,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-9"],
+    "stem": "依消防法規定，有關消防安全設備檢修申報，下列敘述何者錯誤？",
+    "options": {
+      "A": "檢修結果應依規定期限報請中央主管機關審核",
+      "B": "地下建築物應由消防安全設備檢修專業機構辦理",
+      "C": "高層建築物應由消防安全設備檢修專業機構辦理",
+      "D": "場所有歇業或停業之情形者，亦應定期辦理檢修申報"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "消防法§9①：檢修結果應報請「場所所在地主管機關」審核，非報請中央主管機關審核。"
+    }
+  },
+  {
+    "q_id": "FL-113-05",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 5,
+    "prediction_tier": "S",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-21-1"],
+    "stem": "消防指揮人員搶救工廠火災時，下列何者非工廠之管理權人依消防法規定應辦理事項？",
+    "options": {
+      "A": "提供廠區化學品種類、數量",
+      "B": "提供廠區化學品位置平面配置圖",
+      "C": "關閉電源",
+      "D": "指派專人至現場協助救災"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "消防法§21-1規定管理權人應提供平面配置圖、化學品種類數量位置圖、更新上傳平臺及立即指派專人協助救災，不含「關閉電源」。"
+    }
+  },
+  {
+    "q_id": "FL-113-06",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 6,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依消防法規定，有關災害搶救權責規範，下列敘述何者正確？",
+    "options": {
+      "A": "消防指揮人員發現工廠公共危險物品有發生火災之虞，可劃定警戒區，限制人車進入",
+      "B": "電信事業須提供直轄市、縣（市）消防機關為執行災害搶救，所提出之待救者通信紀錄及其個人資訊之調取",
+      "C": "遇有空難時，直轄市、縣（市）消防機關應主責緊急應變指揮，進行搶救與緊急救護",
+      "D": "直轄市、縣（市）衛生主管機關，應依實際需要普遍設置救護隊"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "消防法§20-2明定電信事業對消防機關搶救所需待救者通信紀錄及個人資訊調取應予配合(B正確)；(A)§23須已發生火災/爆炸；(C)空難主責交通部；(D)消防機關設救護隊。"
+    }
+  },
+  {
+    "q_id": "FL-113-07",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 7,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120014-30"],
+    "stem": "依災害防救法規定，警戒區域劃設、交通管制、秩序維持及犯罪防治，屬於下列何種災害防救事項？",
+    "options": {
+      "A": "減災",
+      "B": "整備",
+      "C": "災害應變",
+      "D": "復原重建"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "災防法§27①(4)：警戒區域劃設、交通管制、秩序維持及犯罪防治屬「災害應變」事項。"
+    }
+  },
+  {
+    "q_id": "FL-113-08",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 8,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，有關假訊息之處置，下列敘述何者錯誤？",
+    "options": {
+      "A": "散播不實訊息，足生損害於他人者，處 7 年以下有期徒刑",
+      "B": "散播不實訊息，因而致人於死者，處無期徒刑或 7 年以上有期徒刑",
+      "C": "散播不實訊息，致重傷者，處 3 年以上 10 年以下有期徒刑",
+      "D": "明知不實訊息而通報者，處新臺幣 10 萬元以上 50 萬元以下罰金"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "amendment_note": "113年考選部更正答案：第8題答A或D或AD者均給分（依災防法§53：散播不實訊息足生損害者為3年以下有期徒刑、拘役或100萬元以下罰金，故A錯；明知不實而通報者為30萬～50萬元罰金，故D亦錯）。",
+    "card_explanation": {
+      "one_liner": "考選部更正答A或D均給分！災防法§53：散播不實足生損害為「3年以下/拘役/100萬罰金」(A錯)；明知不實通報為「30萬～50萬罰金」(D錯)。"
+    }
+  },
+  {
+    "q_id": "FL-113-09",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 9,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120014-30"],
+    "stem": "依災害防救法規定，各級政府成立災害應變中心後，下列何者非屬指揮官於災害應變範圍內得實施事項？",
+    "options": {
+      "A": "劃定警戒區域，製發臨時通行證，限制或禁止人民進入或命其離去",
+      "B": "指定道路區間、水域、空域高度，限制或禁止車輛、船舶或航空器之通行",
+      "C": "徵調相關專門職業、技術人員及所徵用物資之操作人員協助救災",
+      "D": "緊急命令之宣示、發布及執行"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "災防法§30：指揮官得劃定警戒區、限制通行、徵調操作人員；緊急命令係依憲法增修條文§2由總統發布，非指揮官職權。"
+    }
+  },
+  {
+    "q_id": "FL-113-10",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 10,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，為實施災害應變措施，各級政府應依權責實施之事項，下列敘述何者正確？①受災民眾臨時收容、社會救助及弱勢族群特殊保護措施 ②災情蒐集、通報與指揮所需通訊設施之建置、維護及強化 ③災害防救物資、器材之儲備及檢查 ④民生物資與飲用水之供應及分配",
+    "options": {
+      "A": "①③",
+      "B": "②④",
+      "C": "①④",
+      "D": "②③"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "災防法§27災害應變事項包含①受災民眾臨時收容及弱勢保護、④民生物資飲用水供應分配；②通訊設施建置維護及③物資儲備檢查屬§23整備事項。"
+    }
+  },
+  {
+    "q_id": "FL-113-11",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 11,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，儲存液體公共危險物品之儲槽容量在多少公秉以上者，應實施地盤、基礎及熔接檢查？",
+    "options": {
+      "A": "500",
+      "B": "1000",
+      "C": "2000",
+      "D": "5000"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "管理辦法§37：儲存液體六類物品之室外儲槽容量在「1,000公秉」以上者，應實施地盤、基礎及熔接檢查。"
+    }
+  },
+  {
+    "q_id": "FL-113-12",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 12,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "茲有硝酸銨室內儲存場所，其建築物之牆壁、柱及地板為防火構造，儲存量達管制量 35 倍。依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關其位置、構造及設備之敘述，下列何者錯誤？",
+    "options": {
+      "A": "保留空地寬度為 3 公尺以上",
+      "B": "儲存倉庫應為一層建築物，其高度不得超過 7 公尺",
+      "C": "每一儲存倉庫樓地板面積不得超過 1 千平方公尺",
+      "D": "儲存倉庫之屋頂應以不燃材料建造，並以輕質金屬板或其他輕質不燃材料覆蓋，且不得設置天花板"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "管理辦法§21：室內儲存場所儲存倉庫應為一層建築物，高度不得超過「6公尺」（非7公尺）。"
+    }
+  },
+  {
+    "q_id": "FL-113-13",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 13,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，下列何者符合公共危險物品第一種販賣場所位置、構造及設備之規定？",
+    "options": {
+      "A": "應設於建築物之地面層",
+      "B": "牆壁、樑、柱及地板應為防火構造。設有天花板者，應以不燃材料建造",
+      "C": "上層之地板應為防火構造，並設有防止火勢向上延燒之設施；其上無樓層者，屋頂應為防火構造",
+      "D": "窗戶應設置 30 分鐘以上防火時效之防火窗。但有延燒之虞者，不得設置"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "管理辦法§31：第一種販賣場所應設於建築物之地面層(A正確)；(B)牆壁等為不燃材料或防火構造；(C)屋頂應以不燃材料建造；(D)應為防火構造或具相當防火時效且有延燒之虞不得設窗。"
+    }
+  },
+  {
+    "q_id": "FL-113-14",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 14,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關某一餐廳使用液化石油氣串接 20 公斤鋼瓶 5 支，下列何者為應行配合之規定？",
+    "options": {
+      "A": "容器並應與用火設備保持 2 公尺以上距離",
+      "B": "設置自動緊急遮斷裝置",
+      "C": "設置氣體漏氣警報器",
+      "D": "應設置標示板標示緊急聯絡人姓名及電話"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "管理辦法§73-1：20kg×5支=100kg（屬80kg以上未滿120kg級距），應設置「氣體漏氣警報器」(C)；與用火設備距2m為120kg以上；自動緊急遮斷與標示板為300kg以上。"
+    }
+  },
+  {
+    "q_id": "FL-113-15",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 15,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "消防機關執行緊急傷病患之運送就醫服務，應送至急救責任醫院或就近適當醫療機構，依緊急醫療救護法規定，下列何者非急救責任醫院應辦理事項？",
+    "options": {
+      "A": "指派專責醫師指導救護人員執行緊急救護工作",
+      "B": "依地方衛生主管機關規定提供緊急醫療救護資訊",
+      "C": "全天候提供緊急傷病患醫療照護",
+      "D": "緊急醫療救護訓練"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "緊醫法§38：急救責任醫院應依「中央衛生主管機關」規定提供緊急醫療救護資訊，非地方衛生主管機關。"
+    }
+  },
+  {
+    "q_id": "FL-113-16",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 16,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-15-1"],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關公共危險物品之分類，下列敘述何者正確？",
+    "options": {
+      "A": "第一類為易燃固體",
+      "B": "第二類為氧化性液體",
+      "C": "第三類為發火性液體、發火性固體及禁水性物質",
+      "D": "第六類為氧化性固體"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "管理辦法§3口訣「氧固、易固、發禁、易液、自反、氧液」：第一類氧化性固體、第二類易燃固體、第三類發火性液體/固體及禁水性物質(C正確)、第六類氧化性液體。"
+    }
+  },
+  {
+    "q_id": "FL-113-17",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 17,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，位於建築物外，以儲槽以外方式儲存六類公共危險物品之場所，係指下列何種場所？",
+    "options": {
+      "A": "室外儲存場所",
+      "B": "室內儲存場所",
+      "C": "室內儲槽場所",
+      "D": "室外儲槽場所"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "管理辦法§6①(3)：位於建築物外，以儲槽以外方式儲存六類物品之場所稱為「室外儲存場所」。"
+    }
+  },
+  {
+    "q_id": "FL-113-18",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 18,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法規定，有關緊急醫療救護事項，下列敘述何者錯誤？",
+    "options": {
+      "A": "緊急傷病",
+      "B": "送醫途中之緊急救護",
+      "C": "醫療機構之緊急醫療",
+      "D": "都市醫院到醫院轉診"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊醫法§3：緊急醫療救護所稱轉診僅限「離島、偏遠地區難以診治之傷病患之轉診」，不含一般都市醫院間轉診。"
+    }
+  },
+  {
+    "q_id": "FL-113-19",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 19,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["L0020045-24"],
+    "stem": "依緊急醫療救護法規定，救護人員未依規定填寫救護紀錄表，得裁處新臺幣多少罰鍰？",
+    "options": {
+      "A": "1 萬元以上，1 萬 5 千元以下",
+      "B": "5 千元以上，2 萬 5 千元以下",
+      "C": "1 萬元以上，2 萬 5 千元以下",
+      "D": "5 千元以上，1 萬 5 千元以下"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "緊醫法§46：違反§34①救護人員未依規定填寫救護紀錄表，處新臺幣5千元以上2萬5千元以下罰鍰。"
+    }
+  },
+  {
+    "q_id": "FL-113-20",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 20,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法規定，有關救護運輸及管理事項，下列敘述何者正確？",
+    "options": {
+      "A": "救護車非因情況緊急，不得使用警鳴器，但為行車安全，行駛時可使用紅色閃光燈",
+      "B": "加護型救護車出勤之救護人員，至少應有一名為醫師、護理人員或救護技術員",
+      "C": "救護車執行勤務費用，由中央主管衛生機關訂定直轄市、縣（市）收費標準",
+      "D": "直轄市、縣（市）衛生主管機關，對於所轄救護車設備及救護業務，應每年定期檢查"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊醫法§23：直轄市、縣（市）衛生主管機關應每年定期檢查所轄救護車人員配置、設備及業務(D正確)；(A)警鳴器與紅燈皆不得濫用；(B)須中級以上EMT；(C)由地方衛生主管機關訂定。"
+    }
+  },
+  {
+    "q_id": "FL-113-21",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 21,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法規定，下列何項非屬直轄市、縣（市）消防機關之救災救護指揮中心應處理之緊急救護事項？",
+    "options": {
+      "A": "建立緊急醫療救護資訊",
+      "B": "指揮民間救護公司執行緊急傷病患送達醫療機構前之緊急救護",
+      "C": "受理緊急醫療救護申請",
+      "D": "協調有關機關執行緊急救護業務"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "緊醫法§11：救災救護指揮中心係指揮「救護隊或消防分隊」執行緊急救護，非指揮民間救護公司。"
+    }
+  },
+  {
+    "q_id": "FL-113-22",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 22,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法規定，下列何者為緊急醫療救護法之衛生主管機關？",
+    "options": {
+      "A": "內政部",
+      "B": "內政部消防署",
+      "C": "勞動部",
+      "D": "直轄市政府"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊醫法§2：本法所稱衛生主管機關，在中央為衛生福利部；在直轄市為「直轄市政府」；在縣（市）為縣（市）政府。"
+    }
+  },
+  {
+    "q_id": "FL-113-23",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 23,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急救護辦法規定，消防機關為因應特殊意外災害緊急救護需求，依規定應多久實施訓練或演習 1 次？",
+    "options": {
+      "A": "每月",
+      "B": "每季",
+      "C": "每半年",
+      "D": "每年"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊急救護辦法§15：消防機關為因應特殊意外災害緊急救護需求，應「每年」實施訓練或演習1次。"
+    }
+  },
+  {
+    "q_id": "FL-113-24",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 24,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["L0020045-24"],
+    "stem": "依緊急救護辦法規定，有關緊急救護定義及運送之規定，下列敘述何者錯誤？",
+    "options": {
+      "A": "大量傷病患送醫途中之救護，屬緊急救護範疇",
+      "B": "孕婦待產者，屬緊急傷病患之範疇",
+      "C": "緊急傷病患之運送就醫服務，應送至急救責任醫院或就近適當醫療機構",
+      "D": "救護人員實施緊急救護時，緊急傷病患之家屬不得拒絕接受運送"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊急救護辦法§5：緊急傷病患或其家屬「拒絕」接受運送時，應要求其於救護紀錄表中簽名後，不予運送。"
+    }
+  },
+  {
+    "q_id": "FL-113-25",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 113,
+    "q_num": 25,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急救護辦法規定，有關促進救護人員執行緊急救護工作，下列敘述何者正確？",
+    "options": {
+      "A": "消防機關執行緊急救護任務之人員，執行救護緊急傷病患時所施行之救護項目範圍及救護作業程序，由消防機關訂定",
+      "B": "救護人員訓練資格、課程、時數、師資及考試取得資格，應符合中央消防主管機關之規定",
+      "C": "消防機關應訓練救護人員，使具初級、中級或高級救護技術員資格",
+      "D": "消防機關應每月舉辦教育訓練，使救護人員保持執行緊急救護所必要之技能及知識"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "緊急救護辦法§13：消防機關應訓練救護人員具初、中、高級救護技術員資格(C正確)；(A)(B)屬衛生主管機關權責；(D)§14為每年舉辦教育訓練。"
+    }
+  },
+  {
+    "q_id": "FL-114-01",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 1,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依消防法規定，燃氣熱水器承裝業未僱用領有合格證照者從事熱水器及其配管之安裝，處多少新臺幣罰鍰？",
+    "options": {
+      "A": "1 千元以上 6 千元以下",
+      "B": "6 千元以上 3 萬元以下",
+      "C": "1 萬元以上 5 萬元以下",
+      "D": "2 萬元以上 10 萬元以下"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "消防法§42-1：違反§15-1未僱用領有合格證照者從事燃氣熱水器及其配管安裝，處負責人及行為人1萬元以上5萬元以下罰鍰。"
+    }
+  },
+  {
+    "q_id": "FL-114-02",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 2,
+    "prediction_tier": "S",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-37", "D0120001-38", "D0120001-40"],
+    "stem": "依消防法規定，下列何種違法情形，無須經限期改善程序予以逕行舉發？①學校未依規定遴用防火管理人 ②未依規定定期檢修申報 ③未依規定設置消防安全設備 ④銷售未附有防焰標示之防焰物品或材料 ⑤消防設備師（士）為消防安全設備之不實檢修",
+    "options": {
+      "A": "①③⑤",
+      "B": "②③④",
+      "C": "②④⑤",
+      "D": "①②⑤"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "消防法§38②(未申報)、§39(銷售無防焰標示)、§38③(不實檢修)皆直接舉發(②④⑤)；①學校屬非營業場所、③未敘明供營業使用，非營業場所須先通知限改。"
+    }
+  },
+  {
+    "q_id": "FL-114-03",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 3,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-13"],
+    "stem": "依消防法規定，下列建築物之管理權皆有分屬情形，各管理權人應協議遴用共同防火管理人，但是何種建築物得以排除適用？",
+    "options": {
+      "A": "地面樓層達 11 層集合住宅",
+      "B": "地面樓層達 11 層辦公大樓",
+      "C": "地下建築物",
+      "D": "地面樓層達 11 層百貨公司附設電影院"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "消防法§13⑤：地面樓層達11層以上建築物管理權分屬應設共同防火管理人，但「集合住宅」不在此限（注意：§11防焰物品則包含11層以上集合住宅）。"
+    }
+  },
+  {
+    "q_id": "FL-114-04",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 4,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依消防法參加編組人員，因接受訓練受傷致身心障礙者，依規定給與一次身心障礙給付，下列敘述何者正確？",
+    "options": {
+      "A": "極重度身心障礙者：36 個基數",
+      "B": "重度身心障礙者：18 個基數",
+      "C": "中度身心障礙者：16 個基數",
+      "D": "輕度身心障礙者：6 個基數"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "消防法§30①(2)口訣「36、18、8」：極重度與重度給與36個基數(A正確，B錯)、中度18個基數(C錯)、輕度8個基數(D錯)。"
+    }
+  },
+  {
+    "q_id": "FL-114-05",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 5,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-12"],
+    "stem": "依消防法第 12 條規定，經中央主管機關公告應實施認可之消防機具、器材及設備，經中央主管機關所登錄機構之認可，附加認可標示者，始得銷售、陳列或設置使用，下列敘述何者錯誤？",
+    "options": {
+      "A": "應依序實施型式認可及個別認可。但因性質特殊，經中央主管機關認定者，得不依序實施型式認可及個別認可",
+      "B": "登錄機構辦理認可所需費用，由申請人負擔，其收費項目及費額，由該登錄機構報請中央主管機關核定",
+      "C": "消防機具、器材及設備，得依商品檢驗法依序實施驗證登錄及逐批檢驗",
+      "D": "其構造、材質、性能、認可試驗內容、批次之認定、試驗結果之判定、主要試驗設備及其他相關事項之標準，分別由中央主管機關定之"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "消防法§12：消防機具、器材及設備之認可係依消防法由登錄機構實施型式認可與個別認可，並非依商品檢驗法實施驗證登錄及逐批檢驗(C錯誤)。"
+    }
+  },
+  {
+    "q_id": "FL-114-06",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 6,
+    "prediction_tier": "S",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120014-22"],
+    "stem": "依災害防救法規定，為減少災害發生或防止災害擴大，各級政府平時應依權責實施減災事項，下列敘述何者錯誤？",
+    "options": {
+      "A": "災情蒐集、通報與指揮所需通訊設施之建置、維護及強化",
+      "B": "災害防救教育、訓練及觀念宣導",
+      "C": "地方政府及公共事業有關災害防救相互支援協定之訂定",
+      "D": "災害保險之規劃及推動"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "amendment_note": "114/05/28災防法§22②增訂「及專業知識培養」（修正為「災害防救教育、訓練、觀念宣導及專業知識培養」），仍屬減災事項；本題正解(A)屬§23整備事項未變。",
+    "card_explanation": {
+      "one_liner": "災防法§23①(4)：災情蒐集、通報與指揮所需通訊設施建置維護強化屬「整備」事項(A非減災)；註：114/05/28§22②增訂「及專業知識培養」。"
+    }
+  },
+  {
+    "q_id": "FL-114-07",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 7,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，有關鄉（鎮、市）、山地原住民區公所災害防救會報之任務，下列敘述何者錯誤？",
+    "options": {
+      "A": "推動疏散收容安置",
+      "B": "推動社區、部落災害防救事宜",
+      "C": "研擬各地區災害防救計畫",
+      "D": "核定重要災害防救措施及對策"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "災防法§11：鄉（鎮、市）、山地原住民區公所災害防救會報係「核定」各該地區災害防救計畫，非「研擬各地區災害防救計畫」。"
+    }
+  },
+  {
+    "q_id": "FL-114-08",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 8,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-11"],
+    "stem": "依消防法規定，有關防焰制度，下列敘述何者正確？",
+    "options": {
+      "A": "地面樓層達 12 層的住宅公寓設置窗簾，其管理權人應使用附有防焰標示之窗簾",
+      "B": "某旅館地面樓層達 8 層，其不進行明火表演的地下 1 樓宴會廳地毯，得使用未附有防焰標示之地毯",
+      "C": "防焰物品應經中央主管機關試驗防焰性能合格，始得附加防焰標示",
+      "D": "中央主管機關登錄之專業機構，得就防焰物品實施定期抽樣試驗，業者不得規避、妨礙或拒絕"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "消防法§11①：11層以上建築物（含集合住宅）應使用防焰物品(A正確)；(B)旅館屬指定場所仍須使用；(C)由中央登錄專業機構試驗；(D)中央主管機關實施「不定期」抽樣試驗。"
+    }
+  },
+  {
+    "q_id": "FL-114-09",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 9,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，下列何者非為應訂定災害防救業務計畫之單位？",
+    "options": {
+      "A": "內政部",
+      "B": "公共事業",
+      "C": "經濟部",
+      "D": "地方政府"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "災防法§2、§19、§20：災害防救「業務計畫」由中央災害防救業務主管機關（內政部、經濟部等）及公共事業訂定；地方政府訂定的是「地區災害防救計畫」。"
+    }
+  },
+  {
+    "q_id": "FL-114-10",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 10,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "中央災害防救委員會為統籌、調度國內各搜救單位資源，執行人員搜救及緊急救護之運送任務，設置下列何單位？",
+    "options": {
+      "A": "行政院國家搜救指揮中心",
+      "B": "行政院災害防救辦公室",
+      "C": "內政部消防署",
+      "D": "內政部消防署特種搜救隊"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "災防法§7③：中央災害防救委員會為統籌調度國內各搜救單位資源，執行人員搜救及緊急救護運送任務，設置「行政院國家搜救指揮中心」。"
+    }
+  },
+  {
+    "q_id": "FL-114-11",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 11,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，各級政府對於救災所需必要物資，得徵用、徵購或命其保管，惟致人民財產遭受損失時，人民得請求補償。有關請求補償之敘述，下列何者錯誤？①可歸責於該人民之事由者，亦得請求補償 ②損失補償，應以金錢為之 ③於知有損失後，1 年內向該執行機關請求之 ④自損失發生後，經過 5 年者，不得為之",
+    "options": {
+      "A": "①③",
+      "B": "②③",
+      "C": "①④",
+      "D": "③④"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "災防法§64：可歸責於該人民之事由者「不予補償」(①錯)；請求時效為知有損失後「2年內」(③寫1年錯)；應以金錢為之(②對)、發生後經5年不得為之(④對)。"
+    }
+  },
+  {
+    "q_id": "FL-114-12",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 12,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關室內儲槽場所輸送液體六類物品之配管，下列敘述何者錯誤？",
+    "options": {
+      "A": "設於地上者，不得接觸地面，且外部應有防蝕功能",
+      "B": "在進行配管水壓試驗時，對設置塑材雙套管者，其耐壓試驗以外管為限",
+      "C": "埋設於地下者，外部應有防蝕功能；接合部分，應有可供檢查之措施。但以熔接接合者，不在此限",
+      "D": "設有保溫之設備者，應具有預防火災之安全構造"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "管理辦法§34準用§37：輸送液體六類物品配管設置塑材雙套管者，耐壓試驗以「內管」為限（非外管）。"
+    }
+  },
+  {
+    "q_id": "FL-114-13",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 13,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關公共危險物品室內儲槽場所不可移動之儲槽，其設置容量應至少幾公升以上？",
+    "options": {
+      "A": "300",
+      "B": "600",
+      "C": "1,000",
+      "D": "2,000"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "amendment_note": "114年考選部更正答案：第13題答B或C或D者均給分（管理辦法§6①(4)原文為容量「超過600公升」且不可移動之儲槽）。",
+    "card_explanation": {
+      "one_liner": "管理辦法§6①(4)：室內儲槽場所指容量「超過600公升」且不可移動儲槽；考選部更正答B、C或D均給分。"
+    }
+  },
+  {
+    "q_id": "FL-114-14",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 14,
+    "prediction_tier": "S",
+    "legal_status": "AMENDED_ANS_CHANGED",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "某公共危險物品製造場所，其位置、構造及設備未符合設置標準。依消防法規定，消防機關得採取的罰則，不包括下列何項措施？",
+    "options": {
+      "A": "處其管理權人或行為人新臺幣 2 萬元以上 30 萬元以下罰鍰",
+      "B": "得命其限期改善，屆期未改善者，得連續處罰",
+      "C": "得予以 30 日以下停業",
+      "D": "得予以停止其使用之處分"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "A",
+    "amendment_note": "114年考選部更正答案：第14題答A或B者均給分。因113/11/29修正消防法§42（114/6/1施行）將位置、構造或設備不符設置標準之罰鍰加重為處「管理權人2萬-150萬元」(A已錯誤)，且屆期未改善係「按次處罰」非「連續處罰」(B亦錯誤)。",
+    "card_explanation": {
+      "one_liner": "⚠️ 修法＋更正答案（A或B均給分）：113/11/29修法§42將位置構造設備不符設置標準提高為處管理權人「2萬～150萬元」(A錯)，且限改不改係「按次處罰」非連續處罰(B錯)。"
+    }
+  },
+  {
+    "q_id": "FL-114-15",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 15,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-15-1"],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，第四類公共危險物品於一大氣壓時，閃火點在攝氏 21 度以上，未達 70 度，為第幾石油類？",
+    "options": {
+      "A": "第一石油類",
+      "B": "第二石油類",
+      "C": "第三石油類",
+      "D": "第四石油類"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "管理辦法附表一口訣「21-70-200-250」：第一石油類<21℃、第二石油類21℃~未達70℃(B)、第三石油類70℃~未達200℃、第四石油類200℃~未達250℃。"
+    }
+  },
+  {
+    "q_id": "FL-114-16",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 16,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，餐廳、洗衣店、自助洗衣店等營業場所，為作業需求串接液化石油氣容器，在檢查串接 5 支 50 公斤液化石油氣容器時，下列何者不須要求？",
+    "options": {
+      "A": "燃氣導管應由領有氣體燃料導管配管技術士證照之人員，依國家標準或相關法規規定進行安裝並完成竣工檢查",
+      "B": "燃氣用軟管長度不得超過 1.8 公尺，且最小彎曲半徑為 110 毫米以上，不得扭曲及纏繞；超過 1.8 公尺，應設置串接容器之燃氣導管",
+      "C": "有嚴禁煙火標示，容器應直立放置且有防止傾倒之固定措施，並應與用火設備保持 2 公尺以上距離",
+      "D": "設置自動緊急遮斷裝置，容器放置於屋外者，應設有柵欄、容器櫃或圍牆等措施"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "管理辦法§73-1：5支×50kg=250kg（屬120kg以上未滿300kg級距），自動緊急遮斷裝置及屋外柵欄圍牆係「300公斤以上」始須設置(D不須要求)。"
+    }
+  },
+  {
+    "q_id": "FL-114-17",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 17,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法規定，下列何者非屬救災救護指揮中心處理之緊急救護事項？",
+    "options": {
+      "A": "建立緊急醫療救護資訊",
+      "B": "提供緊急傷病患送達醫療機構前之緊急傷病諮詢",
+      "C": "受理緊急醫療救護申請",
+      "D": "指揮救護隊或消防分隊執行緊急傷病患送達醫療機構後之緊急救護"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊醫法§11：救災救護指揮中心係指揮執行送達醫療機構「前」之緊急救護，非送達醫療機構「後」。"
+    }
+  },
+  {
+    "q_id": "FL-114-18",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 18,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關可燃性高壓氣體場所構造設備及安全管理，下列敘述何者錯誤？",
+    "options": {
+      "A": "道路面積應低於儲存場所面積之 20%",
+      "B": "應保持溫度於攝氏 40 度以下，容器應防止陽光直射",
+      "C": "應設置防止氣體滯留之有效通風裝置",
+      "D": "應設有專人管理"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "管理辦法§70：可燃性高壓氣體儲存場所通路（道路）面積至少應占儲存場所面積之「20%以上」，非低於20%。"
+    }
+  },
+  {
+    "q_id": "FL-114-19",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 19,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法規定，有關消防救護人員施行緊急救護之地點，下列敘述何者錯誤？",
+    "options": {
+      "A": "醫療機構急診室",
+      "B": "緊急傷病或大量傷病患之現場",
+      "C": "送醫途中",
+      "D": "抵達醫療機構而醫護人員尚未處置前"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "緊醫法§26：救護技術員施行緊急救護地點為現場、送醫途中、抵達醫療機構而醫護人員尚未處置前，不含「醫療機構急診室」（已由醫護接手）。"
+    }
+  },
+  {
+    "q_id": "FL-114-20",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 20,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法規定，救護車、隨車人員及救護技術員執行救護，下列敘述何者錯誤？",
+    "options": {
+      "A": "加護救護車出勤之救護人員，至少應有 1 名為醫師、護理人員或中級以上救護技術員",
+      "B": "救護車執行勤務，應依據所在地直轄市、縣（市）衛生主管機關訂定之收費標準收費",
+      "C": "救護技術員違反緊急傷病患救護作業程序施行救護，處新臺幣 1 萬元以上 5 萬元以下罰鍰",
+      "D": "救護技術員違反救護技術員施行緊急救護之地點，處新臺幣 2 萬元以上 10 萬元以下罰鍰"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊醫法§41：救護技術員違反§26施行緊急救護地點，處新臺幣「1萬元以上5萬元以下」罰鍰，非2萬～10萬元。"
+    }
+  },
+  {
+    "q_id": "FL-114-21",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 21,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "直轄市、縣（市）消防主管機關應建立醫療指導制度，依緊急醫療救護法規定，下列何者非屬指定醫療指導醫師之辦理事項？",
+    "options": {
+      "A": "訂定各級救護技術員品質指標、執行品質監測",
+      "B": "核簽高級救護員依據預立醫療流程施行緊急救護之救護紀錄表",
+      "C": "各級救護技術員執行緊急救護之教育、訓練、督導及考核",
+      "D": "空中醫療運送之教育、訓練、督導及考核"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊醫法§29：醫療指導醫師負責各級EMT教育訓練督導考核、品質指標監測及核簽高級EMT預立醫療流程紀錄表，不含「空中醫療運送」。"
+    }
+  },
+  {
+    "q_id": "FL-114-22",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 22,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["L0020045-24"],
+    "stem": "依緊急醫療救護法規定，救護人員施行救護應填具救護紀錄表，其保存年限至少為幾年？",
+    "options": {
+      "A": "3 年",
+      "B": "5 年",
+      "C": "7 年",
+      "D": "9 年"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "緊醫法§34：救護紀錄表應由救護車設置機關（構）及應診醫療機構分別保存至少「7年」。"
+    }
+  },
+  {
+    "q_id": "FL-114-23",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 23,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急救護辦法規定，下列何者非屬消防機關應執行之緊急傷病患？",
+    "options": {
+      "A": "路倒傷病無法行動之民眾",
+      "B": "火災救出急待救護者",
+      "C": "診所申請轉診待產孕婦",
+      "D": "山岳救援救出急待救護者"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "緊急救護辦法§3：緊急傷病患不含醫療機構間轉診，故「診所申請轉診待產孕婦」非消防機關緊急救護範疇。"
+    }
+  },
+  {
+    "q_id": "FL-114-24",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 24,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急救護辦法規定，緊急傷病患之救護服務證明得向下列何機關申請？",
+    "options": {
+      "A": "運送之消防機關",
+      "B": "所在地衛生局",
+      "C": "收治之醫療機構",
+      "D": "所在地衛生所"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "緊急救護辦法§6：緊急傷病患或利害關係人得向「運送之消防機關」申請救護服務證明。"
+    }
+  },
+  {
+    "q_id": "FL-114-25",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 114,
+    "q_num": 25,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "執行緊急救護是消防機關最大的勤務量，也得到很好的民眾滿意度，為確保服務品質，依緊急救護辦法規定，下列敘述何者錯誤？",
+    "options": {
+      "A": "直轄市、縣（市）消防機關為因應大量傷病患救護需要，得訂定相互支援計畫",
+      "B": "為確保緊急救護品質，中央主管機關應會同中央衛生主管機關每年辦理緊急救護品質考核及評估",
+      "C": "緊急傷病患身分不及查明時，由救護人員先行填具救護紀錄表，運送至急救責任醫院或就近適當醫療機構先行救治",
+      "D": "消防機關應每半年舉辦教育訓練，使救護人員保持執行緊急救護所必要之技能及知識"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊急救護辦法§14：消防機關應「每年」舉辦教育訓練，使救護人員保持必要之技能及知識（非每半年）。"
+    }
+  },
+  {
+    "q_id": "FL-115-01",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 1,
+    "prediction_tier": "S",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-35"],
+    "stem": "依消防法規定，應設置消防安全設備之供營業使用場所，其管理權人未依規定設置或維護消防安全設備，於發生火災時致人於死。有關管理權人之處分，下列敘述何者正確？",
+    "options": {
+      "A": "6 月以上至 5 年以下有期徒刑，得併科新臺幣 50 萬元以上 250 萬元以下罰金",
+      "B": "1 年以上至 7 年以下有期徒刑，得併科新臺幣 50 萬元以上 250 萬元以下罰金",
+      "C": "6 月以上至 5 年以下有期徒刑，得併科新臺幣 100 萬元以上 500 萬元以下罰金",
+      "D": "1 年以上至 7 年以下有期徒刑，得併科新臺幣 100 萬元以上 500 萬元以下罰金"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "113/11/29新修消防法§35：致人於死處「1年以上7年以下有期徒刑，得併科100萬～500萬元罰金」（致重傷為6月～5年、50萬～250萬元）。"
+    }
+  },
+  {
+    "q_id": "FL-115-02",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 2,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-11"],
+    "stem": "依消防法規定，關於防焰物品之敘述，下列何者錯誤？",
+    "options": {
+      "A": "地面樓層達 10 層以上建築物應使用防焰物品",
+      "B": "防焰物品係指附有防焰標示之地毯、窗簾、布幕、展示用廣告板及其他指定之防焰物品",
+      "C": "防焰物品或其材料非附有防焰標示，不得銷售及陳列",
+      "D": "內政部得就防焰物品或其材料，實施不定期抽樣試驗，業者不得規避、妨礙或拒絕"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "消防法§11①口訣「11條配11樓」：地面樓層達「11層以上」建築物及地下建築物應使用防焰物品（非10層）。"
+    }
+  },
+  {
+    "q_id": "FL-115-03",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 3,
+    "prediction_tier": "S",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-13"],
+    "stem": "依消防法規定，有關防火管理制度規範之敘述，下列何者正確？",
+    "options": {
+      "A": "高層建築物之防災中心或地下建築物之中央管理室服勤人員訓練之項目，由建築物所在地主管機關定之",
+      "B": "須訂定消防防護計畫之建築物，若因施工影響原有系統式消防安全設備功能，應另定施工中消防防護計畫",
+      "C": "消防防護計畫，由管理權人報請中央主管機關備查",
+      "D": "製造公共危險物品合計達管制量 30 倍以上場所，須獨立制定消防防災計畫，不得併入消防防護計畫"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "消防法§13③施工影響原有系統式設備功能應另定施工中消防防護計畫(B正確)；(A)由中央主管機關定之；(C)報建築物所在地主管機關備查；(D)得併入消防防護計畫。"
+    }
+  },
+  {
+    "q_id": "FL-115-04",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 4,
+    "prediction_tier": "S",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120001-9"],
+    "stem": "依消防法第 9 條規定，有關消防安全設備檢修申報規定，下列敘述何者錯誤？",
+    "options": {
+      "A": "各類場所有歇業情形者，無條件均應定期辦理消防安全設備檢修及檢修結果申報",
+      "B": "高層建築物、地下建築物或中央主管機關公告之場所，管理權人應委託消防安全設備檢修專業機構辦理定期檢修消防安全設備",
+      "C": "高層建築物、地下建築物或中央主管機關公告之場所以外之一定規模以上場所，管理權人應委託消防設備師或消防設備士辦理檢修申報",
+      "D": "高層建築物、地下建築物、一定規模以上之場所以外僅設有滅火器、標示設備或緊急照明燈等非系統式消防安全設備之場所，得由管理權人自行辦理檢修申報"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "消防法§9②：歇業或停業場所原則上仍應定期檢修申報，但建築物「整棟已無使用情形」，安全無虞報經所在地主管機關審查同意者得免辦理（非無條件）。"
+    }
+  },
+  {
+    "q_id": "FL-115-05",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 5,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依消防法規定，X 機關應每 Y 年定期舉辦防火教育及宣導，並由機關、學校、團體及大眾傳播機構協助推行。有關 X、Y 各為何？",
+    "options": {
+      "A": "X：消防局；Y：1 年",
+      "B": "X：消防局；Y：2 年",
+      "C": "X：直轄市、縣（市）政府；Y：1 年",
+      "D": "X：直轄市、縣（市）政府；Y：2 年"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "消防法§5：「直轄市、縣（市）政府」應「每年」定期舉辦防火教育及宣導，並由機關、學校、團體及大眾傳播機構協助推行。"
+    }
+  },
+  {
+    "q_id": "FL-115-06",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 6,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，有關直轄市、縣（市）、鄉（鎮、市、區）及山地原住民區公所災害防救組織，下列敘述何者正確？",
+    "options": {
+      "A": "災害防救辦公室執行直轄市、縣（市）消防局之災害防救事務",
+      "B": "直轄市、縣（市）災害防救專家諮詢委員會之設置功能為督導、考核災害防救相關事項",
+      "C": "災害應變中心為其災害防救業務之最高決策平台",
+      "D": "鄉（鎮、市、區）、山地原住民區公所執行災害防救各項工作，於未置專職人員前，得置兼職人員"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "災防法§14：鄉（鎮、市、區）、山地原住民區公所執行災害防救各項工作，未置專職人員前得置兼職人員(D正確)；(A)執行會報事務；(B)提供諮詢；(C)最高決策為會報。"
+    }
+  },
+  {
+    "q_id": "FL-115-07",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 7,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，有關執行緊急應變措施之整備事項，下列敘述何者正確？",
+    "options": {
+      "A": "災害保險規劃及推動",
+      "B": "災害防救資訊網路之建立",
+      "C": "妨礙災害應變措施之物件施以移除",
+      "D": "警戒區域之劃設"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "災防法§23①(7)整備事項包含「對於妨礙災害應變措施之設施、物件，施以加固、移除或改善」(C正確)；(A)(B)屬§22減災；(D)屬§27應變。"
+    }
+  },
+  {
+    "q_id": "FL-115-08",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 8,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，關於計畫之定義，下列敘述何者錯誤？",
+    "options": {
+      "A": "災害防救計畫：指災害防救基本計畫、災害防救業務計畫及地區災害防救計畫",
+      "B": "災害防救基本計畫：指由中央災害防救會報核定之全國性災害防救計畫",
+      "C": "災害防救業務計畫：指由中央災害防救業務主管機關及公共事業就其掌理業務或事務擬訂之災害防救計畫",
+      "D": "地區災害防救計畫：指由直轄市、縣（市）、鄉（鎮、市）、區災害防救會報核定之直轄市、縣（市）、鄉（鎮、市）、區災害防救計畫"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "災防法§2：地區災害防救計畫由直轄市、縣（市）、鄉（鎮、市）及「山地原住民區」災害防救會報核定，一般直轄市之「區」不設會報（無權核定）。"
+    }
+  },
+  {
+    "q_id": "FL-115-09",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 9,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依災害防救法規定，散播有關災害之謠言或不實訊息，足生損害於公眾或他人者之罰則，下列敘述何者正確？",
+    "options": {
+      "A": "2 年以下有期徒刑、拘役或新臺幣 50 萬元以下罰金",
+      "B": "2 年以下有期徒刑、拘役或新臺幣 100 萬元以下罰金",
+      "C": "3 年以下有期徒刑、拘役或新臺幣 50 萬元以下罰金",
+      "D": "3 年以下有期徒刑、拘役或新臺幣 100 萬元以下罰金"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "災防法§53③：散播有關災害之謠言或不實訊息，足生損害於公眾或他人者，處3年以下有期徒刑、拘役或新臺幣100萬元以下罰金。"
+    }
+  },
+  {
+    "q_id": "FL-115-10",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 10,
+    "prediction_tier": "S",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["D0120014-3"],
+    "stem": "下列災害之中央災害防救業務主管機關，何者正確？①輸電線路災害：經濟部 ②生物病原災害：衛生福利部 ③土壤液化：農業部 ④寒害：農業部",
+    "options": {
+      "A": "①②③",
+      "B": "②③④",
+      "C": "①③④",
+      "D": "①②④"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "114/05/28新修災防法§3：①輸電線路屬經濟部、②生物病原屬衛福部、④寒害屬農業部；③土壤液化併入震災，屬「內政部」非農業部。"
+    }
+  },
+  {
+    "q_id": "FL-115-11",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 11,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關六類危險物品製造場所之安全距離，下列敘述何者錯誤？",
+    "options": {
+      "A": "與電壓超過 3 萬 5 千伏特之高架電線之距離，應在 5 公尺以上",
+      "B": "與收容 20 人以上長期照顧機構、安養機構、老人服務機構之距離，應在 30 公尺以上",
+      "C": "與加油站、加氣站之距離，應在 15 公尺以上",
+      "D": "與古蹟、博物館、美術館之距離，應在 50 公尺以上"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "管理辦法§13：六類物品製造場所與加油站、加氣站等設施之安全距離，應在「20公尺」以上（非15公尺）。"
+    }
+  },
+  {
+    "q_id": "FL-115-12",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 12,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，關於室外儲槽場所儲槽儲存第四類公共危險物品者，其防液堤之敘述，下列何者正確？",
+    "options": {
+      "A": "防液堤內面積不得超過 5 萬平方公尺",
+      "B": "室外儲槽容量在 1 千 5 百公秉以上者，其排水設備操作閥開關，應容易辨別",
+      "C": "室外儲槽容量在 1 萬公秉以上者，其防液堤應設置洩漏檢測設備，並應於可進行處置處所設置警報設備",
+      "D": "高度 1 公尺以上之防液堤，每間隔 40 公尺應設置出入防液堤之階梯或土質坡道"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "管理辦法§38：1萬公秉以上儲槽防液堤應設洩漏檢測與警報設備(C正確)；(A)面積不得超過8萬㎡；(B)1千公秉以上；(D)每間隔30公尺設階梯或坡道。"
+    }
+  },
+  {
+    "q_id": "FL-115-13",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 13,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，擋牆指厚度在 X 公分以上之鋼筋或鋼骨混凝土牆；或厚度在 Y 公分以上之鋼筋或鋼骨補強空心磚牆；或堆高斜度不超過 Z 度之土堤。其 X、Y、Z 分別為下列何者？",
+    "options": {
+      "A": "10、15、50",
+      "B": "15、20、60",
+      "C": "20、25、65",
+      "D": "0、25、70"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "管理辦法§11擋牆規格口訣「15混、20磚、60土堤」：鋼筋/鋼骨混凝土牆15公分以上、補強空心磚牆20公分以上、土堤斜度不超過60度。"
+    }
+  },
+  {
+    "q_id": "FL-115-14",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 14,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法，瓦斯行不得供氣之容器串接使用場所，下列敘述何者錯誤？",
+    "options": {
+      "A": "容器置於地下室",
+      "B": "使用或備用之容器未直立放置或未有防止傾倒之固定措施",
+      "C": "未設置氣體漏氣警報器",
+      "D": "與保護物之安全距離不足"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "管理辦法§73-2：零售業者（瓦斯行）發現容器置地下室、未直立固定、未設漏氣警報器、未設自動緊急遮斷等不得供氣；「與保護物之安全距離不足」非§73-2所列不得供氣事由。"
+    }
+  },
+  {
+    "q_id": "FL-115-15",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 15,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "為確保防救災專用微波通信之暢通，下列那個部會得劃定電波傳輸障礙防止區域，並公告之？",
+    "options": {
+      "A": "行政院災害防救辦公室",
+      "B": "交通部",
+      "C": "內政部",
+      "D": "國家通訊傳播委員會"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "災防法§29：為確保防救災專用微波通信之暢通，「內政部」得劃定電波傳輸障礙防止區域，並公告之。"
+    }
+  },
+  {
+    "q_id": "FL-115-16",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 16,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關場所定義，下列敘述何者正確？",
+    "options": {
+      "A": "公共危險物品製造場所，係指從事製造、壓縮、液化或分裝可燃性高壓氣體之作業區及供應其氣源之儲槽",
+      "B": "公共危險物品之地下儲槽場所，係指在地面下埋設容量超過 600 公升之儲槽儲存六類物品之場所",
+      "C": "可燃性高壓氣體處理場所之容器串接使用場所，係指使用液化石油氣作為燃氣來源，其串接使用量達 60 公斤以上之場所",
+      "D": "公共危險物品第二種販賣場所，係指販賣裝於容器之六類物品，其數量未達管制量 15 倍之場所"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "管理辦法§6①(6)：地下儲槽場所指在地面下埋設容量超過600公升儲槽儲存六類物品(B正確)；(A)屬可燃性高壓氣體製造場所；(C)達80公斤以上；(D)未達15倍為第一種販賣場所。"
+    }
+  },
+  {
+    "q_id": "FL-115-17",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 17,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依公共危險物品及可燃性高壓氣體製造儲存處理場所設置標準暨安全管理辦法規定，有關六類物品室內儲槽場所之位置、構造、設備之敘述，下列何者不符合規定？",
+    "options": {
+      "A": "設置於 1 層建築物之儲槽專用室",
+      "B": "儲槽專用室設置天花板，以不燃材料建造",
+      "C": "儲槽表面有防蝕功能",
+      "D": "儲槽專用室之儲槽側板外壁與室內牆面之距離為 100 公分"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "管理辦法§33：儲槽專用室屋頂應以不燃材料建造且「不得設置天花板」(B不符合規定)；儲槽外壁與室內牆面距離應在50公分以上（100公分合規）。"
+    }
+  },
+  {
+    "q_id": "FL-115-18",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 18,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法規定，有關急救責任醫院應辦理事項，下列敘述何者錯誤？",
+    "options": {
+      "A": "接受醫療機構間轉診之緊急傷病患",
+      "B": "依中央消防主管機關規定提供緊急醫療救護資訊",
+      "C": "指派專責醫師指導救護人員執行緊急救護工作",
+      "D": "緊急醫療救護訓練"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "緊醫法§38：急救責任醫院應依「中央衛生主管機關」規定提供緊急醫療救護資訊，非中央消防主管機關。"
+    }
+  },
+  {
+    "q_id": "FL-115-19",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 19,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": ["L0020045-24"],
+    "stem": "關於緊急醫療救護，下列敘述何者錯誤？",
+    "options": {
+      "A": "救護技術員應依緊急傷病患救護作業程序，施行救護，其緊急傷病患救護作業程序，由直轄市、縣（市）消防主管機關定之",
+      "B": "非救護技術員不得使用救護技術員名稱",
+      "C": "救護人員應依救災救護指揮中心指示前往現場急救，並將緊急傷病患送達就近適當醫療機構",
+      "D": "救護人員施行救護，應填具救護紀錄表，分別交由該救護車設置機關（構）及應診之醫療機構保存至少 7 年"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "緊醫法§25：緊急傷病患救護作業程序由「直轄市、縣（市）衛生主管機關」會同消防主管機關定之，非僅由消防主管機關定之。"
+    }
+  },
+  {
+    "q_id": "FL-115-20",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 20,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法規定，有關救護車之裝置，下列敘述何者錯誤？",
+    "options": {
+      "A": "應裝設警鳴器",
+      "B": "車廂內不得裝設監視錄影器",
+      "C": "應裝設紅色閃光燈",
+      "D": "車身為白色，兩側漆紅色十字及機關（構）名稱"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "緊醫法§17並未禁止救護車車廂內裝設監視錄影器（實務上為保障病患與救護人員安全亦常裝設），故(B)錯誤。"
+    }
+  },
+  {
+    "q_id": "FL-115-21",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 21,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急救護辦法規定，緊急傷病患或利害關係人得向運送之消防機關申請何項資料？",
+    "options": {
+      "A": "救護人員姓名",
+      "B": "救護人員職稱",
+      "C": "救護紀錄表",
+      "D": "救護服務證明"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊急救護辦法§6：緊急傷病患或利害關係人得向運送之消防機關申請「救護服務證明」。"
+    }
+  },
+  {
+    "q_id": "FL-115-22",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 22,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法規定，有關救護運輸工具管理之敘述，下列何者正確？",
+    "options": {
+      "A": "救護車於救護傷病患及運送病人時，應有救護人員 1 名以上出勤",
+      "B": "救護車執行勤務，所依據之收費標準，由所在地直轄市、縣（市）消防主管機關訂定",
+      "C": "救護車於運送疑似傳染病之病人後，應依其情況，施行必要之消毒",
+      "D": "中央衛生主管機關每年定期檢查直轄市、縣（市）所轄救護車之人員配置、設備及救護業務"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "緊醫法§22：救護車運送疑似傳染病病人後應施行必要消毒(C正確)；(A)應有2名以上；(B)(D)皆為直轄市、縣（市）衛生主管機關權責。"
+    }
+  },
+  {
+    "q_id": "FL-115-23",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 23,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "直轄市、縣（市）消防機關救護車輛及裝載物品，依緊急救護辦法規定，有關定期消毒下列敘述何者正確？",
+    "options": {
+      "A": "每週 1 次",
+      "B": "每週 2 次",
+      "C": "每月 1 次",
+      "D": "每月 2 次"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "緊急救護辦法§17：救護車輛及裝載物品應「每月」定期消毒1次（運送傳染病患後應立即消毒）。"
+    }
+  },
+  {
+    "q_id": "FL-115-24",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 24,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急救護辦法規定，為確保緊急救護品質，下列何機關應會同中央衛生主管機關每年辦理緊急救護品質考核及評估？",
+    "options": {
+      "A": "內政部",
+      "B": "內政部消防署",
+      "C": "行政院",
+      "D": "衛生福利部"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "緊急救護辦法§16：中央主管機關（內政部）應會同中央衛生主管機關（衛生福利部）每年辦理緊急救護品質考核及評估。"
+    }
+  },
+  {
+    "q_id": "FL-115-25",
+    "subject": "消防與災害防救法規概要",
+    "exam_year": 115,
+    "q_num": 25,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "law_ref_ids": [],
+    "stem": "依緊急醫療救護法規定，下列何者非為直轄市、縣（市）消防機關救災救護指揮中心之處理事項？",
+    "options": {
+      "A": "受理緊急醫療救護申請",
+      "B": "聯絡醫療機構接受緊急傷病患",
+      "C": "提供緊急傷病患送達醫療機構前之緊急傷病諮詢",
+      "D": "建置區域內災害醫療資源之資料庫"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "緊醫法§11：救災救護指揮中心處理事項包含受理申請、聯絡醫療機構、送醫前諮詢等，不含「建置區域內災害醫療資源之資料庫」（屬區域緊急醫療應變中心任務）。"
+    }
+  }
+]

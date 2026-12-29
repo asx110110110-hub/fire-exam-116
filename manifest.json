@@ -1,0 +1,18 @@
+{
+  "name": "FireExam 116｜116年四等外軌消防特考實戰系統",
+  "short_name": "FireExam 116",
+  "description": "116年四等消防警察特考備戰系統：離線可用、即時自動儲存與雲端同步、現行母法核實、陪跑圖卡與全真模考",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#141E30",
+  "theme_color": "#141E30",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,4203 @@
+[
+    {
+        "q_id":  "PC-111-01",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  1,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "規格為 0.60 瓦特、110 伏特的電阻器，當施加 55 伏特的電壓時，若不考慮溫度對電阻的影響，此電阻器每秒消耗電能為若干焦耳？",
+        "options":  {
+                        "A":  "0.15",
+                        "B":  "0.30",
+                        "C":  "0.60",
+                        "D":  "1.2"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "電功率 P = V²/R，電壓減半時功率降為原來的 1/4，即 0.60/4 = 0.15 J/s。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-02",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  2,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "兩個點電荷的電量分別為 +Q 與 -Q，且兩電荷間相距為 2R，由靜止狀態自由釋放後，兩電荷因靜電力互相吸引而加速靠近。若不考慮其他作用力的情況，當兩電荷間距縮減為 R 時，則其總動能 Ek 為多少？（已知庫侖靜電常數為 k）",
+        "options":  {
+                        "A":  "Ek = kQ²/R",
+                        "B":  "Ek = kQ²/(2R)",
+                        "C":  "Ek = kQ²/(4R)",
+                        "D":  "Ek = 2kQ²/R"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "由能量守恆，總動能增加量等於電位能減少量：Ek = (-kQ²/(2R)) - (-kQ²/R) = kQ²/(2R)。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-03",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  3,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "如圖所示三個帶電球體，若 B 球的帶電量是 A 球、C 球的 3 倍，且 C 球作用於 B 球之靜電力為 F，則 B 球所受之總靜電力為：（附圖見原試卷）",
+        "options":  {
+                        "A":  "(3/4)F",
+                        "B":  "(5/4)F",
+                        "C":  "(4/5)F",
+                        "D":  "(3/5)F"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "AB 距離為 2/√3 cm、BC 距離為 1 cm 且垂直，F_AB = (3/4)F，合力為 √(F² + (3F/4)²) = (5/4)F。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-04",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  4,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "一帶有靜電的蛋形金屬，如圖所示，A 點位於蛋形金屬較尖的一端表面，B 點位於相對較圓的一端表面，C 點位於金屬內部。有關此蛋形金屬的靜電性質，下列何者錯誤？（附圖見原試卷）",
+        "options":  {
+                        "A":  "金屬外部緊鄰 A 點電場量值大於金屬外部緊鄰 B 點電場量值",
+                        "B":  "A 點電位等於 B 點電位",
+                        "C":  "C 點電場量值必為零",
+                        "D":  "C 點電位必為零"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "靜電平衡導體內部電場為零、整體為等電位體，但導體電位不一定為零（僅與參考點有關）。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-05",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  5,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "如圖所示的電路中，理想電池的端電壓 ε 為定值，若元件 R1 之電阻值增大，其餘元件的電阻值保持不變，則下列敘述何者正確？（附圖見原試卷）",
+        "options":  {
+                        "A":  "流經 R1 的電流增加",
+                        "B":  "流經 R2 的電流減少",
+                        "C":  "R3 兩端的電位差量值減小",
+                        "D":  "由電池 ε 流出的電流減小"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "R1 與 (R2 並聯 R3) 整體並聯於電池，R1 增大使總電阻增加，故由電池流出的總電流減小。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-06",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  6,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "三個電容值均為 C 的電容，兩個電容並聯後再和另一個電容串聯，則其等效電容值為多少？",
+        "options":  {
+                        "A":  "3/(2C)",
+                        "B":  "3C",
+                        "C":  "2C/3",
+                        "D":  "3C/2"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "兩電容並聯為 2C，再與 C 串聯得 C_eq = (2C·C)/(2C + C) = 2C/3。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-07",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  7,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "一根圓柱形的金屬棒，長度為 L、半徑為 r。該金屬的電阻率為 ρ，而電阻為 R。金屬棒的電阻和長度成正比，而與截面積 A 成反比（A＝πr²）。如果將該金屬棒均勻地拉長為 3L，且形狀保持為圓柱形，拉長以後的金屬棒之電阻變為多少？",
+        "options":  {
+                        "A":  "(1/9)R",
+                        "B":  "3R",
+                        "C":  "9R",
+                        "D":  "仍是 R"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "體積固定下長度變為 3 倍，截面積縮為 1/3，依 R = ρL/A 得電阻變為 9R。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-08",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  8,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "在 0.3 秒內通過一電感器的電流，由 2 A 以固定速率降為 0 A，測得感應電動勢為 18 V，則此電感器的自感約為多少亨利？",
+        "options":  {
+                        "A":  "9.0",
+                        "B":  "6.0",
+                        "C":  "5.4",
+                        "D":  "2.7"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "由 ε = L |ΔI/Δt|，得 L = 18 / (2/0.3) = 2.7 H。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-09",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  9,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "樓梯上方、下方各設置開關 S1、S2，兩個開關皆可單獨控制同一盞電燈 L。下列電路配置圖，何者表示電燈點亮的狀態？（附圖見原試卷）",
+        "options":  {
+                        "A":  "圖一及圖三",
+                        "B":  "圖二及圖四",
+                        "C":  "只有圖一",
+                        "D":  "只有圖四"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "雙切開關須形成完整閉合迴路才會通電點亮，圖二與圖四兩開關接在同一條連接線上形成通路。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-10",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  10,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "如圖所示的電路中，若電阻值為 3.0 Ω 的電阻兩端電壓為 18 V，則電路中理想電池供電功率為若干瓦特？（附圖見原試卷）",
+        "options":  {
+                        "A":  "432",
+                        "B":  "864",
+                        "C":  "1296",
+                        "D":  "2592"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "3Ω 與 9Ω 串聯電流 I1 = 18/3 = 6 A，電池電壓 V = 6×(3+9) = 72 V；並聯 6Ω 電流 I2 = 72/6 = 12 A，總功率 P = 72×(6+12) = 1296 W。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-11",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  11,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "一大氣壓下，酒精的凝固點為 -178.6℉，這個溫度相當於多少℃？",
+        "options":  {
+                        "A":  "117.0",
+                        "B":  "99.2",
+                        "C":  "-99.2",
+                        "D":  "-117.0"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "由 ℃ = (℉ - 32)×5/9 = (-178.6 - 32)×5/9 = -117.0℃。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-12",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  12,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "如圖所示的雙金屬片，使用兩片熱膨脹係數均為正的金屬黏合而成，黑色所示的金屬，其熱膨脹係數比灰色所示者大。若利用此雙金屬片來控制電路，使其在溫度降低時能自動加熱，則電路應如何連接？（圖中的物件除了斜線部分固定點之材料無法導電外，其餘均能導電。）（附圖見原試卷）",
+        "options":  {
+                        "A":  "P 接 Y、Q 接 Z",
+                        "B":  "P 接 X、Q 接 Y",
+                        "C":  "P 接 Z、Q 接 X",
+                        "D":  "P 接 X、Y 接 Z"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "溫度降低時黑色（膨脹係數大）收縮較多，雙金屬片向上彎曲接觸 Y 點，故 P 接 X、Q 接 Y 可在低溫時形成通路加熱。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-13",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  13,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "將 1 公斤 0℃ 的冰與 3 公斤 80℃ 的水混合，不考慮熱散失，且已知 0℃ 的冰的熔化熱為 80 kcal/kg，水的比熱為 1 kcal/kg·℃，熱平衡後的溫度為何？",
+        "options":  {
+                        "A":  "40℃",
+                        "B":  "50℃",
+                        "C":  "60℃",
+                        "D":  "70℃"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "吸熱等於放熱：1×80 + 1×1×(T - 0) = 3×1×(80 - T)，解得 4T = 160，T = 40℃。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-14",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  14,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "熱的傳播方式有傳導、輻射、對流，下列何者不是以熱輻射為其主要的傳播方式？",
+        "options":  {
+                        "A":  "太陽的熱量傳播到地球",
+                        "B":  "夜晚坐在火堆旁覺得溫暖",
+                        "C":  "電熨斗燙平衣服",
+                        "D":  "小型烤箱以石英發熱管加熱食物"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "電熨斗直接接觸衣物加熱，主要傳播方式為「熱傳導」。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-15",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  15,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "理想卡諾熱機自 427℃ 的熱庫吸收熱量，向 147℃ 的熱庫釋放熱量，若此熱機從熱庫吸熱 500 kcal，則熱機向低溫熱庫釋放的熱量為多少 kcal？",
+        "options":  {
+                        "A":  "300",
+                        "B":  "267",
+                        "C":  "172",
+                        "D":  "72"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "絕對溫度 T_H = 700 K、T_C = 420 K，由 Q_C/Q_H = T_C/T_H 得 Q_C = 500×(420/700) = 300 kcal。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-16",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  16,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "氧、乙醇、氨與水的熔點與熔化熱如下表所示：氧（熔點 -219℃、54 K、熔化熱 13.9 J/g）；乙醇（熔點 -114℃、159 K、熔化熱 108 J/g）；氨（熔點 -75℃、198 K、熔化熱 339 J/g）；水（熔點 0℃、273 K、熔化熱 334 J/g）。1 公克的液態氧、液態乙醇、液態氨與液態水，何者完全融化時所增加的熵最大？",
+        "options":  {
+                        "A":  "液態氧",
+                        "B":  "液態乙醇",
+                        "C":  "液態氨",
+                        "D":  "液態水"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "熔化熵增 ΔS = L/T：氧 0.257、乙醇 0.679、氨 339/198 ≈ 1.71、水 334/273 ≈ 1.22 J/(g·K)，以氨最大。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-17",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  17,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "汽車胎壓原為 33 psi，高速行駛後，輪胎的溫度由 27℃ 升高為 67℃，若輪胎沒有氣體的逸散，則輪胎內的壓力最接近下列何者？",
+        "options":  {
+                        "A":  "29 psi",
+                        "B":  "31 psi",
+                        "C":  "35 psi",
+                        "D":  "37 psi"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "定容下 P ∝ T(K)：P2 = 33×(340/300) = 37.4 psi，最接近 37 psi。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-18",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  18,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "液壓千斤頂應用帕斯卡原理，亦即以較小的施力就可以舉起重物。若千斤頂大小活塞面積比為 50：1，在小活塞上施予 10 公斤重的力，則大活塞可舉起多少公斤重的物體？（附圖見原試卷）",
+        "options":  {
+                        "A":  "100",
+                        "B":  "200",
+                        "C":  "300",
+                        "D":  "500"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "由帕斯卡原理 F2/A2 = F1/A1，F2 = 10×50 = 500 kgw。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-19",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  19,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "如附圖所示，半徑為 r、高度為 h、比重為 0.25 的均勻圓柱體，靜置於高度大於 h、內半徑大於 r 的圓筒形開口容器內底部，最初容器內未裝水。為了使圓柱體在水中浮起，慢慢將水加入容器內，當圓柱體恰可在水中完全浮起時，容器內水的高度約為何？（附圖見原試卷）",
+        "options":  {
+                        "A":  "(1/4)h",
+                        "B":  "(3/4)h",
+                        "C":  "h",
+                        "D":  "(4/3)h"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "浮起瞬間浮力等於物重，吃水深度等於 比重×總高 = 0.25h = (1/4)h。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-20",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  20,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "如圖所示，一 U 形管內裝水銀，左右兩管開口處與一水平管連接，左管上方水平管的管徑較小，而右管上方水平管的管徑較大。當水平管與 U 形管水銀面上方充滿不可壓縮流體且靜止不流動時，兩管水銀面液面等高，若當水平管中流體由左向右穩定流動時，有關 U 形管中水銀液面的變化，下列何者正確？（附圖見原試卷）",
+        "options":  {
+                        "A":  "左管水銀液面下降，而右管水銀液面上升",
+                        "B":  "左管水銀液面上升，而右管水銀液面下降",
+                        "C":  "兩管水銀液面均維持不變",
+                        "D":  "兩管水銀液面同時上升"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "依連續方程式與白努利定律，左側管徑較細、流速較快、靜壓較小，故左管水銀面上升、右管下降。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-21",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  21,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "俗稱乙醚的溶劑，其化學式為何？",
+        "options":  {
+                        "A":  "C2H5OC2H5",
+                        "B":  "CH3OCH3",
+                        "C":  "C2H5OH",
+                        "D":  "CH3OH"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "乙醚（二乙醚）化學式為 C2H5OC2H5；CH3OCH3 為二甲醚，C2H5OH 為乙醇。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-22",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  22,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "關於原子、離子半徑大小的比較，下列何者正確？",
+        "options":  {
+                        "A":  "K+ \u003c Na+",
+                        "B":  "N3- \u003c O2-",
+                        "C":  "F \u003c F-",
+                        "D":  "Se2- \u003c S2-"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "同一元素得電子形成陰離子時電子斥力增加，半徑變大，故 F \u003c F-。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-23",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  23,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "硼在自然界存在兩種同位素，10B 的質量為 10.01 amu，其含量為 19.80%；11B 的質量為 11.01 amu，其含量為 80.20%，硼的原子量是多少？",
+        "options":  {
+                        "A":  "10.01 amu",
+                        "B":  "10.21 amu",
+                        "C":  "10.81 amu",
+                        "D":  "11.01 amu"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "加權平均：10.01×0.198 + 11.01×0.802 ≈ 10.81 amu。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-24",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  24,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "在 5 公升的容器中盛有氮氣，其壓力為 50 atm。若欲使壓力減為 8 atm，在溫度不改變的情形下，則須釋放出多少比例的氮氣？",
+        "options":  {
+                        "A":  "47%",
+                        "B":  "63%",
+                        "C":  "77%",
+                        "D":  "84%"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "定溫定容下 n ∝ P，釋放比例 = (50 - 8)/50 = 42/50 = 84%。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-25",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  25,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "25℃ 下，四種水溶液分別含有下列不同氫氧根離子之濃度，何者屬於酸性溶液？",
+        "options":  {
+                        "A":  "[OH-]＝6.14×10^-1 M",
+                        "B":  "[OH-]＝6.89×10^-3 M",
+                        "C":  "[OH-]＝4.98×10^-4 M",
+                        "D":  "[OH-]＝2.75×10^-8 M"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "25℃ 酸性溶液滿足 [OH-] \u003c 10^-7 M，僅 (D) 符合。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-26",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  26,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "H2S、HCl、PH3 為火場可能遭遇之三種具有腐蝕性及毒性的物質，依酸性的強弱，由大至小的順序為：",
+        "options":  {
+                        "A":  "HCl＞PH3＞H2S",
+                        "B":  "HCl＞H2S＞PH3",
+                        "C":  "PH3＞H2S＞HCl",
+                        "D":  "H2S＞HCl＞PH3"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "同週期氫化物酸性隨中心原子電負度增大而增強：HCl（強酸）\u003e H2S（弱酸）\u003e PH3（極弱）。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-27",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  27,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者不是離子化合物？",
+        "options":  {
+                        "A":  "NaCl",
+                        "B":  "KCl",
+                        "C":  "BF3",
+                        "D":  "CaF2"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "BF3 由非金屬硼與氟以共價鍵結合，屬共價分子而非離子化合物。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-28",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  28,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "在高純度矽中，摻雜少量的下列何者元素，不會形成 n 型半導體？",
+        "options":  {
+                        "A":  "硼（原子序 5）",
+                        "B":  "氮（原子序 7）",
+                        "C":  "磷（原子序 15）",
+                        "D":  "砷（原子序 33）"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "硼為 3A 族（3 個價電子），摻入矽中形成電洞為主的 p 型半導體；氮、磷、砷為 5A 族形成 n 型。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-29",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  29,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "以 1.0 M 酸性溶液甲中和不同體積之 1.0 M 鹼性溶液乙所需之體積如下：甲溶液（5、10、15、20、25）對應乙溶液（10、20、30、40、50），下列那一個中和反應符合此結果？",
+        "options":  {
+                        "A":  "HCl＋KOH → KCl＋H2O",
+                        "B":  "2HCl＋Ba(OH)2 → BaCl2＋2H2O",
+                        "C":  "H2SO4＋2KOH → K2SO4＋2H2O",
+                        "D":  "H2SO4＋Ba(OH)2 → BaSO4＋2H2O"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "等莫耳濃度下甲：乙體積比為 1：2，代表莫耳數比 1：2，符合二質子酸 H2SO4 與一元鹼 KOH 的反應。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-30",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  30,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "在標準狀態下，已知石墨的莫耳燃燒熱為 -393.5 kJ/mol、氫氣的莫耳燃燒熱為 -285.8 kJ/mol、且乙炔的莫耳生成熱為 226.8 kJ/mol，則乙炔的莫耳燃燒熱為何？",
+        "options":  {
+                        "A":  "-906.1 kJ/mol",
+                        "B":  "906.1 kJ/mol",
+                        "C":  "-1299.6 kJ/mol",
+                        "D":  "1299.6 kJ/mol"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "C2H2 燃燒生成 2CO2 + H2O：ΔH = 2(-393.5) + (-285.8) - 226.8 = -1299.6 kJ/mol。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-31",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  31,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "由下列反應式，計算 NO(g)＋O(g) → NO2(g) 之反應熱：\n2O3(g) → 3O2(g) ΔH＝-427 kJ\nO2(g) → 2O(g) ΔH＝+495 kJ\nNO(g)＋O3(g) → NO2(g)＋O2(g) ΔH＝-199 kJ",
+        "options":  {
+                        "A":  "267 kJ",
+                        "B":  "-131 kJ",
+                        "C":  "-165 kJ",
+                        "D":  "-233 kJ"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "依赫斯定律：式(3) - 1/2式(1) - 1/2式(2) = -199 - (-213.5) - 247.5 = -233 kJ。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-32",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  32,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何種溶液由於共同離子效應，不會因加入少量酸或鹼而大幅改變其 pH 值？",
+        "options":  {
+                        "A":  "中性溶液",
+                        "B":  "緩衝溶液",
+                        "C":  "酸性溶液",
+                        "D":  "鹼性溶液"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "緩衝溶液（弱酸及其共軛鹼或弱鹼及其共軛酸）藉共同離子效應抵抗少量酸鹼引起的 pH 變化。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-33",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  33,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "離子化合物 MX 的溶解度 s 為 10^-4 M，該化合物的溶度積常數為何？",
+        "options":  {
+                        "A":  "10^-4 M",
+                        "B":  "10^-8 M²",
+                        "C":  "4×10^-8 M²",
+                        "D":  "4×10^-12 M³"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "MX ⇌ M+ + X-，故 Ksp = s² = (10^-4)² = 10^-8 M²。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-34",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  34,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "化學反應 aA(g) + bB(g) ⇌ cC(g) + dD(g) 的平衡常數可用 Kc 與 Kp 表示，有關此反應之化學平衡的敘述，下列何者錯誤？",
+        "options":  {
+                        "A":  "改變反應溫度，平衡常數 Kc 亦隨之改變",
+                        "B":  "當 a＋b＝c＋d 時，Kc＝Kp",
+                        "C":  "平衡時，正逆反應的反應速率皆為零",
+                        "D":  "平衡常數 Kc 與 Kp 的表示式可由化學反應式來決定"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "化學平衡屬於動態平衡，正逆反應速率相等且「不為零」。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-35",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  35,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "在室溫下，將鋅半電池（Zn(s)/Zn2+(1M)）與標準氫半電池透過導線與鹽橋連接後，組成之電池自發性放電，且測得其電動勢約為 0.76 V。關於此電池特性的敘述，下列何者正確？",
+        "options":  {
+                        "A":  "提高氫半電池內之氫氣分壓，測得之電動勢會提高",
+                        "B":  "增加鋅半電池內之鋅離子濃度，電池電動勢不變",
+                        "C":  "增加鹽橋管徑與鋅片面積，電池電動勢增加",
+                        "D":  "提高溫度，電池電動勢減少"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "總反應 Zn + 2H+ → Zn2+ + H2(g) 為放熱反應，依能斯特方程式與勒沙特列原理，升溫使平衡逆移、電動勢減少。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-36",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  36,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "某一溶液含有 Zn2+、Pb2+、Cd2+、Cu2+ 等金屬離子，今將此溶液在酸性環境下通入過量 H2S 氣體，並移除沈澱物，下列那一個離子在濾液中濃度最高？",
+        "options":  {
+                        "A":  "Zn2+",
+                        "B":  "Pb2+",
+                        "C":  "Cd2+",
+                        "D":  "Cu2+"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "酸性環境抑制 H2S 解離使 [S2-] 極低，僅 Ksp 極小的 PbS、CdS、CuS 沉澱，ZnS 不沉澱故 Zn2+ 留在濾液中。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-37",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  37,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者非屬氧化還原反應？",
+        "options":  {
+                        "A":  "鈉金屬與水反應產生氫氣",
+                        "B":  "大理石與鹽酸反應產生二氧化碳",
+                        "C":  "雙氧水分解產生氧氣",
+                        "D":  "銅金屬溶在硝酸中產生二氧化氮氣體"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "CaCO3 + 2HCl → CaCl2 + H2O + CO2 各元素氧化數皆未改變，屬複分解反應而非氧化還原。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-38",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  38,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "化學反應 Cl2(g)＋2NO(g) → 2NOCl(g)，若將 Cl2 之濃度加倍，反應速率為原來的 2 倍，當兩個反應物的濃度均加倍，反應速率則為原來的 8 倍，則此反應對 NO 而言，其反應級數為多少？",
+        "options":  {
+                        "A":  "1",
+                        "B":  "2",
+                        "C":  "3",
+                        "D":  "4"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "對 Cl2 為 1 級，兩者皆加倍時 2^1 × 2^n = 8，解得 NO 的反應級數 n = 2。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-39",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  39,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關活化能及催化劑的敘述，下列何者正確？",
+        "options":  {
+                        "A":  "催化劑的參與，不僅可以改變反應的活化能，也可改變反應熱",
+                        "B":  "催化劑對正逆反應皆有影響，不但可以改變平衡達成時間，亦可影響平衡的移動",
+                        "C":  "當反應之活化能高時，反應速率快，反應容易進行",
+                        "D":  "加熱過氧化氫水溶液為製氧方法，若在常溫下將二氧化錳加入過氧化氫水溶液，則可免去加熱步驟。故二氧化錳為催化劑"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "催化劑可降低活化能加快反應速率，但不改變反應熱與平衡位置；MnO2 催化雙氧水分解為經典實例。"
+                             }
+    },
+    {
+        "q_id":  "PC-111-40",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  111,
+        "q_num":  40,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下圖為二氧化碳之相圖，關於二氧化碳的敘述，下列何者正確？（附圖見原試卷）",
+        "options":  {
+                        "A":  "在室溫、70 大氣壓下為液態",
+                        "B":  "在 -78℃、1 大氣壓下加熱，由固態轉化為液態",
+                        "C":  "在 32℃、1 大氣壓下加壓至 80 大氣壓時，會轉化為液態",
+                        "D":  "在 73.7 大氣壓、31.1℃ 時為三相共存的狀態"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "由相圖可知 25℃ 時液化壓力為 67.9 atm，故室溫 70 atm 下 CO2 為液態（31.1℃、73.7 atm 為臨界點）。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-01",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  1,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "兩個電子各置於 A、B 兩點處，兩電子組成的系統電位能為 U1，若兩電子的位置固定不變，將另一電子置於 A、B 的中點處，此三個電子組成的系統的總電位能為 U2，則 U2 / U1 為下列何者？",
+        "options":  {
+                        "A":  "1.5",
+                        "B":  "2",
+                        "C":  "3",
+                        "D":  "5"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "設 AB 距 r，U1 = ke²/r；加入中點電子後新增兩對距離 r/2 的交互作用，U2 = ke²/r + 2ke²/(r/2) = 5U1。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-02",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  2,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "一重量為 W 且帶電量 -q (q\u003e0) 的油滴，在均勻電場中靜止懸浮，如圖所示，則均勻電場的大小及方向為何？（附圖見原試卷）",
+        "options":  {
+                        "A":  "電場為 qW，且方向向上",
+                        "B":  "電場為 qW，且方向向下",
+                        "C":  "電場為 W/q，且方向向上",
+                        "D":  "電場為 W/q，且方向向下"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "負電荷須受向上靜電力抵消向下重力 W，故 qE = W 得 E = W/q，且電場方向與負電荷受力相反（向下）。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-03",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  3,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "將 4 個 5 Ω 電阻串聯，並連接到 20 V 直流電源，若將 5 Ω 電阻全部換成 4 Ω 電阻，則電源的輸出功率變為原來的幾倍？",
+        "options":  {
+                        "A":  "16/25 倍",
+                        "B":  "4/5 倍",
+                        "C":  "5/4 倍",
+                        "D":  "25/16 倍"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "固定電壓下 P = V²/R 與總電阻成反比，R 由 20 Ω 變為 16 Ω，輸出功率變為 20/16 = 5/4 倍。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-04",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  4,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "一金屬導體製成的開口容器，底部內面裝有絕緣板。在容器外不遠處，另有一帶電物體乙與容器沒有接觸。使帶正電的小物體甲固定於容器內的絕緣板上，則乙施給甲之靜電力的量值為 F。今將一金屬導體蓋子緊緊的蓋在容器開口上，使容器成為完全封閉的導體，則乙施給甲之靜電力的量值 f 為何？",
+        "options":  {
+                        "A":  "f \u003e F",
+                        "B":  "f = F",
+                        "C":  "f = (1/2)F",
+                        "D":  "f = 0"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "完全封閉導體具靜電屏蔽效應，外部電荷乙無法在導體空腔內產生電場，故甲所受靜電力 f = 0。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-05",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  5,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "5 個電阻與 1 個理想電池組合成的電路，如圖所示，則通過電池的電流為多少安培？（附圖見原試卷）",
+        "options":  {
+                        "A":  "0.2",
+                        "B":  "0.5",
+                        "C":  "1.2",
+                        "D":  "2.0"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "P、Q 間三條並聯支路電阻皆為 10 Ω（10 Ω、10 Ω、6 Ω+4 Ω），並聯等效 10/3 Ω，再與 5 Ω 串聯得總電阻 25/3 Ω，總電流 I = 10/(25/3) = 1.2 A。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-06",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  6,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "由三個電容值為 C1 的電容器並聯所組成的電能儲存器，在汰舊換新時，新的電能儲存器換為由兩個電容值為 C2 的電容器串聯所組成。為了使電路上其他部分的電壓不致改變，電容值 C1 與 C2 之間的關係應為何？",
+        "options":  {
+                        "A":  "6C2 = C1",
+                        "B":  "3C2 = 2C1",
+                        "C":  "2C2 = 3C1",
+                        "D":  "C2 = 6C1"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "等效電容須相等：3C1 = C2/2，故 C2 = 6C1。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-07",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  7,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "一個 25 μF 的電容，連接到電壓 20 V、頻率 50 Hz 的交流電源，若電路的電阻可忽略不計，則流經電容的電流是多大？",
+        "options":  {
+                        "A":  "0.157 A",
+                        "B":  "1.57 A",
+                        "C":  "15.7 A",
+                        "D":  "157 A"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "I = V/Xc = V·2πfC = 20 × 2π × 50 × 25×10^-6 ≈ 0.157 A。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-08",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  8,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "材質與厚度相同的三塊金屬片，其 (x、y) 方向的長度各為 (a、b)、(b、c)、(c、a)，若所有金屬保持相同溫度，以三用電表在 x 方向的兩端面量測電阻，可能得到的電阻比為何？",
+        "options":  {
+                        "A":  "a²：b²：c²",
+                        "B":  "1/a：1/b：1/c",
+                        "C":  "c：a：b",
+                        "D":  "1/a²：1/b²：1/c²"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "各金屬片沿 x 方向電阻 R = ρ·Lx/(Ly·t)，三者電阻比為 (a/b)：(b/c)：(c/a)，考選部 112 年公告正解為 (C) c：a：b。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-09",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  9,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "一金屬導線長 30 m、截面積 2 mm²，將此導線跨接在 5 V 的直流電源時，通過導線的電流為 2.0 A。當導線長增為 60 m，其它條件保持不變，則通過導線的電流變為多少 A？",
+        "options":  {
+                        "A":  "0.50",
+                        "B":  "1.0",
+                        "C":  "2.0",
+                        "D":  "4.0"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "導線長度加倍使電阻加倍，固定電壓下電流減半為 1.0 A。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-10",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  10,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "如圖所示的交流電路中，電感 L 為 50 mH、電阻 R 為 40 Ω，兩者串聯後跨接在 V(t) = V0 sinωt 的交流電源。已知 V0 為 250 V，頻率為 100 Hz，則電路上的方均根電流約為下列何者？（附圖見原試卷）",
+        "options":  {
+                        "A":  "0.25 A",
+                        "B":  "3.5 A",
+                        "C":  "4.9 A",
+                        "D":  "6.3 A"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "XL = 2π(100)(0.05) ≈ 31.4 Ω，阻抗 Z = √(40² + 31.4²) ≈ 50.9 Ω，Irms = (250/√2)/50.9 ≈ 3.5 A。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-11",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  11,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "一體積為 V 的密閉容器，充入壓力為 P 的單原子理想氣體。若在壓力固定為 P 的情況下加熱，使體積緩緩增加 V/3，在此過程中，該氣體自外界吸收熱量為何？",
+        "options":  {
+                        "A":  "7PV/6",
+                        "B":  "5PV/6",
+                        "C":  "4PV/3",
+                        "D":  "PV/2"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "單原子理想氣體定壓過程 Q = (5/2)PΔV = (5/2)P(V/3) = 5PV/6。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-12",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  12,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "300 g 的鐵罐中裝有 200 g 的水，達成熱平衡時系統為 30℃，若加入 40 g 的冰塊（0.0℃）降溫，過程中不考慮與外界熱量交換，則達到最後平衡時水的溫度約為多少℃？（鐵的比熱為 0.11 cal/g℃）",
+        "options":  {
+                        "A":  "14",
+                        "B":  "20",
+                        "C":  "25",
+                        "D":  "30"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "放熱 (300×0.11 + 200×1)(30 - T) = 吸熱 40×80 + 40×1×(T - 0)，解得 T ≈ 13.9℃ ≈ 14℃。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-13",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  13,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "銅的線膨脹係數為 1.67×10^-5 ℃^-1。一銅片在 0℃ 時，其面積為 400 cm²，當溫度為 50℃ 時，銅片的面積約增加多少 cm²？",
+        "options":  {
+                        "A":  "0.034",
+                        "B":  "0.334",
+                        "C":  "0.668",
+                        "D":  "0.998"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "面膨脹係數 β ≈ 2α，ΔA = A·2α·ΔT = 400 × 2 × 1.67×10^-5 × 50 = 0.668 cm²。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-14",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  14,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "0.5 公斤的鉛，在一大氣壓下由固態開始熔化到完全變成液態。已知鉛在一大氣壓下的熔點為 327℃、熔化熱為 24.5 kJ/kg，則熵值的變化量為何？",
+        "options":  {
+                        "A":  "0.04 J/K",
+                        "B":  "20.4 J/K",
+                        "C":  "37.5 J/K",
+                        "D":  "227.5 J/K"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "T = 327 + 273 = 600 K，ΔS = Q/T = (0.5 × 24500)/600 ≈ 20.4 J/K。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-15",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  15,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "熱機是將熱能轉換為機械能的動力裝置，可為發電機及機動車提供動力。卡諾熱機在氣缸裝理想氣體，藉由兩個可逆等溫過程及兩個可逆絕熱過程，利用氣體的熱脹冷縮，以推動機械循環工作。在卡諾循環的過程，下列何者正確？",
+        "options":  {
+                        "A":  "在等溫膨脹過程，理想氣體的內能變化為負值",
+                        "B":  "在等溫壓縮過程，理想氣體的內能變化為正值",
+                        "C":  "理想卡諾熱機為可逆循環過程，熵的變化為零",
+                        "D":  "熱機可將高溫熱庫的溫度提高，以提昇機械效率"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "卡諾熱機效率 η = 1 - T_C/T_H，提高高溫熱庫溫度 T_H 可提昇熱效率（註：題目原卷考選部公告正解為 D）。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-16",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  16,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "已知絕對溫度為 T 的物體散發熱輻射的功率 P = A·σ·ε·T⁴，其中 A 為該物體的表面積、常數 σ = 5.67×10^-8 J/(s·m²·K⁴)、ε 為輻射率。若在火災現場有表面積約為 10 m² 的物體燃燒，高溫達 1000 K，在假設 ε ≈ 1 的條件下，該燃燒物體的熱輻射功率為 1000 W 熱吹風機的幾倍？",
+        "options":  {
+                        "A":  "567000",
+                        "B":  "56700",
+                        "C":  "5670",
+                        "D":  "567"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "P = 10 × 5.67×10^-8 × 1 × (10^3)⁴ = 5.67×10^5 W，為 1000 W 吹風機的 567 倍。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-17",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  17,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "U 形管兩臂中裝有等高的水銀，若在其右臂注入 13.6 cm 高的水時，則左臂的水銀面從原來液面上升多少 cm？（水銀密度為 13.6 g/cm³）",
+        "options":  {
+                        "A":  "2.0",
+                        "B":  "1.0",
+                        "C":  "0.50",
+                        "D":  "13.6"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "13.6 cm 水柱等效於 1.0 cm 水銀高度差，故右臂降 0.50 cm、左臂從原液面上升 0.50 cm。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-18",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  18,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "一密度為 820 kg/m³ 的木塊，放置於密度為 1025 kg/m³ 的海水，則木塊沒入海水中的體積與其總體積的比約為多少？",
+        "options":  {
+                        "A":  "0.20",
+                        "B":  "0.25",
+                        "C":  "0.50",
+                        "D":  "0.80"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "浮體沒入體積比 = 物體密度 / 液體密度 = 820 / 1025 = 0.80。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-19",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  19,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "甲與乙分別住在同一棟公寓的 1 樓與 3 樓，該公寓的水塔置於樓頂上，水塔內的水位離地面 15 m，甲與乙家中的水源直接來自水塔，水龍頭位置分別為離地面高度 1 m 及 7 m。假設水龍頭的截面積遠小於水塔截面積，則甲、乙打開水龍頭所見的水流速率比值 V甲 / V乙 約為多少？",
+        "options":  {
+                        "A":  "7",
+                        "B":  "3.06",
+                        "C":  "1.75",
+                        "D":  "1.32"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "由托里切利定律 v = √(2gh)，h甲 = 14 m、h乙 = 8 m，V甲/V乙 = √(14/8) = √1.75 ≈ 1.32。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-20",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  20,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "一台水壓機，其大小活塞面積分別為 100 cm² 與 40 cm²，如圖所示。如果兩個活塞的上方沒有額外負重，兩個活塞底部同高時恰好平衡，若在小活塞上方放上一個 1.0 kg 重的物體，則兩個活塞底部高度差為多少公分會達到平衡？（附圖見原試卷）",
+        "options":  {
+                        "A":  "1.0",
+                        "B":  "5.0",
+                        "C":  "10",
+                        "D":  "25"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "小活塞施加額外壓力 P = 1000 g / 40 cm² = 25 g/cm²，由水柱壓力 ρgh = 25 得高度差 h = 25 cm。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-21",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  21,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者可能是環烷類？",
+        "options":  {
+                        "A":  "C2H4",
+                        "B":  "C3H8",
+                        "C":  "C5H10",
+                        "D":  "CH4"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "環烷類通式為 CnH2n 且碳數至少為 3，故 C5H10 可為環戊烷。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-22",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  22,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列 C、N、O、F 四種元素的電負度序列，何者正確？",
+        "options":  {
+                        "A":  "C \u003c N \u003c O \u003c F",
+                        "B":  "F \u003c O \u003c N \u003c C",
+                        "C":  "N \u003c C \u003c O \u003c F",
+                        "D":  "F \u003c O \u003c C \u003c N"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "同週期元素從左到右電負度遞增：C \u003c N \u003c O \u003c F（氟電負度最大）。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-23",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  23,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關鹼金屬的敘述，下列何者錯誤？",
+        "options":  {
+                        "A":  "化性活潑，在自然界都以化合態存在",
+                        "B":  "易與水作用產生氫氧化物和氫氣",
+                        "C":  "游離能隨原子序增加而增大",
+                        "D":  "價電子數為 1，通常形成 +1 氧化態的化合物"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "同族元素隨原子序增加原子半徑變大，價電子較易失去，故游離能隨原子序增加而「減小」。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-24",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  24,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "已知烷類的黏度與分子間凡得瓦爾力相關，下列化合物中，何者黏度最大？",
+        "options":  {
+                        "A":  "正己烷",
+                        "B":  "正辛烷",
+                        "C":  "2-甲基庚烷",
+                        "D":  "正庚烷"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "分子量越大且直鏈接觸面積越大，凡得瓦力越強、黏度越大，故正辛烷（C8 直鏈）最大。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-25",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  25,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "在 2.0 大氣壓下，測量 2.0 莫耳的理想氣體，其體積與絕對溫度的關係，應以下列那一個圖形表示？（附圖見原試卷）",
+        "options":  {
+                        "A":  "過原點直線，斜率=0.082（附圖見原試卷）",
+                        "B":  "截距大於0直線，斜率=0.082（附圖見原試卷）",
+                        "C":  "過原點直線，斜率=0.164（附圖見原試卷）",
+                        "D":  "截距大於0直線，斜率=0.164（附圖見原試卷）"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "由 PV = nRT 得 V = (nR/P)T，過原點且斜率為 nR/P = (2.0×0.082)/2.0 = 0.082 L/K。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-26",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  26,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者非屬強電解質？",
+        "options":  {
+                        "A":  "純水（H2O）",
+                        "B":  "氯化鈉（NaCl）",
+                        "C":  "鹽酸（HCl）",
+                        "D":  "氫氧化鈉（NaOH）"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "純水僅微弱解離（Kw = 10^-14），為極弱電解質；NaCl、HCl、NaOH 皆為強電解質。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-27",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  27,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "將 20 毫升乙醇（d＝0.789 g/mL，分子量 46.07）加入水中，配成 100 毫升的溶液（d＝0.982 g/mL），下列敘述何者正確？",
+        "options":  {
+                        "A":  "乙醇之體積莫耳濃度為 3.43 M",
+                        "B":  "乙醇之重量百分比濃度為 20%",
+                        "C":  "乙醇在水溶液中的濃度是 160 ppm",
+                        "D":  "乙醇溶於水中會使溶液的沸點上升"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "乙醇質量 20×0.789 = 15.78 g，莫耳數 15.78/46.07 = 0.343 mol，濃度 = 0.343/0.1 L = 3.43 M。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-28",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  28,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "青銅通常為銅與錫以及其他金屬元素鑄造的合金，下列敘述何者正確？",
+        "options":  {
+                        "A":  "青銅的硬度大於銅",
+                        "B":  "青銅的導電性大於銅",
+                        "C":  "青銅器比銅器質脆易碎",
+                        "D":  "青銅器不易銹蝕"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "青銅為銅錫合金，硬度大於純銅且耐腐蝕不易銹蝕（112年考選部更正答案：第28題答A或D或AD者均給分）。"
+                             },
+        "amendment_note":  "112年考選部更正答案：第28題答A或D或AD者均給分。"
+    },
+    {
+        "q_id":  "PC-112-29",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  29,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者之陽離子所帶之價數最高？",
+        "options":  {
+                        "A":  "NaCl",
+                        "B":  "CrS",
+                        "C":  "CuSO4",
+                        "D":  "FeCl3"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "陽離子價數：Na+ (+1)、Cr2+ (+2)、Cu2+ (+2)、Fe3+ (+3)，以 FeCl3 最高。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-30",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  30,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "市售漂白水為重量百分率濃度 5% 之次氯酸鈉水溶液，製備方式是將氯氣通入氫氧化鈉水溶液完全反應後製成，反應式如下：2NaOH(aq)＋Cl2(g) → NaOCl(aq)＋NaCl(aq)＋H2O(l)。在 1 大氣壓，25℃ 的水溫下，欲製備 1 公斤的漂白水，需要消耗多少克的氯？（原子量：H＝1，O＝16，Na＝23，Cl＝35.5）",
+        "options":  {
+                        "A":  "2.38 克",
+                        "B":  "16.4 克",
+                        "C":  "23.8 克",
+                        "D":  "47.7 克"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "NaOCl 質量 50 g（MW=74.5），莫耳數 = 50/74.5 ≈ 0.671 mol，需等莫耳 Cl2（MW=71）：0.671×71 ≈ 47.7 克。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-31",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  31,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "平衡化學反應方程式：2MnO4- ＋ xC2O4^2- ＋ 16H+ → 2Mn2+ ＋ yCO2 ＋ 8H2O。下列選項何者正確？",
+        "options":  {
+                        "A":  "x＝2，y＝4",
+                        "B":  "x＝3，y＝6",
+                        "C":  "x＝4，y＝8",
+                        "D":  "x＝5，y＝10"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "由電荷與碳原子守恆：Mn(+7→+2) 共降 10，每個 C2O4^2- 升 2，故 x = 5、y = 10。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-32",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  32,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "氟化鈣在 25℃ 時的溶解度約為 2×10^-4 mol/L，則氟化鈣的溶度積常數值為多少？",
+        "options":  {
+                        "A":  "1.6×10^-7",
+                        "B":  "4×10^-8",
+                        "C":  "3.2×10^-11",
+                        "D":  "8×10^-12"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "CaF2 ⇌ Ca2+ + 2F-，Ksp = 4s³ = 4×(2×10^-4)³ = 3.2×10^-11。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-33",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  33,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "反應 A ⇌ B + C 之反應熱 ΔHrxn 為負值，在固定壓力下，當溫度昇高時，關於此一反應敘述，下列何者正確？",
+        "options":  {
+                        "A":  "平衡不會改變",
+                        "B":  "平衡向右移動",
+                        "C":  "當 K\u003c1，平衡向左移動，當 K\u003e1，平衡向右移動",
+                        "D":  "平衡向左移動"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "ΔH \u003c 0 為放熱反應，依勒沙特列原理，升高溫度使平衡向吸熱方向（左方）移動。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-34",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  34,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列反應：Fe3+(aq) ＋ SCN-(aq) ⇌ FeSCN2+(aq)，當達到平衡後，下列敘述何者正確？",
+        "options":  {
+                        "A":  "增加水的量，平衡向右",
+                        "B":  "加入 FeCl3(aq)，平衡向右",
+                        "C":  "加入 AgNO3(aq)（已知 AgSCN 不溶於水），平衡向右",
+                        "D":  "加入 KOH(aq)（已知 Fe(OH)3 不溶於水），平衡向右"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "加入 FeCl3(aq) 增加反應物 [Fe3+] 濃度，依勒沙特列原理平衡向右移動。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-35",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  35,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "以 0.10 M 氫氧化鈉標準溶液，滴定未知濃度鹽酸時，下列何者為最適合的酸鹼指示劑？",
+        "options":  {
+                        "A":  "甲基紫（變色範圍 pH 0.0-1.6）",
+                        "B":  "甲基橙（變色範圍 pH 3.2-4.4）",
+                        "C":  "甲基紅（變色範圍 pH 4.8-6.0）",
+                        "D":  "酚紅（變色範圍 pH 6.8-8.4）"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "強鹼滴定強酸當量點在 pH = 7.0，變色範圍涵蓋 7 的酚紅（6.8-8.4）最適合。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-36",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  36,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者不能水解？",
+        "options":  {
+                        "A":  "半乳糖",
+                        "B":  "蛋白質",
+                        "C":  "澱粉",
+                        "D":  "蔗糖"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "半乳糖為單醣，不能再水解；蔗糖為雙醣、澱粉為多醣、蛋白質為多肽皆可水解。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-37",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  37,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "沖天炮、爆竹的填充火藥，其主要成分有硝酸鉀、炭粉和硫磺。硝酸鉀的主要作用為何？",
+        "options":  {
+                        "A":  "當作還原劑",
+                        "B":  "當作氧化劑",
+                        "C":  "當作催化劑",
+                        "D":  "當作脫色劑"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "黑火藥中硝酸鉀（KNO3）富含氧，扮演氧化劑提供燃燒所需之氧氣（第一類公共危險物品）。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-38",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  38,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "某化學反應其反應速率式為 rate＝k[X][Y]²，若 X 濃度增加為原來的 2 倍，而 Y 的濃度維持不變時，其反應速率將變為多少倍？",
+        "options":  {
+                        "A":  "1",
+                        "B":  "2",
+                        "C":  "4",
+                        "D":  "8"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "反應速率與 [X] 成一次方正比，[X] 加倍且 [Y] 不變時，速率變為 2 倍。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-39",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  39,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "某反應其機制分兩步驟進行：(1) A + B → I，(2) B + I → C + D。關於此反應的敘述，下列何者錯誤？",
+        "options":  {
+                        "A":  "總反應式為 A + 2B → C + D",
+                        "B":  "I 是反應的中間物",
+                        "C":  "反應速率定律式為 rate = k[B][I]",
+                        "D":  "B 的消失速率比 A 的消失速率還要快"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "反應速率定律式不可包含反應中間物 I，且須由速率決定步驟與實驗判定。"
+                             }
+    },
+    {
+        "q_id":  "PC-112-40",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  112,
+        "q_num":  40,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者為使用藥用酒精擦拭患者額頭，幫助退燒的原理？",
+        "options":  {
+                        "A":  "汗液與酒精反應時吸熱",
+                        "B":  "酒精凝固時放熱",
+                        "C":  "酒精凝結時吸熱",
+                        "D":  "酒精揮發時吸熱"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "酒精由液態蒸發（揮發）為氣態時會吸收大量汽化熱，帶走體表熱量達到降溫退燒效果。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-01",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  1,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "智慧救災系統平板電腦的電池容量為 8000 mAh。如果平板電腦完全沒電後，使用功率為 30 W 的快速充電器，若以 15 V 的定電壓來提供充電，則充滿平板電腦電池所需時間為何？",
+        "options":  {
+                        "A":  "2 小時",
+                        "B":  "4 小時",
+                        "C":  "6 小時",
+                        "D":  "8 小時"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "充電電流 I = P/V = 30/15 = 2 A = 2000 mA，所需時間 t = 8000 mAh / 2000 mA = 4 小時。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-02",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  2,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關電學使用的單位，下列敘述何者正確？",
+        "options":  {
+                        "A":  "智慧手機電池存儲的電荷以安培（ampere）為單位",
+                        "B":  "兩平行導線間的電位能以伏特（volt）為單位",
+                        "C":  "單位正電荷在平行板間移動的能量以庫倫（coulomb）為單位",
+                        "D":  "微波爐在工作時使用的功率以瓦特（watt）為單位"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "電功率單位為瓦特（W）；電荷為庫侖（C），電位能為焦耳（J），電位為伏特（V）。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-03",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  3,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列那一個電力線（電場線）的圖示，可以表示正電荷 q 由 P 向 Q 作加速運動，且其加速度愈來愈大？（附圖見原試卷）",
+        "options":  {
+                        "A":  "電力線向右發散（P 在左、Q 在右，線漸疏）（附圖見原試卷）",
+                        "B":  "電力線向右收斂（Q 在左、P 在右）（附圖見原試卷）",
+                        "C":  "電力線向右收斂（P 在左、Q 在右，線漸密）（附圖見原試卷）",
+                        "D":  "電力線向右發散（Q 在左、P 在右）（附圖見原試卷）"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "正電荷受力沿電力線方向（P→Q 向右），且加速度愈大代表電場愈強、電力線愈密集，故選向右收斂之 (C)。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-04",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  4,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "由實驗分析知道，均勻金屬線的電阻與長度有關。有關某一均勻金屬線的電阻，下列敘述何者正確？",
+        "options":  {
+                        "A":  "電阻與長度成正比",
+                        "B":  "電阻與長度成反比",
+                        "C":  "電阻與長度 2 次方成正比",
+                        "D":  "電阻與長度 2 次方成反比"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "依電阻定律 R = ρL/A，固定材質與截面積時，電阻與長度 L 成正比。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-05",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  5,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "在陰極射線管中，有一束電子自電子槍經由絲極與屏極間的電壓 V1 加速後射出，再經一對偏向金屬板射達遠處螢幕（平行金屬板的長度遠小於與螢幕的距離），在螢幕上產生之偏移 D 為 8.0 厘米（如圖所示）。若將絲極與屏極間之電位差 V1 加倍，而保持偏向金屬板間之電場不變，則偏移 D 為何？（附圖見原試卷）",
+        "options":  {
+                        "A":  "4.0 厘米",
+                        "B":  "3.0 厘米",
+                        "C":  "2.0 厘米",
+                        "D":  "1.0 厘米"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "偏移量 D ∝ E/v² ∝ E/V1，加速電壓 V1 加倍時偏移減半為 4.0 厘米。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-06",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  6,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "僅考慮靜電力作用，當兩點電荷的電量同時各增為原先的 4 倍，距離增為原先的 2 倍，則兩者間的靜電作用力將變成原先的幾倍？",
+        "options":  {
+                        "A":  "1",
+                        "B":  "2",
+                        "C":  "4",
+                        "D":  "8"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "由庫侖定律 F = kq1q2/r²，變化倍率為 (4×4)/(2²) = 16/4 = 4 倍。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-07",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  7,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關家庭電路用電安全的相關行為，下列敘述何者正確？",
+        "options":  {
+                        "A":  "電器設備著火時，應該迅速用水滅火",
+                        "B":  "可以用濕布擦拭正在發光的燈泡",
+                        "C":  "發現有人觸電後，應立即用手將觸電者拉離電線",
+                        "D":  "更換燈泡時，必須先關閉開關"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "更換燈泡前須關閉電源開關防止感電；電氣火災禁用水滅火，遇觸電應先斷電或用絕緣物撥開。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-08",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  8,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "在一均勻的電場 E 中，有一質量為 m 的正電荷 q 以初速 v 向上運動，如圖所示。若電場大小足夠使得正電荷無法撞到上方的正電板，且不計重力，則電荷上升至最高點所需的時間為何？（附圖見原試卷）",
+        "options":  {
+                        "A":  "mv/qE",
+                        "B":  "qE/mv",
+                        "C":  "mE/qv",
+                        "D":  "qv/mE"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "向下減速度 a = qE/m，至最高點速度為零所需時間 t = v/a = mv/(qE)。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-09",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  9,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "一般家用延長線的插座插上 2 個電器，其電阻值分別為 30 Ω 與 20 Ω，若不計延長線及其插座的電阻，則此兩電器的等效電阻是多少 Ω？",
+        "options":  {
+                        "A":  "50",
+                        "B":  "25",
+                        "C":  "12",
+                        "D":  "10"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "延長線插座為並聯電路，等效電阻 R = (30×20)/(30+20) = 12 Ω。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-10",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  10,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "甲、乙兩個符合歐姆定律的電阻器，甲電阻器的電阻值為 2.00 Ω，乙電阻器的電阻值為 1.00 Ω。甲、乙兩電阻器並聯後接上電位差 1.50 V 的電池形成迴路。不考慮電池的內電阻，則下列敘述何者正確？",
+        "options":  {
+                        "A":  "流經電池的電流為 1.50 A",
+                        "B":  "流經電池的電流為 2.25 A",
+                        "C":  "流經乙的電流為 0.50 A",
+                        "D":  "流經甲的電流為 1.00 A"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "I甲 = 1.50/2.00 = 0.75 A，I乙 = 1.50/1.00 = 1.50 A，總電流 = 0.75 + 1.50 = 2.25 A。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-11",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  11,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "電容 C1 及 C2 上分別帶有電荷量 Q1 及 Q2，且 Q1 \u003e Q2 \u003e 0，並連接開關 S 如下圖。將開關接通之後，下列敘述何者正確？（附圖見原試卷）",
+        "options":  {
+                        "A":  "此電路上的總電量為零",
+                        "B":  "此電路上的總電量為 Q1 + Q2",
+                        "C":  "此電路上的總電量為 Q1 - Q2",
+                        "D":  "此電路上的總能量大於 Q1²/(2C1) + Q2²/(2C2)"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "整個孤立電路包含正負極板 (+Q1, -Q1, +Q2, -Q2)，由電荷守恆電路總電量恆為零。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-12",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  12,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "一電池與四個電容器構成電路如圖所示。當電容器完全充電飽和時，兩個 3 μF 的電容器連接電池正極端的兩個電極板總電荷量為何？（附圖見原試卷）",
+        "options":  {
+                        "A":  "6 μC",
+                        "B":  "18 μC",
+                        "C":  "60 μC",
+                        "D":  "80 μC"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "上排兩 3μF 並聯得 6μF，下排 10μF 與 2μF 並聯得 12μF，兩者串聯等效 C = (6×12)/18 = 4μF，總電荷 Q = 4×20 = 80 μC。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-13",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  13,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "一符合歐姆定律的長條形電阻器連接直流電源供應器的兩端，若電阻器溫度變化很小、在溫度變化可忽略的情況下，當改變直流電源供應器的輸出電壓時，下列敘述何者正確？",
+        "options":  {
+                        "A":  "流過電阻器的電流會因輸出電壓增大而變大，且電阻器的電阻也變大",
+                        "B":  "流過電阻器的電流不會隨輸出電壓的變化而改變",
+                        "C":  "電阻器的電阻值不會隨輸出電壓增大而改變",
+                        "D":  "電阻器的電阻值隨輸出電壓增大而減小"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "符合歐姆定律的電阻器在定溫下電阻值為常數，不隨外加電壓改變。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-14",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  14,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "在火災警報系統中，使用電感器和電阻器來組合成低通濾波器電路，以阻擋高頻噪聲可能導致錯誤警報。若電感器的電感值為 15.0 mH，且電路中串連一個 10.0 Ω 的電阻器，以 60.0 Hz 交流電源供應此電路，則該濾波器的截止頻率約為何？",
+        "options":  {
+                        "A":  "1.95 V",
+                        "B":  "26.5 Hz",
+                        "C":  "106 Hz",
+                        "D":  "636 V"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "RL 濾波器截止頻率 fc = R/(2πL) = 10.0 / (2π × 0.015) ≈ 106 Hz。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-15",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  15,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關交流電源的敘述，下列何者正確？（附圖見原試卷）",
+        "options":  {
+                        "A":  "在電路上的符號為圓圈內含正弦波浪符號（附圖見原試卷）",
+                        "B":  "一般所稱家用交流電源的電壓為 110 V，指的是交流電壓的峰值（最大值）為 110 V",
+                        "C":  "交流電源所提供的平均電功率，因電壓隨時間改變而無法以 P = IV 公式計算",
+                        "D":  "交流電壓的方均根值為其峰值的 √2 倍"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "交流電源電路符號為圓圈內含波浪線；家用 110 V 為有效值（方均根值），峰值約為 110√2 ≈ 156 V。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-16",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  16,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "如圖所示的交流電路，裝有開關 S、電阻器的電阻為 R，電感器的電感為 L。假設以 Va、Vb、Vc、Vd 分別代表電路上 a、b、c、d 四點的電位，並以 i 代表電路電流。最初開關 S 斷開，電路不通，電流 i 為零。交流電源兩端的電位差為 Va - Vb = ε，當按下開關 S 接通電路後的瞬間，因電感器會反抗電流的改變，流經電感器的電流仍為零，則在電路剛接通後的瞬間，下列敘述何者正確？（附圖見原試卷）",
+        "options":  {
+                        "A":  "電路上的電流 i = ε/R",
+                        "B":  "電路上的電流 i \u003e ε/R",
+                        "C":  "電感器兩端之間的電位差 Vc - Vd = ε",
+                        "D":  "電阻器兩端之間的電位差 Va - Vc = ε"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "剛接通瞬間電流 i = 0，故電阻器跨壓 iR = 0，電源電壓 ε 全落在電感器兩端（Vc - Vd = ε）。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-17",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  17,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "一電路中，電池的電動勢為 50 V、內電阻為 2 Ω，外接電阻為 18 Ω。當電路接通時，電池兩端電壓為多少 V？",
+        "options":  {
+                        "A":  "50",
+                        "B":  "45",
+                        "C":  "30",
+                        "D":  "2.5"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "電流 I = 50/(2+18) = 2.5 A，端電壓 V = 50 - 2.5×2 = 45 V。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-18",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  18,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "在固定溫度下，下列有關導體的電阻之敘述何者正確？",
+        "options":  {
+                        "A":  "導體的電阻與導體兩端的電壓成正比",
+                        "B":  "導體的電阻與流經導體的電流成反比",
+                        "C":  "導體的電阻與導體兩端的電壓和流經導體的電流都無關",
+                        "D":  "導體的電阻與導體兩端的電壓成正比，與流經導體的電流成反比"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "電阻取決於導體材料、長度、截面積與溫度，與外加電壓及電流無關。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-19",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  19,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "物理學家克希荷夫在 1848 年提出解決複雜電路串、並聯的方法。第一項是節點定則，電路中的任何一節點，流入的電流等於流出的電流；第二項是迴路定則，環繞任何一個封閉迴路，通過各元件兩端電位變化的總合為零；此二定則稱為「克希荷夫定律」。有關克希荷夫定律，下列敘述何者正確？",
+        "options":  {
+                        "A":  "節點定則即為電路中電荷守恆的另一種描述",
+                        "B":  "節點定則即為電路的能量守恆的另一種描述",
+                        "C":  "迴路定則即為電路中電荷守恆的另一種描述",
+                        "D":  "迴路定則即為電路的質量守恆的另一種描述"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "克希荷夫節點定則反映「電荷守恆」，迴路定則反映「能量守恆」。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-20",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  20,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "一雙切開關、電池及電阻組成的電路，如下圖所示。當開關 S 接在 a 端時，此電路消耗的功率為 Pa。若將開關 S 接到 b 端時，此電路消耗的功率為 Pb。不考慮電池內電阻，則 Pa / Pb 為何？（附圖見原試卷）",
+        "options":  {
+                        "A":  "1/3",
+                        "B":  "1/2",
+                        "C":  "2",
+                        "D":  "3"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "接 a 端總電阻 Ra = 4 Ω；接 b 端為 4 Ω 串聯 (24Ω//12Ω = 8Ω) 得 Rb = 12 Ω，故 Pa/Pb = Rb/Ra = 12/4 = 3。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-21",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  21,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關化合物 Mg(OH)2，下列敘述何者正確？",
+        "options":  {
+                        "A":  "離子化合物，中文名稱為氫氧化鎂",
+                        "B":  "離子化合物，中文名稱為氫氧化鈣",
+                        "C":  "共價化合物，中文名稱為氫氧化鎂",
+                        "D":  "共價化合物，中文名稱為氫氧化鈣"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "Mg(OH)2 由 Mg2+ 與 OH- 構成，為離子化合物，名稱為氫氧化鎂。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-22",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  22,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者為次磷酸的化學式？",
+        "options":  {
+                        "A":  "H4P2O7",
+                        "B":  "H3PO4",
+                        "C":  "H3PO2",
+                        "D":  "H3PO"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "磷的含氧酸：磷酸 H3PO4、亞磷酸 H3PO3、次磷酸 H3PO2、焦磷酸 H4P2O7。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-23",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  23,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "救護車內的緊急供氣包可快速提供氧氣，其乃使用下列何種化合物？",
+        "options":  {
+                        "A":  "K",
+                        "B":  "KO2",
+                        "C":  "H2O2",
+                        "D":  "O2"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "超氧化鉀（KO2）與水氣或 CO2 反應可迅速釋放氧氣並吸收 CO2，用於緊急呼吸器與供氣包。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-24",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  24,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "1911 年拉塞福（Rutherford）用 α 粒子撞擊金箔，發現大部分的 α 粒子皆穿透金箔，有些 α 粒子路徑被偏折（散射），另有極少數的 α 粒子被金箔反彈。根據這個實驗，拉塞福發現了什麼？",
+        "options":  {
+                        "A":  "原子核的存在",
+                        "B":  "質子的存在",
+                        "C":  "電子的存在",
+                        "D":  "中子的存在"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "拉塞福 α 粒子金箔散射實驗證實原子中心存在體積極小、質量極大且帶正電的「原子核」。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-25",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  25,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "A 與 B 兩種元素組成一化合物，若該化合物中 A 與 B 的質量比是 2：1，而 A 與 B 的相對原子量是 4：3，該化合物的化學式可能為何？",
+        "options":  {
+                        "A":  "A4B3",
+                        "B":  "A2B",
+                        "C":  "AB2",
+                        "D":  "A3B2"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "原子數比 = 莫耳數比 = (2/4)：(1/3) = 1/2：1/3 = 3：2，故化學式為 A3B2。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-26",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  26,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列錯離子的中心金屬，何者具有 d4 電子組態？",
+        "options":  {
+                        "A":  "[Ti(H2O)6]2+",
+                        "B":  "[Fe(CN)6]3-",
+                        "C":  "[Mn(CN)6]3-",
+                        "D":  "[Cr(H2O)6]3+"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "Mn（25號）原為 4s2 3d5，在 [Mn(CN)6]3- 中為 Mn3+，失去 3 個電子後具 3d4 組態。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-27",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  27,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何種化合物的離子性最強？",
+        "options":  {
+                        "A":  "LiI",
+                        "B":  "NaCl",
+                        "C":  "KF",
+                        "D":  "CaO"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "兩元素電負度差越大離子性越強：F（4.0）與 K（0.8）電負度差高達 3.2，故 KF 離子性最強。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-28",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  28,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關 p 型矽（Si）半導體，下列敘述何者正確？",
+        "options":  {
+                        "A":  "Si 半導體的能帶比金屬小",
+                        "B":  "電洞是移動電荷載體",
+                        "C":  "它的導電性能不如純矽",
+                        "D":  "它是藉由在 Si 中摻雜 P 或 As 製成的"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "p 型半導體摻雜 3A 族（如 B、Ga），主要移動電荷載體為帶正電的「電洞」，導電性遠優於純矽。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-29",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  29,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "水是人類賴以生存的生命之源，下列有關水的敘述何者錯誤？",
+        "options":  {
+                        "A":  "純水在 4℃ 時密度為最大",
+                        "B":  "比熱大，對調節氣候極為重要",
+                        "C":  "汽化熱大是因分子間引力大所造成",
+                        "D":  "介電常數小，故為良好的電解質"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "水的介電常數「很大」（約 80）使它成為良好極性溶劑，且純水本身並非良好的電解質。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-30",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  30,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "某理想氣體在 300 K 與 10 atm 條件下，其體積為 20 公升。若壓力不變，體積減為 10 公升，此時溫度為何？",
+        "options":  {
+                        "A":  "600 K",
+                        "B":  "300 K",
+                        "C":  "150 K",
+                        "D":  "75 K"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "定壓查理定律 V ∝ T(K)，體積減半則絕對溫度減半為 150 K。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-31",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  31,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "相同材料與容積的甲、乙及丙三個容器，分別加入一大氣壓的甲烷、乙烷及丙烷三種氣體，假設此些氣體皆為理想氣體，下列性質何者相同？",
+        "options":  {
+                        "A":  "容器內氣體的重量",
+                        "B":  "容器內氣體的比重",
+                        "C":  "容器內氣體的莫耳數",
+                        "D":  "容器內氣體完全燃燒時所需消耗的氧氣莫耳數"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "依亞佛加厥定律與 PV = nRT，同溫、同壓、同體積之理想氣體所含莫耳數相同。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-32",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  32,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者為路易斯鹼？\nB(OH)3 ＋ H2O → B(OH)4- ＋ H+",
+        "options":  {
+                        "A":  "B(OH)3",
+                        "B":  "H2O",
+                        "C":  "H3O+",
+                        "D":  "H+"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "路易斯鹼為電子對提供者；此反應中 H2O 提供孤對電子給缺電子的 B(OH)3，故 H2O 為路易斯鹼。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-33",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  33,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "硬水中含有 Ca2+、Mg2+ 等離子，可通過離子交換管柱將其代換成鈉離子，若 2,000 升的硬水中含有 0.01 M 的 Ca2+ 與 0.003 M 的 Mg2+，則需要用多少莫耳的鈉離子進行交換？",
+        "options":  {
+                        "A":  "13",
+                        "B":  "26",
+                        "C":  "39",
+                        "D":  "52"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "二價陽離子總莫耳數 = 2000×(0.01 + 0.003) = 26 mol，每個須 2 個 Na+ 交換，共需 52 mol。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-34",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  34,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "0.1 M CH3COOH 水溶液其 pH 約為 3.0，同體積的 0.1 M CH3COOH 與 0.1 M CH3COONa 之混合水溶液其 pH 約為 5.0。同體積的 0.1 M CH3COOH 與 0.1 M HCl 之混合水溶液其 pH 約為何？",
+        "options":  {
+                        "A":  "1.0",
+                        "B":  "2.0",
+                        "C":  "3.0",
+                        "D":  "4.0"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "等體積混合後強酸 HCl 濃度為 0.05 M 且抑制醋酸解離，pH ≈ -log(0.05) ≈ 1.3，最接近 1.0。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-35",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  35,
+        "prediction_tier":  "B",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何種方式可製備緩衝溶液？①等體積之 0.5 M NaOH 與 1 M HCl ②等體積之 0.5 M NaOH 與 1 M CH3COOH ③等體積之 1 M CH3COONa 與 1 M CH3COOH",
+        "options":  {
+                        "A":  "①",
+                        "B":  "②",
+                        "C":  "①②",
+                        "D":  "②③"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "②中和一半弱酸留下等量弱酸與共軛鹼；③直接混合弱酸與共軛鹼鹽，故②③皆可配成緩衝溶液。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-36",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  36,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列氧化物何者屬於共價化合物？",
+        "options":  {
+                        "A":  "ZnO",
+                        "B":  "K2O",
+                        "C":  "TiO2",
+                        "D":  "OF2"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "OF2（二氟化氧）由兩種非金屬元素組成，為共價化合物；其餘皆為金屬氧化物。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-37",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  37,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者與硫酸銅（CuSO4）溶液反應後，可產生銅金屬？",
+        "options":  {
+                        "A":  "鎂帶",
+                        "B":  "氯化鈉",
+                        "C":  "金箔",
+                        "D":  "硼砂"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "金屬活性 Mg \u003e Cu \u003e Au，故鎂帶可將 Cu2+ 還原置換出銅金屬。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-38",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  38,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列原子或離子半徑大小的排序何者正確？",
+        "options":  {
+                        "A":  "Ca2+＞Mg2+＞Be2+",
+                        "B":  "Pb4+＞Pb2+＞Pb",
+                        "C":  "N＞C＞B",
+                        "D":  "O＞S＞Se"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "同族離子電子層數越多半徑越大，故 Ca2+ \u003e Mg2+ \u003e Be2+；同元素正電越多半徑越小。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-39",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  39,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "PVC 塑膠常用於製造雨衣、水管、電線、電纜的覆皮等，其材質可塑性極佳，其中文名稱為下列何者？",
+        "options":  {
+                        "A":  "聚丙烯",
+                        "B":  "聚苯乙烯",
+                        "C":  "聚氯乙烯",
+                        "D":  "聚酯乙烯"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "PVC 全名為 Polyvinyl Chloride，中文名稱為「聚氯乙烯」（燃燒時會產生劇毒 HCl 氣體）。"
+                             }
+    },
+    {
+        "q_id":  "PC-113-40",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  113,
+        "q_num":  40,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關烷類化合物，下列敘述何者錯誤？",
+        "options":  {
+                        "A":  "直鏈烷類的沸點隨碳數增加而增加",
+                        "B":  "天然氣主要的成分為乙烷",
+                        "C":  "異辛烷（2,2,4-三甲基戊烷）之辛烷值為 100",
+                        "D":  "烷類可與氯氣進行反應"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "天然氣（NG）主要成分為「甲烷（CH4）」，非乙烷。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-01",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  1,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "在真空中有帶正、負電荷的粒子，⊕代表一單位的正電荷，⊖代表一單位的負電荷，這些電荷均以相同的速率移動，箭頭代表移動方向，如圖所示。下列何者通過虛線截面的電流值最大？（附圖見原試卷）",
+        "options":  {
+                        "A":  "三個⊕向右上方移動、一個⊖向左下方移動（淨電流 4 單位）（附圖見原試卷）",
+                        "B":  "兩個⊕與兩個⊖沿同方向移動（淨電流 0 單位）（附圖見原試卷）",
+                        "C":  "一個⊕向右上方、一個⊖向左下方移動（淨電流 2 單位）（附圖見原試卷）",
+                        "D":  "兩個⊕向右、兩個⊖向右或對消（淨電流較小）（附圖見原試卷）"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "正電荷移動方向為電流方向，負電荷反方向移動亦同向貢獻電流，(A) 三正一負反向移動合計 4 單位最大。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-02",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  2,
+        "prediction_tier":  "S",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列物理量的單位，何者與家用電表所測得的用電量單位（度或 kWh）為等值？（附圖見原試卷）",
+        "options":  {
+                        "A":  "伏特",
+                        "B":  "安培",
+                        "C":  "瓦特",
+                        "D":  "焦耳"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "1 度電 = 1 kWh = 1000 W × 3600 s = 3.6×10^6 J，屬於「能量」單位，與焦耳（J）等值。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-03",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  3,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關電池的電動勢、端電壓，下列敘述何者正確？",
+        "options":  {
+                        "A":  "電動勢的大小隨著電池長久使用而下降",
+                        "B":  "電池接不同的電阻，電動勢即不同",
+                        "C":  "電池供電時，外接的電阻愈大，端電壓即愈小",
+                        "D":  "當電流迴路為開路時，電動勢即端電壓"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "開路時電流 I = 0，電池無內電阻壓降（V = ε - Ir），故端電壓等於電動勢。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-04",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  4,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "兩點電荷帶電量各為 Q 及 3Q，彼此相距 2d，將一帶電量為 -2Q 的點電荷置於該兩電荷的中點處，形成帶電質點系統，則此系統的電位能為何？（設庫侖常數為 k）",
+        "options":  {
+                        "A":  "0",
+                        "B":  "27kQ²/(2d)",
+                        "C":  "-13kQ²/(2d)",
+                        "D":  "-8kQ²/d"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "三對電荷電位能相加：U = k(Q)(3Q)/(2d) + k(Q)(-2Q)/d + k(3Q)(-2Q)/d = (3/2 - 2 - 6)kQ²/d = -13kQ²/(2d)。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-05",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  5,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "A 點位於 101 V 的等位線上，B 點位於 102 V 的等位線上，如圖所示。一電子因外力由 A 點等速移動到 B 點，此外力作功若干焦耳？（附圖見原試卷）",
+        "options":  {
+                        "A":  "1.6×10^-19",
+                        "B":  "-1.6×10^-19",
+                        "C":  "3.2×10^-19",
+                        "D":  "-3.2×10^-19"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "外力等速作功 W = q(V_B - V_A) = (-1.6×10^-19 C)×(102 - 101 V) = -1.6×10^-19 J。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-06",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  6,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "兩相同半徑的金屬小球，當其中一個金屬小球帶有電量 Q，另一個金屬小球不帶電，將兩球接觸後分開，其距離為 R（R 遠大於小球半徑）時，此兩球間的靜電作用力為 F1。另一組金屬球，若兩球都帶有電量 Q，當兩球的距離為 2R 時，兩球間靜電作用力為 F2。則 F1、F2 的比值為多少？",
+        "options":  {
+                        "A":  "0.5",
+                        "B":  "1",
+                        "C":  "2",
+                        "D":  "4"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "接觸平分電量各為 Q/2，F1 = k(Q/2)²/R² = kQ²/(4R²)；F2 = kQ²/(2R)² = kQ²/(4R²)，比值為 1。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-07",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  7,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "兩個相距為 R 的點電荷 q1、q2，其間的靜電力為 F。若兩點電荷間距變為 2R，q1 增為 2q1 且 q2 增為 3q2，則兩點電荷間的靜電力變為多少？",
+        "options":  {
+                        "A":  "F",
+                        "B":  "6F",
+                        "C":  "F/4",
+                        "D":  "3F/2"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "依庫侖定律，新靜電力為 (2×3)/(2²) F = (6/4)F = 3F/2。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-08",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  8,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "把原來不帶電的金屬球殼 B 的外表面接地，立體透視圖及剖面圖如圖所示，將一帶正電的小球 A 從小孔放入球殼內，但不與 B 發生接觸，達到靜電平衡後，則下列敘述何者正確？（附圖見原試卷）",
+        "options":  {
+                        "A":  "金屬球殼 B 不帶電",
+                        "B":  "金屬球殼 B 的空腔內電場為零",
+                        "C":  "金屬球殼 B 的外部空間電場為零",
+                        "D":  "金屬球殼 B 的內表面電位高於外表面"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "球殼 B 外表面接地會將感應正電荷導走，外表面不帶電，由高斯定律可知球殼外部空間電場為零。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-09",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  9,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "在真空中有兩組平行電板，如圖所示，左側兩片電板的電位差為 V1，提供電子的加速作用；右側兩片電板的電位差為 V2，提供電子的偏向作用。電子在左側兩電板間由靜止開始向正右方運動，射入右側兩平行電板中，入射方向與右側兩帶電板平行。若忽略重力，則在滿足電子能射出平行板的條件下，下列那種實驗改變，一定能使電子的偏轉角度 θ 變大？（附圖見原試卷）",
+        "options":  {
+                        "A":  "V1 變大、V2 變大",
+                        "B":  "V1 變小、V2 變大",
+                        "C":  "V1 變大、V2 變小",
+                        "D":  "V1 變小、V2 變小"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "偏轉角 tanθ ∝ V2/V1，故降低加速電壓 V1、提高偏向電壓 V2 必使偏轉角變大。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-10",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  10,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "如圖所示電路，流經電池的電流為多少 A？（附圖見原試卷）",
+        "options":  {
+                        "A":  "13",
+                        "B":  "6",
+                        "C":  "2",
+                        "D":  "4/3"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "4 Ω、2 Ω、3 Ω 三個電阻皆並聯於 12 V 電池兩端，總電流 I = 12/4 + 12/2 + 12/3 = 3 + 6 + 4 = 13 A。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-11",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  11,
+        "prediction_tier":  "S",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "吹風機使用高功率電阻器來發熱，當電流流經電阻器後會消耗電能轉變為熱能。一般吹風機都會標示額定電壓，若外加電壓大於此值，吹風機容易因電流超載而燒毀。下列敘述何者正確？",
+        "options":  {
+                        "A":  "若吹風機的熱阻絲在固定電阻時，則電阻器消耗的電功率與流經的電流成正比",
+                        "B":  "若吹風機的熱阻絲在固定電阻時，則電阻器消耗的電功率與流經的電流平方成正比",
+                        "C":  "在美髮店同時使用三臺吹風機的總電流與使用一臺吹風機的電流一樣大",
+                        "D":  "在美髮店同時使用三臺吹風機，消耗的電功率總和會比僅使用一臺吹風機來得小"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "固定電阻時 P = I²R，消耗功率與電流平方成正比（焦耳熱，電氣火災關鍵公式）。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-12",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  12,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "如圖的線路中，從 a 點與 b 點分別拉出導線，其等效電阻為 Rab；從 b 點與 c 點分別拉出導線，其等效電阻為 Rbc。Rab 與 Rbc 之比為下列何者？（附圖見原試卷）",
+        "options":  {
+                        "A":  "3/2",
+                        "B":  "1",
+                        "C":  "3/4",
+                        "D":  "1/2"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "四邊各為 R：Rab = R // 3R = 3R/4，Rbc = 2R // 2R = R，故 Rab/Rbc = 3/4。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-13",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  13,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "四個電容值均為 250 μF 的電容器 A、B、C、D 組成的電路如圖所示，當伏特計顯示讀數為 1000 V，此時電容器 B 的正電極板上電荷量為多少庫倫？（附圖見原試卷）",
+        "options":  {
+                        "A":  "0.125",
+                        "B":  "0.250",
+                        "C":  "0.375",
+                        "D":  "0.625"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "A//B 與 C//D 對稱串聯，電壓各分得 1000 V，故 B 所帶電荷 Q = C·V = 250×10^-6 × 1000 = 0.250 C。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-14",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  14,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "一磁訊號檢測線圈，其截面積為 5×10^-2 m²、匝數為 1000 圈，線圈中通過 4×10^-5 T 的均勻磁場。若磁場在 0.1 s 內降至零，則線圈的感應電動勢為何？",
+        "options":  {
+                        "A":  "0.01 V",
+                        "B":  "0.02 V",
+                        "C":  "0.03 V",
+                        "D":  "0.04 V"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "由法拉第定律 ε = N·A·|ΔB/Δt| = 1000 × 5×10^-2 × 4×10^-5 / 0.1 = 0.02 V。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-15",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  15,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "取一條長電線纏繞在一個圓柱上，將一半長度的電線以順時鐘方向緊密纏繞直到圓柱底，另一半長度的電線以逆時鐘方向繞回原處，製作成線圈甲。另取同長的電線，以順時鐘緊密纏繞直到圓柱底，再以順時鐘繞回原處製作成線圈乙。若兩線圈通以相同的直流電，下列敘述何者正確？",
+        "options":  {
+                        "A":  "線圈甲的電感值比線圈乙的電感值大",
+                        "B":  "線圈甲內部的磁場比線圈乙內部的磁場大",
+                        "C":  "線圈甲內部的磁場方向與線圈乙內部的磁場方向相反",
+                        "D":  "線圈甲內部的總磁通量接近零"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "線圈甲順時鐘與逆時鐘繞法方向相反，通直流電時產生的磁場互相抵消（無感繞法），總磁通量接近零。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-16",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  16,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "如圖所示為一個 RC 電路，其中 S 為切換開關。將開關切到 1 停留足夠時間，將電容器充飽。然後切到 2，則切到 2 之後，電容器兩端所儲存的電量變化為何？（附圖見原試卷）",
+        "options":  {
+                        "A":  "電量(μC)從 0 指數上升趨近 10 μC（附圖見原試卷）",
+                        "B":  "電量(μC)從 10 μC 指數衰減至 0（附圖見原試卷）",
+                        "C":  "電量(mC)從 0 指數上升趨近 1.0 mC（附圖見原試卷）",
+                        "D":  "電量(mC)從 1.0 mC 指數衰減至 0（附圖見原試卷）"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "充飽時 Q0 = CV = 100 μF × 10 V = 1.0 mC，切至 2 後經 100 Ω 放電，電量自 1.0 mC 指數衰減至 0。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-17",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  17,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "如圖所示，一個交流電源的電壓與時間關係圖。此交流電源的頻率與以三用電表交流檔位量到的電壓分別為何？（附圖見原試卷）",
+        "options":  {
+                        "A":  "頻率為 50 Hz、電壓為 7.1 V",
+                        "B":  "頻率為 50 Hz、電壓為 10 V",
+                        "C":  "頻率為 50 Hz、電壓為 14 V",
+                        "D":  "頻率為 60 Hz、電壓為 14 V"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "週期 T = 20 ms 得頻率 f = 1/0.02 = 50 Hz；峰值 10 V，三用電表量得方均根值 Vrms = 10/√2 ≈ 7.1 V。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-18",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  18,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "如圖所示的電路，若測得通過 2 Ω 電阻的電流為 10 A，則電池的電壓為多少 V？（附圖見原試卷）",
+        "options":  {
+                        "A":  "10",
+                        "B":  "20",
+                        "C":  "30",
+                        "D":  "40"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "1 Ω 與 2 Ω 串聯總電阻為 3 Ω，電池電壓 V = I·R = 10 × 3 = 30 V。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-19",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  19,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "一電動勢 12.00 V 的電池，其內電阻為 5 Ω，將一伏特計直接跨接在電池的兩端點，若伏特計的阻抗為 1195 Ω，則伏特計測量到的讀值為何？",
+        "options":  {
+                        "A":  "7.50 V",
+                        "B":  "9.50 V",
+                        "C":  "11.95 V",
+                        "D":  "12.00 V"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "分壓讀值 V = 12.00 × 1195/(5 + 1195) = 11.95 V。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-20",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  20,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "某電路上的電流如圖所示，其中箭頭表示電流的流向。關於電流 i1、i2、i3 以及 i4，下列何者正確？（附圖見原試卷）",
+        "options":  {
+                        "A":  "i1 = 0.5 A，向右",
+                        "B":  "i2 = 0.5 A，向上",
+                        "C":  "i3 = 1.5 A，向右",
+                        "D":  "i4 = 1.0 A，向左"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "依克希荷夫節點電流守恆逐點推算，右下節點流出 5.0 A、進入 2.0 A+2.0 A，故 i4 = 1.0 A 向左進入。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-21",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  21,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列無機酸的命名何者正確？",
+        "options":  {
+                        "A":  "H2SO3，發煙硫酸",
+                        "B":  "HClO4，過氯酸",
+                        "C":  "HCl，硝酸",
+                        "D":  "H3PO3，磷酸"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "HClO4 為過氯酸；H2SO3 為亞硫酸，HCl 為鹽酸，H3PO3 為亞磷酸。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-22",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  22,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關烷類，下列敘述何者錯誤？",
+        "options":  {
+                        "A":  "命名時須以含碳原子最多之碳鏈為主鏈名稱",
+                        "B":  "化學通式為 CnH2n",
+                        "C":  "其沸點隨碳數增加而升高",
+                        "D":  "不易直接與氧化劑或還原劑起作用"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "鏈狀飽和烷類通式為 CnH2n+2，非 CnH2n（烯類或環烷類）。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-23",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  23,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列四種鹵素，何者氧化力最強？",
+        "options":  {
+                        "A":  "F2(g)",
+                        "B":  "Cl2(g)",
+                        "C":  "Br2(g)",
+                        "D":  "I2(g)"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "鹵素非金屬性與氧化力由上而下遞減：F2 \u003e Cl2 \u003e Br2 \u003e I2，氟氣氧化力最強。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-24",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  24,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列元素何者的第一游離能最小？",
+        "options":  {
+                        "A":  "鈉",
+                        "B":  "氖",
+                        "C":  "溴",
+                        "D":  "鋁"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "1A 族鹼金屬（鈉）最易失去最外層單一價電子，第一游離能最小。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-25",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  25,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "已知某元素之原子序為 16，由該元素所形成最安定的離子，其原子核外之總電子數有多少個？",
+        "options":  {
+                        "A":  "16",
+                        "B":  "17",
+                        "C":  "18",
+                        "D":  "20"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "原子序 16 為硫（S），得 2 個電子形成 S2- 達氬（Ar）八隅體組態，共 18 個電子。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-26",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  26,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "過渡金屬元素 Cr 的基態電子組態為何？",
+        "options":  {
+                        "A":  "[Kr]4s13d5",
+                        "B":  "[Ar]4s13d5",
+                        "C":  "[Ar]4s23d4",
+                        "D":  "[Ar]3d10"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "鉻（24號）因 d 軌域半滿較穩定，基態電子組態為特例 [Ar]4s1 3d5。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-27",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  27,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者為雙牙配位基？",
+        "options":  {
+                        "A":  "OH-",
+                        "B":  "CN-",
+                        "C":  "NO2-",
+                        "D":  "C2O4^2-"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "草酸根（C2O4^2-）含兩個可提供孤對電子的氧原子，屬雙牙配位基（螯合劑）。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-28",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  28,
+        "prediction_tier":  "S",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "依據二氧化碳（CO2）相圖，下列敘述何者錯誤？（附圖見原試卷）",
+        "options":  {
+                        "A":  "可在 -50℃ 與 2 atm 時將氣體 CO2 製成乾冰",
+                        "B":  "在 25℃ 與 1 atm，乾冰可轉換為氣相",
+                        "C":  "在 25℃ 與 10 atm 儲存 CO2 於滅火器，在滅火時 CO2 從液相轉換成氣相",
+                        "D":  "使用 CO2 滅火器時，其相變為吸熱反應以降溫火場"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "CO2 三相點約 -57℃、5.1 atm，在 -50℃ 與 2 atm 處於「氣相區」而非固相，無法製成乾冰。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-29",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  29,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "H2O、H2S 及 H2Se 的沸點依序為 100℃、-61℃ 及 -42℃，H2O 沸點遠高於 H2S 以及 H2Se，最主要的原因為下列何種作用力所主導？",
+        "options":  {
+                        "A":  "凡得瓦力",
+                        "B":  "氫鍵作用力",
+                        "C":  "離子作用力",
+                        "D":  "靜電作用力"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "水分子間具有強烈「氫鍵」，使其沸點異常高於同族其他氫化物。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-30",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  30,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者為化學變化？",
+        "options":  {
+                        "A":  "碘固體昇華為氣體",
+                        "B":  "鐵釘在空氣中生鏽",
+                        "C":  "水蒸氣凝結為水",
+                        "D":  "食鹽溶解於水中"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "鐵生鏽為氧化生成氧化鐵新物質之化學變化；昇華、凝結、溶解皆屬物理變化。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-31",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  31,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列關於酸、鹼及鹽的一般敘述何者錯誤？",
+        "options":  {
+                        "A":  "酸溶於水中會產生氫離子（H+）",
+                        "B":  "鹼溶於水中會產生氫氧根離子（OH-）",
+                        "C":  "等量的酸鹼混合經中和反應產生水與鹽",
+                        "D":  "等量的酸鹼混合經中和反應只會產生水，不會產生鹽"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "酸鹼中和反應同時生成「水與鹽類」，說不會產生鹽明顯錯誤。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-32",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  32,
+        "prediction_tier":  "S",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "在常溫常壓下，一般氣體的密度與氣體分子量成正比，即分子量越小的氣體，其密度越小。下列何種氣體外洩時，會積存在地面附近較不易飄散？",
+        "options":  {
+                        "A":  "天然氣（CH4 及 C2H6）",
+                        "B":  "石油氣（C3H8 及 C4H10）",
+                        "C":  "氨氣（NH3）",
+                        "D":  "氫氣（H2）"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "空氣平均分子量約 28.9，液化石油氣（丙烷 44、丁烷 58）比空氣重，外洩會沉積地面（火災學必考！）。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-33",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  33,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者不屬於強酸？",
+        "options":  {
+                        "A":  "H2SO4",
+                        "B":  "HBr",
+                        "C":  "HNO3",
+                        "D":  "HCN"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "氫氰酸（HCN）為弱酸；常見六大強酸為 HCl、HBr、HI、HNO3、H2SO4、HClO4。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-34",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  34,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何種水溶液不具有導電性？",
+        "options":  {
+                        "A":  "硝酸",
+                        "B":  "醋酸",
+                        "C":  "氯化鈉",
+                        "D":  "蔗糖"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "蔗糖為分子化合物，溶於水不解離出自由移動離子，屬非電解質不導電。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-35",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  35,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "0.01 M 的 HBrO 水溶液（Ka = 2×10^-9），其 pH 值為何？",
+        "options":  {
+                        "A":  "小於 2",
+                        "B":  "等於 2",
+                        "C":  "介於 2～7 之間",
+                        "D":  "大於 7"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "0.01 M 若完全解離 pH = 2，但 HBrO 為弱酸僅部分解離，故 pH 介於 2～7 之間（實際約 5.35）。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-36",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  36,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何種物質同時具有延性、展性及導電性？",
+        "options":  {
+                        "A":  "鋁",
+                        "B":  "石墨",
+                        "C":  "二氧化矽",
+                        "D":  "聚氯乙烯"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "延性、展性與導電性為金屬鍵之典型特徵，選項中僅鋁（Al）為金屬。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-37",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  37,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關非金屬化合物，下列敘述何者正確？",
+        "options":  {
+                        "A":  "氮與磷皆可跟氟形成五氟化合物",
+                        "B":  "氯分子比碘分子容易被氧化",
+                        "C":  "常溫常壓下，S8 是硫最穩定的同素異形體",
+                        "D":  "類似一氧化碳（CO），一氧化矽（SiO）可在空氣中穩定存在"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "常溫常壓下硫以環狀八原子分子 S8 最穩定；氮無 d 軌域不可形成 NF5，Cl2 氧化力強不易被氧化。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-38",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  38,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者屬於路易斯酸？",
+        "options":  {
+                        "A":  "CH4",
+                        "B":  "K2CO3",
+                        "C":  "NH3",
+                        "D":  "AlCl3"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "AlCl3 中心鋁僅 6 個價電子（缺電子未滿八隅體），可接受電子對，為經典路易斯酸。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-39",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  39,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "甲醇（CH3OH）、水（H2O）及丙酮（CH3COCH3）之沸點由高而低的順序，下列何者正確？",
+        "options":  {
+                        "A":  "水＞甲醇＞丙酮",
+                        "B":  "水＞丙酮＞甲醇",
+                        "C":  "甲醇＞水＞丙酮",
+                        "D":  "丙酮＞水＞甲醇"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "水（100℃，每分子平均 2 條氫鍵）\u003e 甲醇（65℃，1 條氫鍵）\u003e 丙酮（56℃，無分子間氫鍵）。"
+                             }
+    },
+    {
+        "q_id":  "PC-114-40",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  114,
+        "q_num":  40,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者可與二氧化碳的水溶液反應形成鹽類，作為碳捕捉的試劑？",
+        "options":  {
+                        "A":  "醋酸（CH3COOH）",
+                        "B":  "乙醚（CH3CH2OCH2CH3）",
+                        "C":  "乙醇胺（HOCH2CH2NH2）",
+                        "D":  "乙烷（CH3CH3）"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "CO2 水溶液呈弱酸性（碳酸），須用鹼性胺類「乙醇胺（MEA）」酸鹼反應形成鹽類以捕捉碳。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-01",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  1,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "有 n 個相同的電池（n\u003e1），電池全部並聯或全部串聯後，再外接一個電阻為 r 的電阻器，其電路各如圖所示。假設每個電池的電動勢皆為 ε、內電阻也為 r，則電流計 A1、A2 的讀數比值為何？（附圖見原試卷）",
+        "options":  {
+                        "A":  "n²",
+                        "B":  "n",
+                        "C":  "1",
+                        "D":  "1/n"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "全並聯 I1 = ε/(r + r/n) = nε/((n+1)r)；全串聯 I2 = nε/(r + nr) = nε/((n+1)r)，兩者完全相等，比值為 1。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-02",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  2,
+        "prediction_tier":  "S",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關電位、電位差與電動勢的敘述，下列何者正確？",
+        "options":  {
+                        "A":  "電位、電位差與電動勢的國際標準單位均為伏特",
+                        "B":  "電場中某點的電位為各電荷所產生電位的向量和",
+                        "C":  "電動勢僅可由電磁感應產生，故稱感應電動勢",
+                        "D":  "在電路學中會以接地端的電位為零，所以接地端一定要設在無窮遠處"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "電位、電位差與電動勢的 SI 單位皆為伏特（V）；電位是純量（代數和），接地端為人為參考點。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-03",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  3,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "某靜電場的電力線分布如圖所示，將一負電荷 q (q\u003c0) 由 A 點緩慢移動到 B 點，下列敘述何者正確？（附圖見原試卷）",
+        "options":  {
+                        "A":  "A 點的電場強度較 B 點大",
+                        "B":  "A 點的電位比 B 點高",
+                        "C":  "負電荷 q 在 A 點的電位能比 B 點大",
+                        "D":  "負電荷 q 由 A 點緩慢移動到 B 點，電位能下降"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "沿電力線箭頭方向電位降低，圖中電力線由 A 指向 B，故 A 點電位高於 B 點。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-04",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  4,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "三個點電荷 +Q、-2Q、+3Q 排在同一直線上，相鄰兩電荷距離 d，如圖所示。將中間的電荷 -2Q 緩慢移至無窮遠處，需作功若干？（附圖見原試卷）",
+        "options":  {
+                        "A":  "8kQ²/d",
+                        "B":  "-8kQ²/d",
+                        "C":  "6kQ²/d",
+                        "D":  "-6kQ²/d"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "中間電荷受兩側吸引電位能 U = k(Q)(-2Q)/d + k(3Q)(-2Q)/d = -8kQ²/d，移至無窮遠（U=0）需作功 +8kQ²/d。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-05",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  5,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "三個點電荷位於邊長為 r 的正三角形頂點，其帶電量分別為 2Q、Q 與 Q，如圖所示。庫侖常數設為 k，則三角形重心處有一個點電荷 q 所受的靜電力量值為何？（附圖見原試卷）",
+        "options":  {
+                        "A":  "kQq/r²",
+                        "B":  "3kQq/r²",
+                        "C":  "kQq/(3r²)",
+                        "D":  "4kQq/r²"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "三頂點各拆出 Q 彼此抵消，淨效應等同頂點多出 1 個 Q；重心至頂點距 R = r/√3，F = kQq/R² = 3kQq/r²。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-06",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  6,
+        "prediction_tier":  "S",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "僅考慮兩點電荷之間的靜電作用力，若兩點電荷的電量乘積固定，今改變兩個點電荷之間的距離，變成原先距離的一半，則兩點電荷之間的靜電作用力量值會變成原先的多少倍？",
+        "options":  {
+                        "A":  "1",
+                        "B":  "2",
+                        "C":  "3",
+                        "D":  "4"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "由庫侖定律 F ∝ 1/r²，距離減半時靜電力變為原來的 4 倍。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-07",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  7,
+        "prediction_tier":  "S",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "家用電器的三腳插頭，圖形上方的一對插頭孔，為一長一短，如圖所示。如此設計之主要原因為何？（附圖見原試卷）",
+        "options":  {
+                        "A":  "插頭插入插座時，電器外殼會先接地",
+                        "B":  "便於辨識火線和中性線",
+                        "C":  "延長插頭使用壽命",
+                        "D":  "使插頭較有設計感"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "家用插座一長（寬，中性線 N）一短（窄，火線 L）之極性化設計，主要便於辨識火線與中性線以確保用電安全。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-08",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  8,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "質子（質量 m，電量 q）以垂直電力線入射於帶電平行金屬板中，若不計重力，質子恰好離開電場區域時，其偏向位移為 d（指偏移原來入射方向的距離）。若 α 粒子（質量 4m，電量 2q）以相同的速率垂直電力線入射於同一帶電平行金屬板中，則其偏向位移為何？（附圖見原試卷）",
+        "options":  {
+                        "A":  "2d",
+                        "B":  "d",
+                        "C":  "d/2",
+                        "D":  "d/4"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "等速入射飛行時間相同，偏向位移 d = (1/2)(qE/m)t² ∝ q/m，α 粒子荷質比 (2q)/(4m) 為質子一半，故位移為 d/2。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-09",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  9,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "馬達線圈的電阻為 0.4 Ω，當外加 220 V 電壓時，流過馬達的電流為 50 A，則馬達每分鐘所消耗的能量最接近下列何者？",
+        "options":  {
+                        "A":  "2×10^5 J",
+                        "B":  "3×10^5 J",
+                        "C":  "6×10^5 J",
+                        "D":  "9×10^5 J"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "總消耗電能 E = V·I·t = 220 × 50 × 60 = 6.6×10^5 J，最接近 6×10^5 J。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-10",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  10,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "如圖所示的電路圖，三個電阻的電阻值均為 R，則 ab 間總電阻為何？（附圖見原試卷）",
+        "options":  {
+                        "A":  "0",
+                        "B":  "R/3",
+                        "C":  "R",
+                        "D":  "3R"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "由等電位節點分析可知三個電阻 R 彼此為並聯連接，故總電阻為 R/3。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-11",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  11,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "電鰻體內具有放電單元構成的放電組織，這些放電單元以串聯和並聯形成等效電路，可產生高電壓以輸出電流。若電鰻體內放電組織的電路可模擬為 N 列線路並聯，且每一列線路由 N 個放電單元串聯而成。若每一個放電單元的內電阻為 r，則此電鰻體內放電組織的等效電阻為 r 的多少倍？",
+        "options":  {
+                        "A":  "N²",
+                        "B":  "N",
+                        "C":  "1",
+                        "D":  "1/N"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "每列串聯電阻為 Nr，N 列並聯後等效電阻為 (Nr)/N = r，即為 r 的 1 倍。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-12",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  12,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "兩平行板電容器 C1、C2 組成串聯電路，如圖所示，P、Q、R、S 為四塊電極板。若 C1、C2 兩電容值不相等，下列敘述何者正確？（附圖見原試卷）",
+        "options":  {
+                        "A":  "電極板帶電量 QP = -QQ = QR = -QS",
+                        "B":  "電極板的電位 VP \u003c VQ \u003c VR \u003c VS",
+                        "C":  "電壓 VPQ = VRS",
+                        "D":  "兩電容 C1、C2 所帶電能相等"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "串聯電容器所帶電量相等，相鄰極板電量大小相等、正負相反，故 QP = -QQ = QR = -QS。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-13",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  13,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關螺管線圈的電感值及感應電動勢，下列敘述何者正確？",
+        "options":  {
+                        "A":  "改變螺管線圈匝數為原匝數 2 倍，電感值將會增加 2 倍",
+                        "B":  "若將螺管線圈長度增為原長 2 倍，電感值將會增 4 倍",
+                        "C":  "若將螺管線通以 2 倍的電流密度，電感值將會增加 2 倍",
+                        "D":  "若通過螺管線的電流隨時間的變化率增加，螺管感應電動勢絕對值將會增加"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "感應電動勢 |ε| = L|dI/dt|，電流變化率增加則感應電動勢絕對值增加（電感 L = μ0 N²A/l 與電流無關）。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-14",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  14,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "如圖所示，電阻器為 24 Ω、電容器為 50 μF、電感器為 100 mH 以及一個 100 V、50 Hz 的交流電源，所形成的 RLC 電路。此電路的抗阻值為多少 Ω？（附圖見原試卷）",
+        "options":  {
+                        "A":  "10",
+                        "B":  "20",
+                        "C":  "40",
+                        "D":  "60"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "XL = 2π(50)(0.1) ≈ 31.4 Ω，XC = 1/(2π·50·50×10^-6) ≈ 63.7 Ω，Z = √(24² + (31.4-63.7)²) ≈ √(576+1043) ≈ 40 Ω。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-15",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  15,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "兩粗細均勻圓柱形電阻器由相同材料製作而成，其截面半徑比為 1：2、長度比為 2：1，並聯於同一電池兩端，則流經兩電阻器的電流比為何？",
+        "options":  {
+                        "A":  "1：2",
+                        "B":  "1：4",
+                        "C":  "1：8",
+                        "D":  "8：1"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "電阻比 R1：R2 = (L1/L2)×(r2/r1)² = 2×4 = 8：1，並聯電壓相同時電流與電阻成反比，故 I1：I2 = 1：8。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-16",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  16,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "將大小不同的兩個電感連接，下列敘述何者正確？",
+        "options":  {
+                        "A":  "兩電感串聯時，等效電感值介於兩者之間",
+                        "B":  "兩電感串聯時，等效電感值大於任一電感",
+                        "C":  "兩電感並聯時，等效電感值介於兩者之間",
+                        "D":  "兩電感並聯時，等效電感值大於任一電感"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "無互感時電感串聯 L_eq = L1 + L2（大於任一電感），並聯等效電感則小於較小者。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-17",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  17,
+        "prediction_tier":  "S",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "一直流理想電壓源輸出固定電壓 V，以導線連接一電阻器形成迴路，使電壓源之輸出電流為 I，如圖所示，則電阻器的電阻值 R 與電流 I 關係圖為下列何者？（附圖見原試卷）",
+        "options":  {
+                        "A":  "過原點遞增直線（附圖見原試卷）",
+                        "B":  "遞增上凸曲線（附圖見原試卷）",
+                        "C":  "反比雙曲線（I 隨 R 增加而遞減）（附圖見原試卷）",
+                        "D":  "遞減直線（附圖見原試卷）"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "固定電壓 V 時由歐姆定律 I = V/R，電流 I 與電阻 R 成反比，關係圖為反比雙曲線。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-18",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  18,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "穩定電路系統中的部分電路，如圖所示，利用克希荷夫定律判斷電流 I 的大小為多少安培（A）？（附圖見原試卷）",
+        "options":  {
+                        "A":  "3",
+                        "B":  "4",
+                        "C":  "5",
+                        "D":  "8"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "依克希荷夫節點電流定律（流入總電流等於流出總電流），計算得 I = 8 A。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-19",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  19,
+        "prediction_tier":  "S",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "使用一顆 1.5 V 的乾電池裝在手電筒作為電源，使用一段時間後，當無法使手電筒發亮時，將此電池取出並裝在電子鐘內使用，可正常工作好一段時間。下列敘述何者可說明此現象？",
+        "options":  {
+                        "A":  "即使各電器有相同的最佳運作電壓範圍，但電子鐘在較小電流時可工作，手電筒需在較大電流時才能工作",
+                        "B":  "電池的電動勢不隨不同的負載而改變，但輸出電流會隨負載不同而改變；使用於手電筒時的電流較小，使用於電子鐘的電流較大",
+                        "C":  "電池的電動勢會隨不同電器的負載而改變；使用於手電筒時的電動勢較小，使用於電子鐘時的電動勢較大",
+                        "D":  "電池在手電筒中容易接觸不良或短路，電子鐘較無此問題，故可以使用較長時間"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "舊電池內電阻變大，供給大電流負載（手電筒）時端電壓驟降，但電子鐘只需極小電流故仍能正常工作。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-20",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  20,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "有一截面積為 50.0 cm² 的螺管線圈，線圈中的磁通量為 9.0×10^-4 weber，則其磁場為多少 tesla？",
+        "options":  {
+                        "A":  "0.18",
+                        "B":  "1.2",
+                        "C":  "1.8",
+                        "D":  "2.4"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "截面積 A = 50.0×10^-4 m²，磁場 B = Φ/A = (9.0×10^-4)/(50.0×10^-4) = 0.18 T。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-21",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  21,
+        "prediction_tier":  "S",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者不是多質子酸？",
+        "options":  {
+                        "A":  "H2CO3",
+                        "B":  "H2SO4",
+                        "C":  "H3PO4",
+                        "D":  "CH3COOH"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "醋酸（CH3COOH）僅羧基上 1 個氫可解離，屬單質子酸；H2CO3、H2SO4、H3PO4 皆為多質子酸。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-22",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  22,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者不屬於多醣類？",
+        "options":  {
+                        "A":  "肝醣",
+                        "B":  "纖維素",
+                        "C":  "澱粉",
+                        "D":  "果糖"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "果糖（C6H12O6）為單醣；肝醣、纖維素、澱粉皆為多醣類。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-23",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  23,
+        "prediction_tier":  "S",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "戰爭中禁止的磷彈，因為其熔點略高於室溫，將會造成皮膚嚴重灼傷，其使用的磷為何種？",
+        "options":  {
+                        "A":  "黑磷",
+                        "B":  "紅磷",
+                        "C":  "白磷",
+                        "D":  "白磷與黑磷混合"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "白磷（黃磷，P4）熔點約 44℃、燃點極低（約 30~34℃）易在空氣中自燃（第三類公共危險物品）。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-24",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  24,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "某氟里昂化學式為 C2HBrClF3，5.0 毫升的此化合物中的氟含量為何？（d = 1.871 g/mL，原子量 C = 12，Br = 80，Cl = 35.5，F = 19）",
+        "options":  {
+                        "A":  "0.071 莫耳",
+                        "B":  "0.142 莫耳",
+                        "C":  "9.355 g",
+                        "D":  "18.710 g"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "分子量 = 197.5，化合物質量 = 5.0×1.871 = 9.355 g（0.04737 mol），含 3 個 F 故氟為 3×0.04737 = 0.142 莫耳。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-25",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  25,
+        "prediction_tier":  "S",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "碳酸酐酶可以加速二氧化碳與水之間的反應來防止血液中過多的二氧化碳累積。在這裡碳酸酐酶在生物體中扮演那種角色？",
+        "options":  {
+                        "A":  "氧化劑",
+                        "B":  "還原劑",
+                        "C":  "催化劑",
+                        "D":  "脫水劑"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "酶（酵素）在生物體內降低反應活化能、加速生化反應，扮演「催化劑」角色。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-26",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  26,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者的水溶液為無色？",
+        "options":  {
+                        "A":  "鈉離子",
+                        "B":  "鐵離子",
+                        "C":  "亞鐵離子",
+                        "D":  "銅離子"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "Na+ 無色；Fe3+ 黃褐色、Fe2+ 淺綠色、Cu2+ 藍色。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-27",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  27,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "對於元素鋁（Al）、鎵（Ga）、氮（N）及磷（P），其電負度的大小順序為何？",
+        "options":  {
+                        "A":  "Al\u003cGa\u003cN\u003cP",
+                        "B":  "Ga\u003cP\u003cAl\u003cN",
+                        "C":  "Al\u003cGa\u003cP\u003cN",
+                        "D":  "Ga\u003cAl\u003cP\u003cN"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "依週期表一般趨勢（越往右上角電負度越大），非金屬 N \u003e P \u003e 金屬 Al \u003e Ga，考選部公告正解為 (D)。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-28",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  28,
+        "prediction_tier":  "S",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "物質的三相點的定義為何？",
+        "options":  {
+                        "A":  "固相蒸氣壓為 1 atm 時的點",
+                        "B":  "固相、液相及氣相均處於平衡狀態的點",
+                        "C":  "隨著溫度降低，氣相開始凝結成液相的點",
+                        "D":  "固相與液相密度相等的點"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "三相點（Triple point）是指單一物質的固相、液相、氣相三者共存並達成熱力學平衡的特定溫壓點。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-29",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  29,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關矽（Si）的導電度，下列敘述何者正確？",
+        "options":  {
+                        "A":  "隨著溫度升高而上升",
+                        "B":  "隨著溫度升高而下降",
+                        "C":  "不隨溫度的變化而改變",
+                        "D":  "摻雜碳可增加導電度"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "半導體（矽）隨溫度升高，更多電子受熱激發跨越能隙進入傳導帶，故導電度上升（與金屬相反）。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-30",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  30,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "BASIC_ARITHMETIC",
+        "stem":  "等重量的 Ne（原子量 20）和 Ar（原子量 40）組成氣體混合物，其總壓力共為 300 torr。Ar 氣體的分壓為何？",
+        "options":  {
+                        "A":  "75 torr",
+                        "B":  "100 torr",
+                        "C":  "150 torr",
+                        "D":  "200 torr"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "等重時莫耳數比 n(Ne)：n(Ar) = (1/20)：(1/40) = 2：1，故 Ar 分壓 = 300 × 1/3 = 100 torr。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-31",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  31,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者不是理想氣體的性質？",
+        "options":  {
+                        "A":  "分子間無交互作用力",
+                        "B":  "在定溫下，分子速率為定值",
+                        "C":  "定量氣體在定溫下，壓力與體積的關係成反比",
+                        "D":  "定量氣體在壓力固定下，體積與溫度的關係成正比"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "定溫下氣體分子的「平均動能」為定值，但各分子速率呈現馬克士威-波茲曼分布而非單一定值。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-32",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  32,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "鈣離子分別與碳酸根及磷酸根所生成產物的化學式為何？",
+        "options":  {
+                        "A":  "CaCO3、Ca3(PO4)2",
+                        "B":  "Ca(CO3)2、Ca2(PO4)3",
+                        "C":  "Ca2CO3、Ca3PO4",
+                        "D":  "Ca2(CO3)3、CaPO4"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "Ca2+ 配 CO3^2- 為 CaCO3；配 PO4^3- 須電中性（3×2 = 2×3）為 Ca3(PO4)2。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-33",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  33,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有一容器由半透膜（只允許溶劑通過，溶質不可以通過）隔開，半透膜兩邊分別加入海水和純水（如圖）。達平衡時，下列敘述何者正確？（附圖見原試卷）",
+        "options":  {
+                        "A":  "海水這一邊水量會增加，這種現象稱作逆滲透",
+                        "B":  "純水這一邊水量會增加，這種現象稱作逆滲透",
+                        "C":  "海水這一邊水量會增加，這種現象稱作滲透",
+                        "D":  "純水這一邊水量會增加，這種現象稱作滲透"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "溶劑（純水）會自發由低濃度（純水）穿過半透膜流向高濃度（海水），使海水側液面上升，稱為「滲透」。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-34",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  34,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "HEAVY_CALC",
+        "stem":  "100 mL 的 NaOH 溶液以 3 M 的 HCl 溶液滴定至中和，此時溶液蒸乾後可以得到 3 g 的白色固體，原來的 NaOH 濃度最接近下列何者？（各元素原子量為：H = 1、O = 16、Na = 23、Cl = 35.5）",
+        "options":  {
+                        "A":  "1.0 M",
+                        "B":  "0.75 M",
+                        "C":  "0.50 M",
+                        "D":  "0.25 M"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "白色固體為 NaCl（MW = 58.5），3 g 約 0.0513 mol，等於 NaOH 莫耳數，故濃度 = 0.0513/0.1 L ≈ 0.50 M。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-35",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  35,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "有關共價網狀固體，下列敘述何者錯誤？",
+        "options":  {
+                        "A":  "不一定是絕緣體",
+                        "B":  "鑽石與石英皆為此類固體",
+                        "C":  "常以元素符號或原子最簡整數比來表示其組成",
+                        "D":  "在水中具有良好的溶解度"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "共價網狀固體（如鑽石、石墨、石英 SiO2）共價鍵極強，幾乎「不溶於水」；其中石墨可導電故不一定為絕緣體。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-36",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  36,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列四種鹽類何者水溶液之 pH \u003e 7？",
+        "options":  {
+                        "A":  "NaCl",
+                        "B":  "NH4Cl",
+                        "C":  "NaCH3CO2",
+                        "D":  "NH4NO3"
+                    },
+        "official_original_answer":  "C",
+        "current_valid_answer":  "C",
+        "card_explanation":  {
+                                 "one_liner":  "醋酸鈉（NaCH3CO2）為強鹼（NaOH）弱酸（CH3COOH）鹽，水解呈鹼性（pH \u003e 7）。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-37",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  37,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "某一未知元素具有延性、展性及熱傳導性，最有可能是下列何種元素？",
+        "options":  {
+                        "A":  "鈷",
+                        "B":  "硼",
+                        "C":  "硫",
+                        "D":  "矽"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "延性、展性與高熱傳導性為金屬特徵，選項中僅鈷（Co）為金屬（硼、矽為類金屬，硫為非金屬）。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-38",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  38,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "錯合物五羰鐵的化學式為 Fe(CO)5，其鐵金屬中心的氧化態為何？",
+        "options":  {
+                        "A":  "0",
+                        "B":  "+2",
+                        "C":  "+3",
+                        "D":  "+5"
+                    },
+        "official_original_answer":  "A",
+        "current_valid_answer":  "A",
+        "card_explanation":  {
+                                 "one_liner":  "配位基 CO 為電中性分子（氧化數 0），整個錯合物亦為電中性，故中心 Fe 氧化態為 0。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-39",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  39,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列何者不會有順反異構物？",
+        "options":  {
+                        "A":  "2-己烯",
+                        "B":  "1,2-二甲苯",
+                        "C":  "1,2-二甲基環丙烷",
+                        "D":  "3-己烯"
+                    },
+        "official_original_answer":  "B",
+        "current_valid_answer":  "B",
+        "card_explanation":  {
+                                 "one_liner":  "1,2-二甲苯為平面共軛芳香苯環（鄰二甲苯），兩甲基共平面且結構單一，不具順反異構物。"
+                             }
+    },
+    {
+        "q_id":  "PC-115-40",
+        "subject":  "普通物理學概要與普通化學概要",
+        "exam_year":  115,
+        "q_num":  40,
+        "prediction_tier":  "A",
+        "legal_status":  "VALID",
+        "calc_level":  "CONCEPT_ZERO_FORMULA",
+        "stem":  "下列化合物的 pKa 值，由大至小排列何者正確？",
+        "options":  {
+                        "A":  "乙醇 \u003e 乙炔 \u003e 苯酚 \u003e 乙酸",
+                        "B":  "乙炔 \u003e 乙酸 \u003e 乙醇 \u003e 苯酚",
+                        "C":  "苯酚 \u003e 乙酸 \u003e 乙醇 \u003e 乙炔",
+                        "D":  "乙炔 \u003e 乙醇 \u003e 苯酚 \u003e 乙酸"
+                    },
+        "official_original_answer":  "D",
+        "current_valid_answer":  "D",
+        "card_explanation":  {
+                                 "one_liner":  "酸性越弱 pKa 越大：乙炔（~25）\u003e 乙醇（~16）\u003e 苯酚（~10）\u003e 乙酸（~4.76）。"
+                             }
+    }
+]

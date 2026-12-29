@@ -1,0 +1,175 @@
+import { LAWS_MASTER } from "../data/laws.js";
+import { escapeHtml } from "../core/utils.js";
+import { renderQuestionCardHtml } from "./questionCard.js";
+
+function formatCloakText(raw, cloakOn, revealedMap, cardKey) {
+  let tokenIdx = 0;
+  return escapeHtml(raw).replace(/\{\{(.+?)\}\}/g, (_, word) => {
+    const key = `${cardKey}-${tokenIdx++}`;
+    if (!cloakOn) return `<span class="cloak-token cloak-off">${word}</span>`;
+    const isRev = Boolean(revealedMap[key]);
+    return `<span class="cloak-token ${isRev ? "cloak-revealed" : "cloak-hidden"}" data-action="toggle-cloak-token" data-token="${key}">${word}</span>`;
+  });
+}
+
+export function renderCoach(container, ctx) {
+  const { state, runtime, allChapters } = ctx;
+  const cv = runtime.coach;
+
+  if (cv.mode === "list") {
+    container.innerHTML = `
+      <div class="card card-navy col-sm fade-in">
+        <div style="font-size:12px;font-weight:900;" class="text-yellow">🎓 消防特考陪跑教室 (SOP 2.2)</div>
+        <div style="font-size:16px;font-weight:900;">先開重點遮蔽背圖卡 ➔ 讀完立即快考</div>
+        <div style="font-size:11.5px;color:#CBD5E1;line-height:1.5;">
+          每張圖卡的閱讀紀錄、挖空揭曉進度與測驗成績皆即時自動備份，隨時中斷都能原地接續！
+        </div>
+      </div>
+
+      <div class="col">
+        ${allChapters.map((ch) => {
+          const p = state.coachProgress[ch.id] || { views: 0, cardsRead: [], bestScore: 0, bestTotal: 5, stars: 0 };
+          const readCount = (p.cardsRead || []).length;
+          const totalCount = ch.cards.length;
+          const readPct = Math.round((readCount / Math.max(1, totalCount)) * 100);
+          const stars = "⭐".repeat(p.stars || 0) + "☆".repeat(3 - (p.stars || 0));
+          return `
+            <button type="button" class="card card-press col-sm" style="width:100%;text-align:left;" data-action="open-coach-ch" data-chid="${ch.id}">
+              <div class="row-between">
+                <div class="row min-w-0">
+                  <div style="width:46px;height:46px;border-radius:15px;background:var(--fire-mist);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">${ch.icon}</div>
+                  <div class="min-w-0">
+                    <div class="row" style="gap:5px;">
+                      <span class="pill pill-red">${escapeHtml(ch.num)}</span>
+                      <span style="font-size:10.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" class="text-muted">${escapeHtml(ch.lawBadge)}</span>
+                    </div>
+                    <div style="font-size:14px;font-weight:900;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(ch.title)}</div>
+                    <div style="font-size:11px;font-weight:700;margin-top:2px;" class="text-muted">
+                      ${stars} • 已讀 ${readCount}/${totalCount} 卡 • 最高 ${p.bestScore}/${p.bestTotal}
+                    </div>
+                  </div>
+                </div>
+                <span class="text-red shrink-0" style="font-size:18px;font-weight:900;">➔</span>
+              </div>
+              <div class="bar-track" style="height:6px;margin-top:4px;">
+                <div class="bar-fill" style="width:${readPct}%;background:${readPct === 100 ? "var(--fire-green)" : "var(--fire-navy)"};"></div>
+              </div>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    `;
+    return;
+  }
+
+  const ch = allChapters.find((c) => c.id === cv.chId);
+  if (!ch) {
+    cv.mode = "list";
+    renderCoach(container, ctx);
+    return;
+  }
+
+  if (cv.mode === "study") {
+    const safeIdx = Math.max(0, Math.min(ch.cards.length - 1, cv.cardIdx || 0));
+    const card = ch.cards[safeIdx];
+    const law = card.lawId ? LAWS_MASTER[card.lawId] : null;
+    const p = state.coachProgress[ch.id] || { cardsRead: [] };
+    const readSet = new Set(p.cardsRead || []);
+
+    container.innerHTML = `
+      <div class="row-between">
+        <button type="button" class="btn btn-sm btn-white" data-action="coach-back-list">← 回章節列表</button>
+        <div style="font-size:12px;font-weight:900;">${escapeHtml(ch.num)} (${safeIdx + 1}/${ch.cards.length})</div>
+      </div>
+
+      <!-- 圖卡閱讀進度點 -->
+      <div class="row" style="gap:6px;">
+        ${ch.cards.map((_, i) => `
+          <button type="button" class="flex-1" style="height:8px;border-radius:999px;background:${i === safeIdx ? "var(--fire-red)" : readSet.has(i) ? "var(--fire-green)" : "#CBD5E1"};" data-action="coach-set-card" data-idx="${i}" aria-label="第 ${i + 1} 張圖卡"></button>
+        `).join("")}
+      </div>
+
+      <!-- 重點遮蔽控制列 -->
+      <div class="card card-navy row-between" style="padding:10px 12px;border-width:1.5px;">
+        <button type="button" class="btn btn-sm ${cv.cloakOn ? "btn-yellow" : "btn-glass"}" data-action="coach-toggle-cloak">
+          ${cv.cloakOn ? "👁️ 重點遮蔽：開啟中" : "👁️ 開啟重點遮蔽"}
+        </button>
+        ${cv.cloakOn ? `
+          <div class="row" style="gap:5px;">
+            <button type="button" class="btn btn-xs btn-glass" data-action="coach-reveal-all" data-val="1">全部偷看</button>
+            <button type="button" class="btn btn-xs btn-red" data-action="coach-reveal-all" data-val="0">全部重蓋</button>
+          </div>
+        ` : `<span style="font-size:10.5px;color:#CBD5E1;font-weight:700;">點黑條可單獨揭曉</span>`}
+      </div>
+
+      <!-- 重點圖卡主體 -->
+      <div class="card col-lg fade-in" style="border:2px solid var(--fire-navy);">
+        <div class="row">
+          <span style="width:42px;height:42px;border-radius:14px;background:#FEF2F2;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">${card.icon}</span>
+          <div>
+            <div style="font-size:11px;font-weight:900;" class="text-red">${escapeHtml(ch.subject)} • ${escapeHtml(ch.title)}</div>
+            <div style="font-size:16px;font-weight:900;margin-top:2px;">${escapeHtml(card.title)}</div>
+          </div>
+        </div>
+
+        <div class="card card-amber" style="padding:10px 12px;font-size:12.5px;font-weight:900;line-height:1.55;">
+          🗣️ 口訣：${escapeHtml(card.rhyme)}
+        </div>
+
+        <div class="col">
+          ${card.points.map((pt, pi) => `
+            <div style="padding:11px 12px;border-radius:14px;background:var(--fire-mist);font-size:12.5px;line-height:1.7;font-weight:600;">
+              <span class="text-red" style="font-weight:900;margin-right:4px;">▸</span>${formatCloakText(pt, cv.cloakOn, cv.revealed, `c${safeIdx}p${pi}`)}
+            </div>
+          `).join("")}
+        </div>
+
+        ${law ? `
+          <details class="law-details">
+            <summary>📜 檢視核實母法原文：${escapeHtml(law.lawName)} ${escapeHtml(law.articleNo)} (${escapeHtml(law.amendedLabel)})</summary>
+            <div class="law-details-body">${escapeHtml(law.fullText)}</div>
+          </details>
+        ` : ""}
+      </div>
+
+      <div class="grid-2">
+        <button type="button" class="btn btn-white" data-action="coach-set-card" data-idx="${Math.max(0, safeIdx - 1)}" ${safeIdx === 0 ? "disabled" : ""}>◀ 上一張圖卡</button>
+        ${safeIdx + 1 < ch.cards.length
+          ? `<button type="button" class="btn btn-navy" data-action="coach-set-card" data-idx="${safeIdx + 1}">下一張圖卡 ▶</button>`
+          : `<button type="button" class="btn btn-red" data-action="coach-start-quiz" data-count="5">⚡ 讀完了！快考 5 題</button>`}
+      </div>
+      <button type="button" class="btn btn-yellow btn-full" data-action="coach-start-quiz" data-count="5">⚡ 直接進入本課 5 題精華快考</button>
+    `;
+    return;
+  }
+
+  // Quiz mode inside Coach
+  if (cv.quizFinished) {
+    const pct = Math.round((cv.quizScore / Math.max(1, cv.quizQs.length)) * 100);
+    container.innerHTML = `
+      <div class="card card-navy col-lg fade-in" style="text-align:center;padding:24px 16px;">
+        <div style="font-size:12px;font-weight:900;" class="text-yellow">⚡ ${escapeHtml(ch.num)} 快考驗收結果</div>
+        <div style="font-size:48px;font-weight:900;color:${pct >= 80 ? "var(--fire-green)" : pct >= 60 ? "var(--fire-yellow)" : "var(--fire-red)"};">
+          ${cv.quizScore} / ${cv.quizQs.length}
+        </div>
+        <div style="font-size:14px;font-weight:900;">
+          ${pct >= 80 ? "🏆 完熟達標！已自動點亮進度藍圖並即時存檔！" : "🔥 錯題已收進滅火庫，再翻一次遮蔽圖卡就穩了！"}
+        </div>
+        <div class="grid-2" style="padding-top:8px;">
+          <button type="button" class="btn btn-glass" data-action="coach-return-cards">🔄 重讀本課圖卡</button>
+          <button type="button" class="btn btn-yellow" data-action="coach-back-list">📚 回章節列表</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const q = cv.quizQs[cv.quizIdx];
+  container.innerHTML = `
+    <div class="row-between">
+      <button type="button" class="btn btn-sm btn-white" data-action="coach-return-cards">← 回圖卡</button>
+      <span style="font-size:12px;font-weight:900;">⚡ ${escapeHtml(ch.num)} 快考第 ${cv.quizIdx + 1} / ${cv.quizQs.length} 題</span>
+    </div>
+    ${renderQuestionCardHtml(q, cv.quizSelected, "coach-pick", "coach-next", "coach", cv.aiStyle, state.pocketCards)}
+  `;
+}

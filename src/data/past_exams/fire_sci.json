@@ -1,0 +1,2655 @@
+[
+  {
+    "q_id": "FS-111-01",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 1,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "可燃性氣體在同一狀態下，下列熱源何者可造成最低之發火溫度？",
+    "options": {
+      "A": "全面加熱",
+      "B": "高溫固體",
+      "C": "加熱電阻線",
+      "D": "高溫氣體"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "全面加熱受熱均勻、熱散失最小，所需之發火溫度最低；加熱電阻線等局部點熱源發火溫度最高。"
+    }
+  },
+  {
+    "q_id": "FS-111-02",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 2,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "從管線洩漏之可燃性氣體，立即與周圍空氣混合而燃燒之現象為：",
+    "options": {
+      "A": "擴散燃燒",
+      "B": "混合燃燒",
+      "C": "蒸發燃燒",
+      "D": "分解燃燒"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "氣體自管線噴出邊與空氣擴散混合邊燃燒屬擴散燃燒；若事先均勻混合於空間再點燃則為預混（混合）燃燒。"
+    }
+  },
+  {
+    "q_id": "FS-111-03",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 3,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "地板上鋪設兩片材質不同但厚度、面積、密度、比熱以及點燃溫度均相同的厚木板，火災時同時接受高溫煙層的輻射熱而先後點燃，假設兩片木板完全吸收輻射熱，而且地板與木板接觸面無熱損失，則先被點燃的木板：",
+    "options": {
+      "A": "熱傳導率較大",
+      "B": "熱傳導率較小",
+      "C": "含碳量較大",
+      "D": "含碳量較小"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "厚木板點燃時間與熱慣性 kρc 成正比，熱傳導率 k 較小者表面熱量不易往內部傳導，表面升溫快而先點燃。"
+    }
+  },
+  {
+    "q_id": "FS-111-04",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 4,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "HEAVY_CALC",
+    "stem": "有一居室內設有小型會議室，該居室與內部小型會議室皆為單一出口，分別為 2 平方公尺及 4 平方公尺的開口，二者開口前後串聯，其等效流動面積為多少平方公尺？（已知：√2=1.414；√3=1.732；√5=2.236；√6=2.449）",
+    "options": {
+      "A": "0.93",
+      "B": "1.79",
+      "C": "2.38",
+      "D": "3.15"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "串聯開口公式 1/Ae² = 1/A₁² + 1/A₂² = 1/4 + 1/16 = 5/16，得 Ae = 4/√5 = 4/2.236 ≈ 1.79 m²。"
+    }
+  },
+  {
+    "q_id": "FS-111-05",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 5,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "因為大樓設有空調而使其溫度較外界為低，此時建築物垂直通道會造成一股往下之氣流，此現象為：",
+    "options": {
+      "A": "自然對流",
+      "B": "強制對流",
+      "C": "正煙囪效應",
+      "D": "逆煙囪效應"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "室內溫度低於室外溫度時，冷空氣密度較大而沿垂直通道下沉，稱為逆煙囪效應。"
+    }
+  },
+  {
+    "q_id": "FS-111-06",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 6,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "對於不同形態物質之靜電條件，下列敘述何者錯誤？",
+    "options": {
+      "A": "滾輪與皮帶、粉體與其輸送之導管等為固體摩擦帶電之情形",
+      "B": "液體與管路或過濾裝置等固體表面流動摩擦為液體摩擦帶電之情形",
+      "C": "氣體含有管路金屬氧化物等不純物，與管壁流動摩擦為氣體摩擦帶電之情形",
+      "D": "氣體導管為絕緣者，不易蓄積電荷"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "導管為絕緣材質時，電荷無法藉由接地導走，反而「容易」蓄積靜電荷。"
+    }
+  },
+  {
+    "q_id": "FS-111-07",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 7,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何者不是影響粉塵爆炸的因素？",
+    "options": {
+      "A": "化學組成",
+      "B": "粒徑大小",
+      "C": "最大發火能量",
+      "D": "爆炸界限"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "影響粉塵爆炸的關鍵參數為「最小發火能量（MIE）」，而非最大發火能量。"
+    }
+  },
+  {
+    "q_id": "FS-111-08",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 8,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "環氧乙烷是容易產生分解爆炸的物質，下列何者不屬分解反應的主要產物？",
+    "options": {
+      "A": "甲烷",
+      "B": "乙烯",
+      "C": "乙烷",
+      "D": "氫氣"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "amendment_note": "考選部更正答案：第8題答B或C者均給分。",
+    "card_explanation": {
+      "one_liner": "環氧乙烷分解反應主要產物包含 CO、CH₄、H₂ 等（考選部更正答案：答 B 或 C 者均給分）。",
+      "option_lights": {
+        "A": "🔴 甲烷（CH₄）為分解主要產物。",
+        "B": "🟢 考選部更正答案：答 B 或 C 者均給分。",
+        "C": "🟢 原公告正解（更正後答 B 或 C 均給分）。",
+        "D": "🔴 氫氣（H₂）為分解主要產物。"
+      }
+    }
+  },
+  {
+    "q_id": "FS-111-09",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 9,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何種因素，為粉狀固體較塊狀固體容易燃燒的原因？",
+    "options": {
+      "A": "粉狀固體之空氣供給較不足",
+      "B": "粉狀固體之燃燒熱增大",
+      "C": "粉狀固體之熱傳導較低",
+      "D": "塊狀固體因局部氧化所產生的熱容易蓄積"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "粉狀固體比表面積大、與空氣接觸良好，且顆粒間含空氣致熱傳導較低，熱量容易蓄積而易燃。"
+    }
+  },
+  {
+    "q_id": "FS-111-10",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 10,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "HEAVY_CALC",
+    "stem": "隔牆厚度為 0.2m、面積 10 m²、牆體兩邊溫度分別為 20°C 及 520°C、熱傳導係數為 1.0 W/（m·K），通過此隔牆的熱通量為多少？",
+    "options": {
+      "A": "0.1 KW/m²",
+      "B": "0.625 KW/m²",
+      "C": "1.25 KW/m²",
+      "D": "2.5 KW/m²"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "熱通量 q'' = k·ΔT / L = 1.0 × (520 - 20) / 0.2 = 2500 W/m² = 2.5 kW/m²（面積 10 m² 為多餘干擾條件）。"
+    }
+  },
+  {
+    "q_id": "FS-111-11",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 11,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何者為第二石油類之物質？",
+    "options": {
+      "A": "汽油",
+      "B": "煤油",
+      "C": "鍋爐油",
+      "D": "活塞油"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "第一石油類為汽油（閃火點＜21℃）；第二石油類為煤油、柴油（21℃≤閃火點＜70℃）；鍋爐油屬第三石油類；活塞油屬第四石油類。"
+    }
+  },
+  {
+    "q_id": "FS-111-12",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 12,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "關於熱對流之敘述，下列何者錯誤？",
+    "options": {
+      "A": "通風口的面積越大，熱對流之速度越快",
+      "B": "使用鼓風機協助氣體流動屬於自然對流",
+      "C": "火場溫度越高，熱對流之速度越快",
+      "D": "建築物火災中之煙囪效應為熱對流所引起"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "使用鼓風機、排煙機等機械外力推動流體流動屬於「強制對流」，非自然對流。"
+    }
+  },
+  {
+    "q_id": "FS-111-13",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 13,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何種顏色之物體，具有最好之輻射熱吸收能力？",
+    "options": {
+      "A": "金色",
+      "B": "銀色",
+      "C": "黑色",
+      "D": "白色"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "黑色物體最接近理想黑體（輻射率 ε ≈ 1），對輻射熱的吸收與放射能力均最佳。"
+    }
+  },
+  {
+    "q_id": "FS-111-14",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 14,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "惰性氣體滅火藥劑及鹵化物滅火藥劑，各自滅火原理分別是針對燃燒四要素中那一種？",
+    "options": {
+      "A": "惰性氣體滅火藥劑主要抑制連鎖反應、鹵化物滅火藥劑主要降低助燃物濃度",
+      "B": "惰性氣體滅火藥劑主要降低助燃物濃度、鹵化物滅火藥劑主要降低可燃物發熱量",
+      "C": "惰性氣體滅火藥劑主要降低助燃物濃度、鹵化物滅火藥劑主要抑制連鎖反應",
+      "D": "惰性氣體滅火藥劑主要抑制連鎖反應、鹵化物滅火藥劑主要降低起火源溫度"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "惰性氣體（如 N₂、CO₂、IG541）以窒息法降低氧氣濃度；鹵化物以抑制法捕捉自由基中斷連鎖反應。"
+    }
+  },
+  {
+    "q_id": "FS-111-15",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 15,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "氫氣、甲烷、丁烷的最小發火壓力，分別為甲、乙、丙（mmHg），下列何者正確？",
+    "options": {
+      "A": "甲>乙>丙",
+      "B": "乙>丙>甲",
+      "C": "丙>甲>乙",
+      "D": "丙>乙>甲"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "最小發火壓力約為：丁烷（約 80 mmHg）＞甲烷（約 55 mmHg）＞氫氣（約 15 mmHg），故丙＞乙＞甲。"
+    }
+  },
+  {
+    "q_id": "FS-111-16",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 16,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "電氣火花使混合氣體發火，需有足夠能量，此稱為「最小發火能量」，其單位為何？",
+    "options": {
+      "A": "帕斯卡（Pa）",
+      "B": "焦耳（J）",
+      "C": "溫度（℃）",
+      "D": "瓦特（W）"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "最小發火能量（MIE）屬能量物理量，國際單位為焦耳（J，實務常用毫焦耳 mJ）。"
+    }
+  },
+  {
+    "q_id": "FS-111-17",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 17,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "建築物發生火災時，天花板向地面放射出大量輻射熱，致使地面可燃物燃燒，此種加速火災燃燒現象稱為：",
+    "options": {
+      "A": "輻射能損失效果",
+      "B": "輻射能回饋效果",
+      "C": "對流能損失效果",
+      "D": "對流能回饋效果"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "天花板與上層熱煙層向下反射/放射輻射熱，加速室內可燃物熱分解與燃燒，稱為輻射能回饋效果。"
+    }
+  },
+  {
+    "q_id": "FS-111-18",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 18,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列燃燒要素中，何者與自由基之變化有關？",
+    "options": {
+      "A": "可燃物",
+      "B": "助燃物",
+      "C": "熱能",
+      "D": "連鎖反應"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "有焰燃燒透過 H·、OH·、O· 等活性自由基不斷繁衍維持，即燃燒四面體中之「連鎖反應」。"
+    }
+  },
+  {
+    "q_id": "FS-111-19",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 19,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "某大樓於外部無風時，內部煙囪效應之中性帶位於 5 樓；當面臨強勁的北風吹襲時，下列敘述何者正確？",
+    "options": {
+      "A": "北面樓層的中性帶下降",
+      "B": "南面 5 樓的內部氣壓較外部高",
+      "C": "南面樓層的排氣效率下降",
+      "D": "北面 4 樓的氣流方向受到逆轉"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "北風吹襲時，北面迎風外壓升高（中性帶上升）；南面背風外壓降低（負壓），故南面 5 樓內部氣壓高於外部，排氣效率上升。"
+    }
+  },
+  {
+    "q_id": "FS-111-20",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 20,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關電器保護裝置，下列敘述何者正確？",
+    "options": {
+      "A": "若負載為電動機，其斷路器的電流不應大於導線安培容量的 2 倍以上",
+      "B": "進屋線之過電流保護裝置，不得設於接戶開關之負載側",
+      "C": "緊急電源插座之專用迴路，不得設置漏電斷路器",
+      "D": "裝置熔絲為目前最可靠的漏電保護方法"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "緊急電源插座為供消防救災專用，避免火災積水跳脫斷電，其專用迴路不得設置漏電斷路器。"
+    }
+  },
+  {
+    "q_id": "FS-111-21",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 21,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "建築物發生閃燃（Flashover）現象，下列敘述何者錯誤？",
+    "options": {
+      "A": "延遲建築物火災到達閃燃階段，為最重要的避難對策",
+      "B": "發生閃燃現象時，居室內的人生存機會低",
+      "C": "同種類等面積之裝潢材料中，壁面影響閃燃時間（F.O.T.）最大",
+      "D": "閃燃現象通常發生在建築物火災的成長期"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "同種類等面積之裝潢材料中，對閃燃時間（F.O.T.）影響最大的是「天花板」，其次為壁面，地板最小。"
+    }
+  },
+  {
+    "q_id": "FS-111-22",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 22,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關自然發火之物質，下列敘述何者正確？",
+    "options": {
+      "A": "硝化棉為分解熱蓄積而發火之物質，在缺氧環境下，不會燃燒",
+      "B": "油渣、塗料為氧化熱蓄積而發火之物質",
+      "C": "活性碳為發酵熱蓄積而發火之物質",
+      "D": "乾草堆為吸著熱蓄積而發火之物質"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "油渣、不飽和植物油塗料屬氧化熱蓄積發火；硝化棉含氧缺氧仍可自燃；活性碳為吸著熱；乾草堆為發酵熱。"
+    }
+  },
+  {
+    "q_id": "FS-111-23",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 23,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關沸騰液體膨脹蒸氣爆炸（BLEVE）之事故現象，下列敘述何者錯誤？",
+    "options": {
+      "A": "專指沸騰狀態之液化瓦斯，氣化膨脹而爆炸之現象",
+      "B": "為儲槽內平衡狀態之氣相與液相失控，液相迅速蒸發成氣相形成衝擊蒸氣之情形",
+      "C": "火球是可燃性物質 BLEVE 之事故現象",
+      "D": "BLEVE 事故之特色為破片飛散"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "BLEVE 不限於液化瓦斯，任何密閉儲槽內溫度高於常壓沸點之液體（甚至過熱水）在容器破裂時皆可發生。"
+    }
+  },
+  {
+    "q_id": "FS-111-24",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 24,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "鍋爐因為受腐蝕或發生溝狀侵蝕，導致鍋爐破裂，鍋爐內壓力急速回復為大氣壓力，導致爐內之水激烈氣化，使鍋爐裂縫繼續擴大，其噴出水蒸氣之推進作用使鍋爐體飛向空中。此類爆炸應歸類為：",
+    "options": {
+      "A": "分解爆炸",
+      "B": "機械爆炸",
+      "C": "蒸氣爆炸",
+      "D": "粉塵爆炸"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "高壓鍋爐破裂失壓導致過熱水瞬間劇烈沸騰氣化膨脹，屬於物理性之「蒸氣爆炸」。"
+    }
+  },
+  {
+    "q_id": "FS-111-25",
+    "subject": "火災學概要",
+    "exam_year": 111,
+    "q_num": 25,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "一般可燃性氣體，在高壓下之爆炸範圍大多與壓力成正向關係，下列何種氣體例外？",
+    "options": {
+      "A": "C3H8",
+      "B": "C2H4",
+      "C": "CH4",
+      "D": "CO"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "一氧化碳（CO）與空氣混合氣體在高壓下，其爆炸範圍反而隨壓力升高而縮小，屬經典例外考點。"
+    }
+  },
+  {
+    "q_id": "FS-112-01",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 1,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何者之熱傳導係數最小？",
+    "options": {
+      "A": "銅",
+      "B": "鐵",
+      "C": "水",
+      "D": "二氧化碳"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "熱傳導係數大小一般為：金屬固體（銅＞鐵）＞液體（水）＞氣體（二氧化碳）。"
+    }
+  },
+  {
+    "q_id": "FS-112-02",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 2,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "居室空間中引發全面性燃燒，下列何者為最主要的熱傳原因？",
+    "options": {
+      "A": "自然對流",
+      "B": "強制對流",
+      "C": "熱輻射",
+      "D": "熱傳導"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "高溫煙層向下發出強烈「熱輻射」（達約 20 kW/m²），是引發閃燃與全面性燃燒之最主要熱傳機制。"
+    }
+  },
+  {
+    "q_id": "FS-112-03",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 3,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何種氣體，非為 INERGEN（IG541）滅火藥劑的主要成分？",
+    "options": {
+      "A": "氮",
+      "B": "氬",
+      "C": "二氧化碳",
+      "D": "氟"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "IG541（INERGEN）成分為氮氣（N₂）52%、氬氣（Ar）40%、二氧化碳（CO₂）8%，不含氟氣。"
+    }
+  },
+  {
+    "q_id": "FS-112-04",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 4,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "在密閉空間注入不燃性氣體，使空間氧氣之濃度降低，進而使燃燒無法持續而熄滅，此種滅火方法為：",
+    "options": {
+      "A": "移除法",
+      "B": "冷卻法",
+      "C": "窒息法",
+      "D": "抑制法"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "以不燃性氣體稀釋或遮斷氧氣供應，使氧氣濃度降至燃燒所需界限以下，稱為窒息滅火法。"
+    }
+  },
+  {
+    "q_id": "FS-112-05",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 5,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "HEAVY_CALC",
+    "stem": "當 100 克的碳完全燃燒時，理論上需要大約多少立方公尺的空氣？",
+    "options": {
+      "A": "0.9",
+      "B": "1.9",
+      "C": "2.9",
+      "D": "3.9"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "C + O₂ → CO₂，100g 碳約 8.33 mol，需氧氣 8.33×22.4 ≈ 186.7 L，除以空氣含氧率 0.21 約得 889 L ≈ 0.9 m³。"
+    }
+  },
+  {
+    "q_id": "FS-112-06",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 6,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "植物油中，一般碘價數大者，油脂越容易氧化，起火之危險也越大。相同環境條件下，下列何者最易氧化發熱起火？",
+    "options": {
+      "A": "亞麻仁油",
+      "B": "樟腦油",
+      "C": "葵花油",
+      "D": "花生油"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "乾性油（碘價＞130）最易氧化自然發火，其中亞麻仁油碘價約 170～200，居四者之冠。"
+    }
+  },
+  {
+    "q_id": "FS-112-07",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 7,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "與水接觸能放出易燃性氣體的物質稱為：",
+    "options": {
+      "A": "親水性物質",
+      "B": "禁水性物質",
+      "C": "水溶性物質",
+      "D": "自熱物質"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "遇水劇烈反應並放出易燃氣體（如氫氣、乙炔、磷化氫）且伴隨發熱者，稱為禁水性物質。"
+    }
+  },
+  {
+    "q_id": "FS-112-08",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 8,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "大樓起火後因產生煙氣溫度較外界為高，此時可能會造成大樓內部一股向上的氣流，此現象稱為：",
+    "options": {
+      "A": "拉穿效應",
+      "B": "複燃現象",
+      "C": "閃燃現象",
+      "D": "煙囪效應"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "建築物內部溫度高於外界時，因內外空氣密度差形成沿垂直通道向上流動之浮力氣流，稱為煙囪效應。"
+    }
+  },
+  {
+    "q_id": "FS-112-09",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 9,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "可燃性固體之微粒子浮游於空氣中，遇到火焰或放電火花而產生爆炸之現象稱為：",
+    "options": {
+      "A": "高壓氣體爆炸",
+      "B": "粉塵爆炸",
+      "C": "蒸氣爆炸",
+      "D": "分解爆炸"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "可燃性微粉浮游於空氣中達爆炸濃度並遇點火源急速燃燒爆炸，稱為粉塵爆炸。"
+    }
+  },
+  {
+    "q_id": "FS-112-10",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 10,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關熱傳導，下列敘述何者錯誤？",
+    "options": {
+      "A": "熱傳導為熱流在固體內部傳遞的過程",
+      "B": "熱傳導對於固體表面火勢之蔓延具有影響",
+      "C": "兩個不同溫度之物體相互接觸時，熱由低溫物體流向高溫物體",
+      "D": "傳導物體的截面積越大，傳導的熱量越多"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依熱力學第二定律與傅立葉定律，熱量自然由「高溫」物體流向「低溫」物體。"
+    }
+  },
+  {
+    "q_id": "FS-112-11",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 11,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "熱透過流動介質，將熱量由一處傳到另一處的現象稱為：",
+    "options": {
+      "A": "熱輻射",
+      "B": "熱傳導",
+      "C": "熱對流",
+      "D": "熱變化"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "藉助氣體或液體等流體介質之流動搬運熱量，稱為熱對流。"
+    }
+  },
+  {
+    "q_id": "FS-112-12",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 12,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "BASIC_ARITHMETIC",
+    "stem": "甲、乙輻射體的溫度分別為 1000K、250K，甲輻射體之輻射熱為乙之幾倍？",
+    "options": {
+      "A": "4 倍",
+      "B": "16 倍",
+      "C": "64 倍",
+      "D": "256 倍"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依史蒂芬-波茲曼定律 E ∝ T⁴，(1000/250)⁴ = 4⁴ = 256 倍。"
+    }
+  },
+  {
+    "q_id": "FS-112-13",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 13,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "若把空氣中的氮氣換成氦氣，其對於甲烷的燃燒性質有何明顯影響？",
+    "options": {
+      "A": "發火溫度降低",
+      "B": "燃燒上限升高",
+      "C": "燃燒範圍擴大",
+      "D": "最小發火能量升高"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "氦氣（He）之熱傳導度遠大於氮氣（N₂），點火熱量散失極快，導致甲烷之最小發火能量明顯升高。"
+    }
+  },
+  {
+    "q_id": "FS-112-14",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 14,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "可燃物如獲充分之氧氣供應，其可燃成分燃燒殆盡，稱為何種燃燒型態？",
+    "options": {
+      "A": "定常燃燒",
+      "B": "完全燃燒",
+      "C": "蒸發燃燒",
+      "D": "均一系燃燒"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "氧氣供應充足且可燃成分完全氧化生成 CO₂、H₂O 等最終產物者，稱為完全燃燒。"
+    }
+  },
+  {
+    "q_id": "FS-112-15",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 15,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "木造屋火災非完全燃燒時的產物，下列敘述何者錯誤？",
+    "options": {
+      "A": "會產生 CO",
+      "B": "會產生水氣",
+      "C": "燃燒過程中會產生可燃性中間產物",
+      "D": "不產生 CO2"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "非完全燃燒除生成 CO、碳粒與中間產物外，仍會同時產生 CO₂ 與水氣，並非完全不產生 CO₂。"
+    }
+  },
+  {
+    "q_id": "FS-112-16",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 16,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "引火源種類中，下列何者不是微火源？",
+    "options": {
+      "A": "線香",
+      "B": "火柴燃燒",
+      "C": "熔接火花",
+      "D": "香煙"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "火柴燃燒屬「明火（裸火）」；線香、香煙（無焰）及熔接火花屬微火源。"
+    }
+  },
+  {
+    "q_id": "FS-112-17",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 17,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "定溫式探測器於火災發生時作動，熱主要是以何種方式傳遞？",
+    "options": {
+      "A": "傳導熱",
+      "B": "對流熱",
+      "C": "輻射熱",
+      "D": "蒸發熱"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "火災上升熱氣流（天花板噴射流）流經探測器感熱元件，主要透過「熱對流」傳遞熱量使其作動。"
+    }
+  },
+  {
+    "q_id": "FS-112-18",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 18,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "空氣在某一溫度下，實際所含水蒸氣量與飽和蒸氣量之比，稱為：",
+    "options": {
+      "A": "有效濕度",
+      "B": "絕對濕度",
+      "C": "實效濕度",
+      "D": "相對濕度"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "相對濕度 =（該溫度下實際水蒸氣量／該溫度下飽和水蒸氣量）× 100%。"
+    }
+  },
+  {
+    "q_id": "FS-112-19",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 19,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "對於半斷線處，下列敘述何者錯誤？",
+    "options": {
+      "A": "截面積增加",
+      "B": "電阻值增加",
+      "C": "易產生過熱",
+      "D": "易產生電氣火花"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "電線半斷線時導體有效截面積「減少」，依 R = ρL/A 電阻增加，通電時易局部過熱並產生火花。"
+    }
+  },
+  {
+    "q_id": "FS-112-20",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 20,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關液體之帶電，下列敘述何者正確？",
+    "options": {
+      "A": "燈油、汽油、酒精等可燃性液體均容易產生液體帶電",
+      "B": "液體與管路、油槽壁或過濾固體表面流動摩擦所發生",
+      "C": "液體靜止中，不會因氣泡上昇或沉澱而發生靜電",
+      "D": "液體不會因流動與其他液體表面發生摩擦而發生靜電"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "液體在管路、油槽或過濾網流動摩擦易帶電；酒精屬極性液體導電率較高不易蓄電；氣泡上升或沉澱亦會生靜電。"
+    }
+  },
+  {
+    "q_id": "FS-112-21",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 21,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "爆炸性物質含下列何種成分愈多，敏感性愈高？",
+    "options": {
+      "A": "碳基（CO）",
+      "B": "硝基（NO2）",
+      "C": "氨基（NH2）",
+      "D": "硫基（SO2）"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "硝基（-NO₂）屬高能爆炸基團，分子內含硝基愈多（如 TNT、硝化甘油），其爆炸威力與敏感性愈高。"
+    }
+  },
+  {
+    "q_id": "FS-112-22",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 22,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關建築火災 t² 理論，快速火災成長係指多少秒內達到約 1MW？",
+    "options": {
+      "A": "75 秒",
+      "B": "100 秒",
+      "C": "150 秒",
+      "D": "300 秒"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "t² 火災達 1MW 標準時間：極快速 75 秒、快速 150 秒、中速 300 秒、慢速 600 秒。"
+    }
+  },
+  {
+    "q_id": "FS-112-23",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 23,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "液體變化為氣體之物理現象中，若變化速度至為急速時，因能量於極短時間內釋出，即形成爆炸稱為：",
+    "options": {
+      "A": "粉塵爆炸",
+      "B": "分解爆炸",
+      "C": "炸藥爆炸",
+      "D": "蒸氣爆炸"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "液體因相變化急速氣化、體積驟增而在極短時間釋放大量能量，即稱為蒸氣爆炸。"
+    }
+  },
+  {
+    "q_id": "FS-112-24",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 24,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "盛裝液體的儲槽受熱突然破裂，導致液體迅速氣化、膨脹所引起之爆炸稱為：",
+    "options": {
+      "A": "粉塵爆炸",
+      "B": "分解爆炸",
+      "C": "沸騰液體膨脹蒸氣爆炸",
+      "D": "水蒸氣爆炸"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "加壓液體儲槽受外部火災加熱破裂失壓，液體瞬間沸騰氣化膨脹，即沸騰液體膨脹蒸氣爆炸（BLEVE）。"
+    }
+  },
+  {
+    "q_id": "FS-112-25",
+    "subject": "火災學概要",
+    "exam_year": 112,
+    "q_num": 25,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關爆炸的破壞效果，下列敘述何者錯誤？",
+    "options": {
+      "A": "衝擊波（爆風）對物體造成的破壞效果為單方向由爆心向外",
+      "B": "對爆源附近物體造成的直接破壞效果由爆轟波的壓力決定",
+      "C": "衝擊波（爆風）可對遠距離物體造成破壞效果",
+      "D": "低壓狀態之瓦斯爆炸，破片效果（最初的破片效果）較小"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "衝擊波（爆風）先產生向外的正壓階段，隨後產生向爆心回吸的負壓階段，屬雙方向往復破壞。"
+    }
+  },
+  {
+    "q_id": "FS-113-01",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 1,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "木材熱分解釋出可燃性氣體引火燃燒，一般常稱木材「危險溫度」約為多少度？",
+    "options": {
+      "A": "490℃",
+      "B": "260℃",
+      "C": "350℃",
+      "D": "150℃"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "木材受熱達約 260℃ 時大量釋出可燃性氣體，遇點火源即引燃，稱為木材之「危險溫度」（發火點約 490℃）。"
+    }
+  },
+  {
+    "q_id": "FS-113-02",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 2,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何者為定溫式探測器之感熱元件與流動熱氣間，主要的熱交換型態？",
+    "options": {
+      "A": "熱傳導",
+      "B": "熱輻射",
+      "C": "熱裂解",
+      "D": "熱對流"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "流動熱氣流與固體感熱元件表面間之主要熱交換機制為「熱對流」（112年同考點重現）。"
+    }
+  },
+  {
+    "q_id": "FS-113-03",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 3,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關黑體、灰體及輻射率，下列敘述何者錯誤？",
+    "options": {
+      "A": "黑體輻射率為 1",
+      "B": "灰體輻射率大於 1",
+      "C": "輻射率是物質吸收與輻射能量能力的指標",
+      "D": "黑體為可以完全吸收輻射能的物體"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "黑體輻射率 ε = 1，實際物體（灰體）輻射率恆介於 0 與 1 之間（0＜ε＜1），不可能大於 1。"
+    }
+  },
+  {
+    "q_id": "FS-113-04",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 4,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "由滅火原理推論，下列那一種滅火藥劑的滅火設計濃度最低？",
+    "options": {
+      "A": "CO2",
+      "B": "N2",
+      "C": "He",
+      "D": "CF3Br"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "海龍 1301（CF₃Br）以化學抑制法中斷連鎖反應，滅火濃度僅約 5% 左右，遠低於 CO₂、N₂、He 等窒息型氣體（約 30% 以上）。"
+    }
+  },
+  {
+    "q_id": "FS-113-05",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 5,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "若把空氣中的氧氣濃度逐漸提升，對於甲烷的燃燒性質有何影響？",
+    "options": {
+      "A": "燃燒下限降低",
+      "B": "燃燒上限降低",
+      "C": "燃燒範圍擴大",
+      "D": "最小發火能量升高"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "氧氣濃度提升時，燃燒下限變化微小，但燃燒上限大幅提高，整體燃燒範圍擴大，且最小發火能量降低。"
+    }
+  },
+  {
+    "q_id": "FS-113-06",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 6,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "木材之燃燒不屬於下列何種燃燒形式？",
+    "options": {
+      "A": "蒸發燃燒",
+      "B": "擴散燃燒",
+      "C": "發熱燃燒",
+      "D": "分解燃燒"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "木材受熱係先發生熱分解再燃燒，屬「分解燃燒」；蒸發燃燒係指汽油、硫磺、萘、蠟等直接汽化燃燒。"
+    }
+  },
+  {
+    "q_id": "FS-113-07",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 7,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "滅火藥劑分氣體、液體及固體等種類，搭配運用方法，下列敘述何者錯誤？",
+    "options": {
+      "A": "對固體表面燃燒者，應直接注入表面或有著火危險之部分",
+      "B": "有抑制燃燒作用之藥劑，應噴射於火焰端部",
+      "C": "泡沫噴射時，應避免油面飛濺",
+      "D": "有時併用二種或三種滅火藥劑時，更能發揮效果"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "具抑制作用之滅火藥劑（如乾粉、鹵化物）應噴射於「火焰基部（根部）」，才能有效捕捉自由基切斷燃燒。"
+    }
+  },
+  {
+    "q_id": "FS-113-08",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 8,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "瓦斯洩漏於整個房間後被點燃，屬於下列何種燃燒型態？",
+    "options": {
+      "A": "擴散燃燒",
+      "B": "混合燃燒",
+      "C": "無焰燃燒",
+      "D": "表面燃燒"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "可燃性氣體已事先與室內空氣均勻混合達燃燒範圍後再點燃，稱為混合燃燒（預混燃燒），常引發氣爆。"
+    }
+  },
+  {
+    "q_id": "FS-113-09",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 9,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "當火災發生時，燃燒物上方會形成一股倒圓錐形向上流動的氣流，此現象稱為：",
+    "options": {
+      "A": "火羽流",
+      "B": "金原現象",
+      "C": "輻射能回饋效應",
+      "D": "天花板噴射流"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "火源上方因熱浮力上升並捲入周圍冷空氣，形成上寬下窄的倒圓錐形氣柱，稱為火羽流（Fire Plume）。"
+    }
+  },
+  {
+    "q_id": "FS-113-10",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 10,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "長照機構寢室之被褥起火，初期悶燒現象，下列敘述何者錯誤？",
+    "options": {
+      "A": "屬於完全燃燒",
+      "B": "燃燒時會產生一氧化碳和煙霧",
+      "C": "初期為無焰燃燒",
+      "D": "隨著燃燒速率增加會變成有焰燃燒"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "悶燒（燻燒）屬缺氧、低溫之「不完全燃燒」，會產生大量有毒 CO 與濃煙，初期無火焰。"
+    }
+  },
+  {
+    "q_id": "FS-113-11",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 11,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何者不是起火的原因？",
+    "options": {
+      "A": "受到斷熱壓縮之氣體",
+      "B": "設置漏電斷路器之插座",
+      "C": "未熄滅之煙蒂",
+      "D": "高溫固體"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "漏電斷路器為保護用電安全、防止感電與漏電火災之保護裝置，並非起火原因。"
+    }
+  },
+  {
+    "q_id": "FS-113-12",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 12,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "一般居室內的可燃傢俱起火後，火災釋熱率與時間的關聯性為何？",
+    "options": {
+      "A": "與時間一次方成正比",
+      "B": "與時間二次方成正比",
+      "C": "與時間一次方成反比",
+      "D": "與時間二次方成反比"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依 t² 火災成長模型 Q = αt²，成長期火災釋熱率與時間二次方成正比。"
+    }
+  },
+  {
+    "q_id": "FS-113-13",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 13,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "建築物火災時，其溫度會隨著火災不同階段而異，下列敘述何者正確？",
+    "options": {
+      "A": "初期溫度比成長期較高",
+      "B": "最盛期溫度可達 800℃以上",
+      "C": "衰退期溫度比最盛期高",
+      "D": "初期溫度高於 600℃以上"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "建築物火災溫度以最盛期最高，一般可達 800～1000℃ 以上；初期溫度最低，閃燃約發生於 500～600℃。"
+    }
+  },
+  {
+    "q_id": "FS-113-14",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 14,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "BASIC_ARITHMETIC",
+    "stem": "火場之消光係數為 1 m⁻¹，反光物體之能見度為多少公尺？",
+    "options": {
+      "A": "3",
+      "B": "6",
+      "C": "9",
+      "D": "12"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "能見度公式 S = C / K，反光物體常數 C = 3（自發光物體 C = 8），故 S = 3 / 1 = 3 公尺。"
+    }
+  },
+  {
+    "q_id": "FS-113-15",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 15,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "BASIC_ARITHMETIC",
+    "stem": "某一加壓空間在同側牆面上有 3 個開口並聯，面積分別為 1.0、2.0 與 3.0 m²，則其氣流等效流動面積為多少 m²？",
+    "options": {
+      "A": "0.8",
+      "B": "3.0",
+      "C": "6.0",
+      "D": "8.0"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "並聯開口之等效流動面積直接相加：Ae = A₁ + A₂ + A₃ = 1.0 + 2.0 + 3.0 = 6.0 m²。"
+    }
+  },
+  {
+    "q_id": "FS-113-16",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 16,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "帶電物體為較平滑之金屬導體，而導體與平滑之接地體間隔甚小時，突然發生放電，此種靜電放電稱為：",
+    "options": {
+      "A": "電暈放電",
+      "B": "火花放電",
+      "C": "條狀放電",
+      "D": "沿面放電"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "平滑帶電導體與平滑接地導體間隙甚小時發生之瞬間強烈放電為「火花放電」，引火危險性最高。"
+    }
+  },
+  {
+    "q_id": "FS-113-17",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 17,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "易燃性液體之特性，下列敘述何者正確？",
+    "options": {
+      "A": "閃火點與液體揮發性無關",
+      "B": "屬有機化合物，不易與氧反應",
+      "C": "著火所需能量較小",
+      "D": "受熱後體積膨脹性較小"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "易燃性液體揮發性高、閃火點低、易與氧反應、受熱體積膨脹性大，且著火所需最小發火能量極小。"
+    }
+  },
+  {
+    "q_id": "FS-113-18",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 18,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關高樓避難逃生設計的原則，下列敘述何者錯誤？",
+    "options": {
+      "A": "避難通道宜直宜短，但路直比路短更重要",
+      "B": "逃生方式應迅速確實，步行為次要的選擇",
+      "C": "逃生設施應以固定式為主，移動式為輔",
+      "D": "逃生路徑設計宜遵循二方向避難的原則"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "高樓火災避難應以「步行（經由安全梯）」為最首要且最可靠之逃生方式，而非次要選擇。"
+    }
+  },
+  {
+    "q_id": "FS-113-19",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 19,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何者非氣體發生燃燒爆炸所需具備的條件？",
+    "options": {
+      "A": "氣體處於高壓下",
+      "B": "氣體處於燃燒範圍內",
+      "C": "氣體具可燃性",
+      "D": "環境具備最小發火能量以上的熱源"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "常壓下之可燃性氣體只要與空氣混合於燃燒範圍內並遇足量點火源即可爆炸，無須處於高壓下。"
+    }
+  },
+  {
+    "q_id": "FS-113-20",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 20,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何者非屬爆炸性粉塵？",
+    "options": {
+      "A": "砂糖",
+      "B": "乾燥酵母",
+      "C": "硅藻土",
+      "D": "染料中間成品"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "硅藻土主要成分為二氧化矽（SiO₂），屬不燃性無機礦物粉體，非爆炸性粉塵。"
+    }
+  },
+  {
+    "q_id": "FS-113-21",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 21,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關燃燒所引起之爆炸，下列敘述何者錯誤？",
+    "options": {
+      "A": "是極為快速的燃燒反應",
+      "B": "爆炸時，將機械能轉變為熱能",
+      "C": "會發生壓力的釋放",
+      "D": "會伴隨激烈光與爆音"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "燃燒爆炸是將化學能轉變為熱能與膨脹功（機械能），而非將機械能轉變為熱能。"
+    }
+  },
+  {
+    "q_id": "FS-113-22",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 22,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "乙炔為消防救災安全需留意之可燃性氣體，下列敘述何者錯誤？",
+    "options": {
+      "A": "乙炔的分解反應式為吸熱反應",
+      "B": "處理高壓乙炔時，為防止其分解爆炸，通常均以其他氣體稀釋",
+      "C": "稀釋高壓乙炔之氣體，分子熱愈大者，防止分解爆炸效果愈大",
+      "D": "乙炔鋼瓶內置浸泡丙酮之多孔質，使乙炔溶於其中，可防止分解爆炸"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "乙炔（C₂H₂）本身是「吸熱化合物」（生成時吸熱），故其分解反應會釋放大量熱量，屬「放熱反應」。"
+    }
+  },
+  {
+    "q_id": "FS-113-23",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 23,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "硫磺、碳粉及過氯酸鉀為一般火藥中常見的成分，有關此等火藥之敘述，下列何者錯誤？",
+    "options": {
+      "A": "為預混型態的固態燃料",
+      "B": "碳粉作為燃料用",
+      "C": "過氯酸鉀作為氧化劑",
+      "D": "須有充分氧氣才能起燃爆炸"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "火藥本身已內含氧化劑（如過氯酸鉀、硝酸鉀），無須外界空氣中之氧氣即可劇烈起燃爆炸。"
+    }
+  },
+  {
+    "q_id": "FS-113-24",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 24,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關影響粉塵爆炸的因素，下列敘述何者錯誤？",
+    "options": {
+      "A": "粉塵之最小發火能量，通常與壓力、溫度成反比",
+      "B": "粉塵粒子最小發火能量與粉塵粒徑成正比",
+      "C": "粉塵粒子含水量愈大愈活潑，愈容易爆炸",
+      "D": "粉塵粒子之表面積與質量比愈大，愈容易爆炸"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "粉塵含水量愈大，易凝集且水氣化吸熱，反而「愈不易」發生粉塵爆炸。"
+    }
+  },
+  {
+    "q_id": "FS-113-25",
+    "subject": "火災學概要",
+    "exam_year": 113,
+    "q_num": 25,
+    "prediction_tier": "B",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "爆炸時火焰面之傳播非常快速，火焰面與其前方進行之壓縮波所生之衝擊波融合，形成一個速度達音速的波，此爆炸現象稱為：",
+    "options": {
+      "A": "閃燃",
+      "B": "爆燃",
+      "C": "爆轟",
+      "D": "音爆"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "火焰面與衝擊波融合並以超音速（1000～3500 m/s）傳播之現象稱為「爆轟（Detonation）」；低於音速者為爆燃。"
+    }
+  },
+  {
+    "q_id": "FS-114-01",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 1,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何種物質的熱傳導係數最大？",
+    "options": {
+      "A": "銅",
+      "B": "不鏽鋼",
+      "C": "混凝土",
+      "D": "空氣"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "銅之熱傳導係數高達約 380～400 W/(m·K)，遠高於不鏽鋼（約 15）、混凝土（約 1.4）與空氣（約 0.026）。"
+    }
+  },
+  {
+    "q_id": "FS-114-02",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 2,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "火災時驅動氣流向上流動為下列何種熱傳遞現象？",
+    "options": {
+      "A": "熱傳導",
+      "B": "熱對流",
+      "C": "熱輻射",
+      "D": "熱貫流"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "火災中受熱氣體膨脹密度變小而產生浮力向上流動，屬於自然「熱對流」現象。"
+    }
+  },
+  {
+    "q_id": "FS-114-03",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 3,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "輻射熱因輻射物體與受輻射物體之輻射角而有影響，受輻射物體所承受之熱量最高時，輻射角為幾度？（輻射物體之輻射面與受輻射物體面平行時，輻射角為 0°）",
+    "options": {
+      "A": "0°",
+      "B": "30°",
+      "C": "45°",
+      "D": "60°"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "受輻射熱量與 cosθ 成正比，兩面平行（θ = 0°）時 cos0° = 1，承受之輻射熱量最高。"
+    }
+  },
+  {
+    "q_id": "FS-114-04",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 4,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何者不是燃燒的要素？",
+    "options": {
+      "A": "光線",
+      "B": "氧氣",
+      "C": "燃料",
+      "D": "熱能"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "燃燒三要素為燃料（可燃物）、氧氣（助燃物）、熱能（點火源），四要素加上連鎖反應；光線是燃燒結果非要素。"
+    }
+  },
+  {
+    "q_id": "FS-114-05",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 5,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "BASIC_ARITHMETIC",
+    "stem": "甲烷的燃燒下限為 5.3%，其完全燃燒時的化學理論濃度為多少%？",
+    "options": {
+      "A": "10.6",
+      "B": "9.6",
+      "C": "0.96",
+      "D": "1.06"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依經驗公式 L ≈ 0.55 × Cst，得 Cst = 5.3% / 0.55 ≈ 9.64%（或依 CH₄ + 2O₂ 計算約 9.5%），最接近 9.6%。"
+    }
+  },
+  {
+    "q_id": "FS-114-06",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 6,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何者有產生自然發火的可能？",
+    "options": {
+      "A": "賽璐璐",
+      "B": "蚊香",
+      "C": "蠟燭",
+      "D": "香菸"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "賽璐璐（硝酸纖維素製品）會隨時間緩慢分解放熱，熱量蓄積即可能發生自然發火。"
+    }
+  },
+  {
+    "q_id": "FS-114-07",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 7,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何者非屬室內耐燃裝修材料的特性？",
+    "options": {
+      "A": "在火災成長期可抑制火勢擴大",
+      "B": "耐燃材料依 CNS 之規定分為耐燃一級、二級、三級",
+      "C": "耐燃程度以耐燃三級為最佳",
+      "D": "耐燃材料特性為加熱時間內，總熱釋放率在標準值以下"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依 CNS 規定耐燃等級分為一、二、三級，耐燃性能以「耐燃一級（不燃材料）」最佳，三級最低。"
+    }
+  },
+  {
+    "q_id": "FS-114-08",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 8,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "當燃燒發生之熱與逸散之熱不能保持均衡之燃燒時，稱為下列何種燃燒形式？",
+    "options": {
+      "A": "非均一系燃燒",
+      "B": "非定常燃燒",
+      "C": "不完全燃燒",
+      "D": "擴散燃燒"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "發熱量與散熱量平衡者稱定常燃燒；不能保持均衡（擴大或衰退）者稱「非定常燃燒」。"
+    }
+  },
+  {
+    "q_id": "FS-114-09",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 9,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "氣體在一密閉無熱交換空間受到壓縮，因內能變化產生溫度增高，導致有起火燃燒之虞，此種現象稱為下列何者？",
+    "options": {
+      "A": "斷熱壓縮",
+      "B": "高溫壓縮",
+      "C": "冷凝壓縮",
+      "D": "等溫壓縮"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "密閉無熱量交換下急速壓縮氣體，外界作功轉為內能使氣體溫度驟升至發火點，稱為「斷熱壓縮（絕熱壓縮）」。"
+    }
+  },
+  {
+    "q_id": "FS-114-10",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 10,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "消防人員於火場中破門搶救時，可能遭遇的複燃（Backdraft），下列敘述何者錯誤？",
+    "options": {
+      "A": "破門前室內空間的可燃性煙氣，與氧氣的混合比例必須處於燃燒範圍內",
+      "B": "破門時所引入的氣流，以擴散燃燒型態引燃室內的可燃性煙氣",
+      "C": "破門前室內環境的助燃物，濃度不足",
+      "D": "破門前室內溫度已達空間中，可燃性煙氣的發火溫度"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "複燃破門前室內處於缺氧富燃狀態，可燃性煙氣濃度「高於燃燒上限」，直到破門引入氧氣才落入燃燒範圍引發爆燃。"
+    }
+  },
+  {
+    "q_id": "FS-114-11",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 11,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "閃燃（Flashover）現象發生前火災空間內部狀態之改變，不包括下列何者？",
+    "options": {
+      "A": "溫度急遽上升",
+      "B": "可燃性氣體與煙層厚度激增",
+      "C": "氧氣濃度上升",
+      "D": "中性帶下降"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "閃燃發生前因劇烈燃燒消耗大量氧氣，室內氧氣濃度應「急遽下降」，而非上升。"
+    }
+  },
+  {
+    "q_id": "FS-114-12",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 12,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "建築物外牆開口部的面積為 6 m²，下列何種開口型式對於防止火焰向上延燒最有效？",
+    "options": {
+      "A": "高=1.5 m，寬 =4 m",
+      "B": "高=2 m，寬 =3 m",
+      "C": "高=3 m，寬 =2 m",
+      "D": "高=4 m，寬 =1.5 m"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "相同開口面積下，「縱長型（高大於寬）」窗戶噴出火焰較遠離外牆壁面，最能防止火焰貼牆向上層延燒。"
+    }
+  },
+  {
+    "q_id": "FS-114-13",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 13,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關建築物正煙囪效應，下列敘述何者錯誤？",
+    "options": {
+      "A": "冬天大樓因室內溫度較室外溫度為高，會形成垂直通道氣流向上之正煙囪效應",
+      "B": "夏天氣溫愈高，高層建築物的正煙囪效應愈明顯",
+      "C": "如果火災發生在中性帶以下之樓層，一旦超過中性帶，則煙將隨氣流流出垂直通道，蔓延於建築物中",
+      "D": "如果火災發生在中性帶以上之樓層，則煙將由該樓層之開口直接流出"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "夏天開冷氣致室內溫度低於室外高溫，氣流會向下流動形成「逆煙囪效應」，而非正煙囪效應。"
+    }
+  },
+  {
+    "q_id": "FS-114-14",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 14,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "木材受電氣火花燒灼碳化，碳化部分因石墨化而具導電性，此種現象稱為下列何者？",
+    "options": {
+      "A": "沿面放電",
+      "B": "金原現象",
+      "C": "剝離帶電",
+      "D": "積污導電"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "木材因長期微電流漏電或電氣火花加熱碳化而漸具石墨導電性，最後發熱著火，稱為「金原現象」。"
+    }
+  },
+  {
+    "q_id": "FS-114-15",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 15,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關高層建築物火災之特性，下列敘述何者正確？",
+    "options": {
+      "A": "多為開放式建築，內部燃燒產生之熱，易擴散至外部",
+      "B": "距離地面較高，容易逃生",
+      "C": "搶救困難",
+      "D": "通風性佳，較容易進行完全燃燒"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "高層建築物氣密性高、逃生距離長、煙囪效應顯著且受雲梯車高度與水壓限制，故「搶救困難」。"
+    }
+  },
+  {
+    "q_id": "FS-114-16",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 16,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何種禁水性物質遇水可產生乙炔（C2H2）？",
+    "options": {
+      "A": "鈉金屬",
+      "B": "鉀金屬",
+      "C": "磷化鈣",
+      "D": "碳化鈣"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "碳化鈣（電石 CaC₂）遇水生成乙炔（C₂H₂）；鈉、鉀遇水產氫氣（H₂）；磷化鈣遇水產磷化氫（PH₃）。"
+    }
+  },
+  {
+    "q_id": "FS-114-17",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 17,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何者不是工廠鐵皮屋火災災害之特性？",
+    "options": {
+      "A": "建築物結構無法阻擋火勢延燒",
+      "B": "鐵皮屋火災較不易逃生與搶救",
+      "C": "場所內存放許多貨品及原料，燃燒時有大量可燃物助長火勢",
+      "D": "鐵皮屋為防火時效構造"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "一般工廠鐵皮屋屬無防火披覆之輕鋼架構造，不具防火時效，遇高溫（約 550℃）易軟化坍塌。"
+    }
+  },
+  {
+    "q_id": "FS-114-18",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 18,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關瓦斯室內爆炸之敘述，下列何者錯誤？",
+    "options": {
+      "A": "瓦斯的濃度分布會影響爆炸程度",
+      "B": "開口部的面積大小會影響爆炸程度",
+      "C": "空間大小不會影響爆炸威力",
+      "D": "必須先達到爆炸範圍以及有引火源，才會引起瓦斯室內爆炸"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "室內空間大小（容積）與瓦斯蓄積總量、拘束程度息息相關，會顯著影響爆炸威力。"
+    }
+  },
+  {
+    "q_id": "FS-114-19",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 19,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何種液體最容易燃燒？",
+    "options": {
+      "A": "潤滑油",
+      "B": "沙拉油",
+      "C": "柴油",
+      "D": "汽油"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "汽油閃火點最低（約 -43℃），常溫下即大量揮發可燃蒸氣，為四者中最容易燃燒之液體。"
+    }
+  },
+  {
+    "q_id": "FS-114-20",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 20,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關沸溢（Boilover）發生前之現象，下列敘述何者錯誤？",
+    "options": {
+      "A": "火焰突然顯著變高",
+      "B": "會發出「嘶、嘶」之急速聲響",
+      "C": "有油泡塊從油面飛散",
+      "D": "煙霧由淡變濃"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "沸溢發生前兆包含火焰突然變高變亮、發出嘶嘶或啪啪聲、油泡塊噴出，煙霧反而因劇烈燃燒而變淡（非由淡變濃）。"
+    }
+  },
+  {
+    "q_id": "FS-114-21",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 21,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關粉塵爆炸的最小發火能量，下列敘述何者錯誤？",
+    "options": {
+      "A": "大氣中水分越高，最小發火能量越高",
+      "B": "粉塵粒徑越大，最小發火能量越高",
+      "C": "粉塵濃度越高，最小發火能量越高",
+      "D": "粉塵爆炸的最小發火能量約為 10～100 mJ"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "粉塵濃度增加至最適爆炸濃度前，最小發火能量會「下降」（而非單調升高），呈 U 型曲線。"
+    }
+  },
+  {
+    "q_id": "FS-114-22",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 22,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關爆炸之特性，下列敘述何者錯誤？",
+    "options": {
+      "A": "高壓氣體容器破裂所引起的爆炸是物理性爆炸",
+      "B": "沸騰液體膨脹蒸氣爆炸（BLEVE）是物理及化學混合爆炸",
+      "C": "麵粉粉塵所引起的爆炸是物理性爆炸",
+      "D": "化學物質分解而引起爆炸是化學性爆炸"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "amendment_note": "考選部更正答案：第22題答B或C者均給分。",
+    "card_explanation": {
+      "one_liner": "麵粉粉塵爆炸屬化學性爆炸，而 BLEVE 本質屬物理性爆炸（考選部更正答案：答 B 或 C 者均給分）。",
+      "option_lights": {
+        "A": "🔴 敘述正確，容器破裂屬物理性爆炸。",
+        "B": "🟢 考選部更正答案：BLEVE 本質為物理性爆炸，答 B 或 C 者均給分。",
+        "C": "🟢 原公告正解：麵粉粉塵爆炸為化學性爆炸（更正後答 B 或 C 均給分）。",
+        "D": "🔴 敘述正確，化學分解爆炸屬化學性爆炸。"
+      }
+    }
+  },
+  {
+    "q_id": "FS-114-23",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 23,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "鑄造工廠內熔化的鐵落入地上積水灘，瞬間發生爆炸，此種現象稱為下列何者？",
+    "options": {
+      "A": "分解爆炸",
+      "B": "化學爆炸",
+      "C": "水蒸氣爆炸",
+      "D": "混合爆炸"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "高溫熔融金屬與水直接接觸，使水瞬間劇烈沸騰氣化膨脹約 1700 倍，稱為「水蒸氣爆炸」。"
+    }
+  },
+  {
+    "q_id": "FS-114-24",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 24,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關爆炸危險性評估參數，下列敘述何者正確？",
+    "options": {
+      "A": "爆炸範圍越大越危險",
+      "B": "爆炸下限值越高越危險",
+      "C": "最小著火能量越大越危險",
+      "D": "閃火點越高越危險"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "爆炸範圍越大、爆炸下限越低、最小著火能量越小、閃火點越低者，火災爆炸危險性越高。"
+    }
+  },
+  {
+    "q_id": "FS-114-25",
+    "subject": "火災學概要",
+    "exam_year": 114,
+    "q_num": 25,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "散布於空氣中之微粒子表面產生氧化反應，且發火源影響粒子表面加熱、分解、蒸發而產生可燃性氣體，並與周圍空氣形成爆炸性混合物，其引起之爆炸稱為：",
+    "options": {
+      "A": "蒸氣爆炸",
+      "B": "火藥爆炸",
+      "C": "分解爆炸",
+      "D": "粉塵爆炸"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "題幹描述微粒子受熱分解蒸發可燃氣體並與空氣混合爆炸之過程，即粉塵爆炸之反應機制。"
+    }
+  },
+  {
+    "q_id": "FS-115-01",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 1,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何者不是直接影響熱傳導之主要因素？",
+    "options": {
+      "A": "溫度差",
+      "B": "熱傳導係數",
+      "C": "截面積",
+      "D": "質量"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "由傅立葉熱傳導定律 Q = kA(ΔT/Δx)，直接影響因素為熱傳導係數 k、截面積 A、溫度差 ΔT 與厚度 Δx，不含質量。"
+    }
+  },
+  {
+    "q_id": "FS-115-02",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 2,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "在可燃性物質氣體、液體、固體三者之中，下列敘述何者錯誤？",
+    "options": {
+      "A": "氣體熱傳導度最大，液體次之，固體最小",
+      "B": "氣體易燃燒，固體較難燃燒",
+      "C": "相同固體，粉狀比塊狀易燃燒",
+      "D": "固體熱傳導度較氣體為快"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "熱傳導度大小順序應為「固體最大、液體次之、氣體最小」，(A) 敘述完全相反。"
+    }
+  },
+  {
+    "q_id": "FS-115-03",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 3,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "在火災中，材質為金屬的物件升溫速度通常比木材快，係由下列何種原因導致？",
+    "options": {
+      "A": "金屬的比熱大",
+      "B": "金屬的密度低",
+      "C": "金屬的熱傳導係數高",
+      "D": "金屬的熔點低"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "金屬熱傳導係數遠高於木材（且比熱較小），故受熱時熱能迅速傳導至整體而快速升溫。"
+    }
+  },
+  {
+    "q_id": "FS-115-04",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 4,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關熱對流之現象，下列敘述何者正確？",
+    "options": {
+      "A": "熱對流是透過流體介質進行熱量傳遞",
+      "B": "強制對流是由於流體各部分密度不同所引發的",
+      "C": "機械排煙是利用自然對流的原理",
+      "D": "熱對流係數與大氣壓力有關"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "熱對流係透過氣體或液體等流體介質傳熱；因密度差引起者為自然對流，機械排煙屬強制對流。"
+    }
+  },
+  {
+    "q_id": "FS-115-05",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 5,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "BASIC_ARITHMETIC",
+    "stem": "當輻射物體與受輻射物體之距離增加為 2 倍時，受輻射物體所吸收到輻射熱為原來的幾倍？",
+    "options": {
+      "A": "4",
+      "B": "2",
+      "C": "1/2",
+      "D": "1/4"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "輻射熱強度與距離平方成反比（1/r²），距離增為 2 倍時，吸收之輻射熱降為 1/2² = 1/4 倍。"
+    }
+  },
+  {
+    "q_id": "FS-115-06",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 6,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "可燃物是燃燒要素之一，有關可燃物之定義，下列敘述何者錯誤？",
+    "options": {
+      "A": "凡與氧不能化合者，均非可燃物",
+      "B": "物質具有相同燃燒熱者，熱之傳導度大者，較易燃燒",
+      "C": "物質雖可與氧化合，若不能產生放熱反應者，仍非可燃物",
+      "D": "氫、碳等與氧化合會產生放熱反應，均為可燃物"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "amendment_note": "考選部更正答案：第6題答A或B者均給分。",
+    "card_explanation": {
+      "one_liner": "相同燃燒熱物質，熱傳導度「小」者易蓄熱而較易燃燒；另部分物質可與氯、氟等反應燃燒（考選部更正答案：答 A 或 B 者均給分）。",
+      "option_lights": {
+        "A": "🟢 考選部更正答案：非僅氧可作助燃物，答 A 或 B 者均給分。",
+        "B": "🟢 原公告正解：熱傳導度小者較易燃燒（更正後答 A 或 B 均給分）。",
+        "C": "🔴 敘述正確，如氮氣氧化為吸熱反應，非可燃物。",
+        "D": "🔴 敘述正確，氫、碳氧化放熱，皆屬可燃物。"
+      }
+    }
+  },
+  {
+    "q_id": "FS-115-07",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 7,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "在燃燒可以持續進行的條件下，火災有向四周擴大的特性，在不受其他因素影響下，燃燒面積與經過時間的關係為何？",
+    "options": {
+      "A": "成正比",
+      "B": "平方成反比",
+      "C": "平方成正比",
+      "D": "成反比"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "火勢向四周等速蔓延時，燃燒半徑 r = vt 與時間成正比，故燃燒面積 πr² 與經過時間之「平方成正比」。"
+    }
+  },
+  {
+    "q_id": "FS-115-08",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 8,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "在考量完全燃燒條件下，相同莫耳數的甲醇(CH3OH)、乙醇(C2H5OH)、乙醚(C2H5)2O 等三種物質，燃燒下限大小順序何者正確？",
+    "options": {
+      "A": "甲醇＞乙醇＞乙醚",
+      "B": "乙醇＞甲醇＞乙醚",
+      "C": "乙醚＞甲醇＞乙醇",
+      "D": "乙醚＞乙醇＞甲醇"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "碳數愈多完全燃燒需氧量愈大、化學理論濃度愈低、燃燒下限愈低：甲醇（6.7%）＞乙醇（3.3%）＞乙醚（1.9%）。"
+    }
+  },
+  {
+    "q_id": "FS-115-09",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 9,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關物質燃燒之形式，下列何者屬於表面燃燒？",
+    "options": {
+      "A": "木炭",
+      "B": "硫磺",
+      "C": "硝化棉",
+      "D": "聚乙烯"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "木炭、焦炭、金屬粉屬表面燃燒；硫磺屬蒸發燃燒；硝化棉屬自己燃燒；聚乙烯屬分解燃燒。"
+    }
+  },
+  {
+    "q_id": "FS-115-10",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 10,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "木材受熱時，溫度越高分解速度越快，當溫度達到危險溫度時，有外部火源便可將其點燃，一般木材的危險溫度約為攝氏多少度？",
+    "options": {
+      "A": "100",
+      "B": "260",
+      "C": "490",
+      "D": "840"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "一般木材危險溫度約 260℃，遇外部火源即可引燃（113年第1題同考點重現）。"
+    }
+  },
+  {
+    "q_id": "FS-115-11",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 11,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "若可燃物液體之溫度升高，蒸氣之發生速度增加，液面上之混合氣，引火後始能繼續不輟，此一能使燃燒持續之溫度稱為：",
+    "options": {
+      "A": "沸點（boiling point）",
+      "B": "燃燒點（burning point）",
+      "C": "閃火點（flash point）",
+      "D": "發火點（ignition point）"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "引火後能持續燃燒不斷（一般約 5 秒以上）之最低液溫稱為「燃燒點」，通常略高於閃火點約 5～10℃。"
+    }
+  },
+  {
+    "q_id": "FS-115-12",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 12,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "依據燃料控制燃燒與通風控制燃燒一般實驗的計算通式，在僅改變單一因子之情況下，下述何項因子數值越大，更易使燃料控制燃燒轉為通風控制燃燒？",
+    "options": {
+      "A": "重力加速度",
+      "B": "開口部面積",
+      "C": "空氣密度",
+      "D": "可燃物表面積"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依通風控制判別比值 (A√H)/Af，當分母「可燃物表面積 Af」越大時，需氧量超過開口供氣能力，越易轉為通風控制燃燒。"
+    }
+  },
+  {
+    "q_id": "FS-115-13",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 13,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "室內起火後，火勢逐漸擴大過程中，因燃燒所生之可燃性氣體，蓄積於天花板附近，此種氣體與空氣混和達到燃燒範圍之時，一舉引火形成巨大火苗，使室內頓時成為火海之狀態現象為何？",
+    "options": {
+      "A": "複燃",
+      "B": "閃燃",
+      "C": "煙囪效應",
+      "D": "轟燃"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "室內火災成長期蓄積大量熱煙與可燃氣體，一舉引燃使全室頓時成為火海，稱為「閃燃（Flashover）」。"
+    }
+  },
+  {
+    "q_id": "FS-115-14",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 14,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "建築物內部起火且上有樓層，火勢可能透過窗戶向上延燒。在同樣的窗戶面積下，下列那種窗戶型態將使得上層被延燒之危險性增高？",
+    "options": {
+      "A": "窗戶高度小於窗戶寬度",
+      "B": "窗戶高度等於窗戶寬度",
+      "C": "窗戶高度大於窗戶寬度",
+      "D": "與窗戶形狀並無關聯性"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "橫長型窗戶（高度小於寬度）噴出火焰容易貼附外牆壁面上升，使上層被延燒之危險性增高（與 114 年第 12 題互為正反題）。"
+    }
+  },
+  {
+    "q_id": "FS-115-15",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 15,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "BASIC_ARITHMETIC",
+    "stem": "當火焰溫度為 820℃，牆壁溫度為 20℃，對流熱傳係數為 5 W/(m²·K)時，火焰與牆壁之間的對流熱通量為多少 W/m²？",
+    "options": {
+      "A": "4000",
+      "B": "4200",
+      "C": "2000",
+      "D": "2100"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依牛頓冷卻定律 q'' = h(Tf - Tw) = 5 × (820 - 20) = 5 × 800 = 4000 W/m²。"
+    }
+  },
+  {
+    "q_id": "FS-115-16",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 16,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "電線因過負荷導致火災的主要機制為何？",
+    "options": {
+      "A": "電壓下降，火花產生",
+      "B": "電流過大，導體溫度升高，引燃絕緣層",
+      "C": "接地電阻過低，產生火焰",
+      "D": "電磁波干擾，造成材料劣化"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "電線過負荷時通電電流超過安培容量，依焦耳定律 H = I²Rt 導體發熱升溫，使絕緣被覆熔融著火。"
+    }
+  },
+  {
+    "q_id": "FS-115-17",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 17,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "一般家用瓦斯鋼瓶內的充填物，最主要的成份為何？",
+    "options": {
+      "A": "甲烷",
+      "B": "乙烷",
+      "C": "丙烷",
+      "D": "丁烷"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "amendment_note": "考選部更正答案：第17題答C或D者均給分。",
+    "card_explanation": {
+      "one_liner": "家用液化石油氣（LPG）主要成分為丙烷（C₃H₈）與丁烷（C₄H₁₀），天然氣（NG）才以甲烷為主（考選部更正答案：答 C 或 D 者均給分）。",
+      "option_lights": {
+        "A": "🔴 甲烷為天然氣（NG）主要成分。",
+        "B": "🔴 乙烷非鋼瓶瓦斯主成分。",
+        "C": "🟢 原公告正解：丙烷為 LPG 主要成分（更正後答 C 或 D 均給分）。",
+        "D": "🟢 考選部更正答案：丁烷亦為 LPG 主要成分，答 C 或 D 者均給分。"
+      }
+    }
+  },
+  {
+    "q_id": "FS-115-18",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 18,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "閃燃（flashover）與複燃（backdraft）對於消防救災安全影響甚鉅，下列敘述何者錯誤？",
+    "options": {
+      "A": "複燃現象為一種爆炸現象，閃燃則是火勢快速發展的現象",
+      "B": "造成複燃的原因是空氣，閃燃的原因是熱",
+      "C": "火場中，複燃較常發生，閃燃較少發生",
+      "D": "火災發展各時期中，複燃發生在成長期或衰退期"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "火場中「閃燃較常發生」，而複燃需特定密閉缺氧蓄煙條件，實務上較少發生。"
+    }
+  },
+  {
+    "q_id": "FS-115-19",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 19,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "乙炔爆炸，當其燃燒速度達 2416 m/sec 時，稱為下列何種爆炸？",
+    "options": {
+      "A": "爆轟（detonation）",
+      "B": "爆燃（deflagration）",
+      "C": "震波（shock wave）",
+      "D": "濺溢（slopover）"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "2416 m/sec 遠超音速（約 340 m/s），屬「爆轟（detonation）」；低於音速者稱為爆燃（deflagration）。"
+    }
+  },
+  {
+    "q_id": "FS-115-20",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 20,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列何種現象與物質含有水份相關？",
+    "options": {
+      "A": "閃燃（flashover）",
+      "B": "複燃（backdraft）",
+      "C": "分解爆炸（decomposition explosion）",
+      "D": "沸溢（boilover）"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "沸溢（Boilover）係原油等重質油槽火災熱波下傳至槽底水層，使水分瞬間沸騰汽化膨脹將油料噴出槽外。"
+    }
+  },
+  {
+    "q_id": "FS-115-21",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 21,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關建築物煙控系統設計，下列敘述何者錯誤？",
+    "options": {
+      "A": "目的在延緩煙層下降，增加人員避難時間",
+      "B": "遮煙為防止火場濃煙流入非起火空間",
+      "C": "不需考量消防救援安全性",
+      "D": "包含蓄煙、排煙系統設計"
+    },
+    "official_original_answer": "C",
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "煙控系統設計除確保人員避難安全外，亦必須兼顧「消防救援安全性」（如確保搶救路徑視線與排煙）。"
+    }
+  },
+  {
+    "q_id": "FS-115-22",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 22,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "下列可燃性氣體加壓時，何者之爆炸界限的範圍會變小？",
+    "options": {
+      "A": "一氧化碳",
+      "B": "乙烷",
+      "C": "乙烯",
+      "D": "甲烷"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "一氧化碳（CO）加壓時爆炸界限反而變小，為經典考點（111年第25題完全重現）。"
+    }
+  },
+  {
+    "q_id": "FS-115-23",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 23,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "有關粉塵爆炸，下列敘述何者正確？",
+    "options": {
+      "A": "粒徑愈大，發火溫度愈低",
+      "B": "粉塵已產生氧化者，其反應性較大",
+      "C": "粉塵中若與可燃性氣體共存時，爆炸下限將上升",
+      "D": "以不活潑性粉體混入，可防止粉塵爆炸"
+    },
+    "official_original_answer": "D",
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "混入不燃性/不活潑性粉體（如岩粉）可吸熱阻隔防止粉塵爆炸；粒徑越大發火溫度越高；與可燃氣體共存爆炸下限反而下降。"
+    }
+  },
+  {
+    "q_id": "FS-115-24",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 24,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "CONCEPT_ZERO_FORMULA",
+    "stem": "不飽和油脂自然發火之危險性，通常可用碘價（Iodine value）判斷之，凡碘價超過多少以上者，可視為危險？",
+    "options": {
+      "A": "130",
+      "B": "150",
+      "C": "170",
+      "D": "200"
+    },
+    "official_original_answer": "A",
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "不飽和油脂碘價＞130 為乾性油，極易氧化蓄積熱量而自然發火；100～130 為半乾性油；＜100 為不乾性油。"
+    }
+  },
+  {
+    "q_id": "FS-115-25",
+    "subject": "火災學概要",
+    "exam_year": 115,
+    "q_num": 25,
+    "prediction_tier": "A",
+    "legal_status": "VALID",
+    "calc_level": "HEAVY_CALC",
+    "stem": "已知三種氣體燃燒下限分別是氫氣 5%、一氧化碳 15%、甲烷 5%，如三種氣體以 1:2:1 之比例混合，混合氣體的燃燒下限為何？（參考公式：Lm = 1 / (V₁/L₁ + V₂/L₂ + V₃/L₃ + …) × 100）",
+    "options": {
+      "A": "6.0%",
+      "B": "7.5%",
+      "C": "9.0%",
+      "D": "10.5%"
+    },
+    "official_original_answer": "B",
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "1:2:1 換算體積百分比為 25%、50%、25%，代入勒沙特列公式：Lm = 100 / (25/5 + 50/15 + 25/5) = 100 / (40/3) = 7.5%。"
+    }
+  }
+]
