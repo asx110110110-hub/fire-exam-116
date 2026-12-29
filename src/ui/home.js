@@ -86,7 +86,7 @@ export function renderHome(container, ctx) {
     <!-- 母法核實 & 116 範圍汰除快速入口 -->
     <button type="button" class="card card-green card-press row-between" style="width:100%;padding:10px 13px;text-align:left;" data-action="open-law-vault" data-subtab="laws">
       <div style="font-size:11px;font-weight:900;line-height:1.45;" class="text-green">
-        ✅ MOJ 現行母法 60+ 條逐條核實｜考頻熱度・數字罰則速查表・116 必考vs汰除範圍
+        ✅ MOJ 現行母法 65 條逐條核實（115/12/24基準）｜考頻熱度・數字罰則速查表・116 必考vs汰除範圍
       </div>
       <span class="text-green shrink-0" style="font-weight:900;">↗</span>
     </button>
@@ -94,12 +94,12 @@ export function renderHome(container, ctx) {
     <!-- 陪跑教室 Hero -->
     <div class="card card-navy card-press col" style="cursor:pointer;" data-action="switch-tab" data-tab="coach" data-submode="list">
       <div class="row-between">
-        <span class="pill pill-yellow">🎓 旗艦動畫陪跑 v4.0</span>
+        <span class="pill pill-yellow">🎓 旗艦動畫陪跑 v4.1</span>
         <span style="font-size:11px;font-weight:700;color:#CBD5E1;">${allChapters.length} 大章節・互動圖解＋遮蔽背誦</span>
       </div>
       <div style="font-size:17px;font-weight:900;">互動動畫圖解 ➔ 遮蔽挖空 ➔ 立即快考</div>
       <div style="font-size:12px;color:#CBD5E1;line-height:1.5;">
-        兩大加權主科（70%）獨家內建閃燃/複燃、煙囪效應、抽孔、沸溢/BLEVE、公危倉庫、LPG串接與113新法罰則等互動動畫圖卡！
+        兩大加權主科（70%）獨家內建閃燃/複燃、煙囪效應、抽孔、沸溢/BLEVE、電動車鋰電池熱失控、公危倉庫、LPG串接與113新法罰則等 11 組互動動畫圖卡！
       </div>
       <div class="row-between text-yellow" style="font-size:12px;font-weight:900;padding-top:4px;">
         <span>🔥 進入旗艦陪跑教室</span>
@@ -134,11 +134,11 @@ export function renderHome(container, ctx) {
       <button type="button" class="card card-press col" style="text-align:left;min-height:112px;justify-content:space-between;" data-action="switch-tab" data-tab="essay">
         <div class="row-between">
           <span style="font-size:22px;">✍️</span>
-          <span class="pill pill-orange">含拍照AI批改</span>
+          <span class="pill pill-orange">含拍照/相簿AI批改</span>
         </div>
         <div>
           <div style="font-size:14px;font-weight:900;">申論＆作文工坊</div>
-          <div style="font-size:11px;" class="text-muted">30題高分擬答＋手寫拍照批改</div>
+          <div style="font-size:11px;" class="text-muted">${allEssays.length} 題高分擬答＋含電動車預測</div>
         </div>
       </button>
 

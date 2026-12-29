@@ -1,4 +1,4 @@
-const CACHE_NAME = "fire-exam-116-v4.0.0";
+const CACHE_NAME = "fire-exam-116-v4.1.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -50,6 +50,9 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// Network-first with offline cache fallback:
+// Online mobile/tablet PWA users get fresh deployments immediately on load;
+// offline users fall back seamlessly to the cached bundle.
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
@@ -58,17 +61,14 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/api/")) return;
 
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const networkFetch = fetch(req)
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(req)
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(req).then((cached) => cached || caches.match("./index.html")))
   );
 });

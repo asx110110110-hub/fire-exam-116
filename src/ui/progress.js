@@ -226,7 +226,7 @@ export function renderProgress(container, ctx) {
         <div style="font-size:12.5px;font-weight:900;">🗺️ 116 考科 ${BLUEPRINT_15.length} 大核心章節 (${m.blueprintDone}/${BLUEPRINT_15.length})</div>
         <button type="button" class="btn btn-xs btn-navy" data-action="sync-blueprint">⚡ 同步陪跑</button>
       </div>
-      <div class="col-sm">
+      <div class="tablet-grid-2">
         ${BLUEPRINT_15.map((bp) => {
           const done = Boolean(state.blueprintDone[bp.id]);
           return `

@@ -144,22 +144,34 @@ export function renderEssay(container, ctx) {
           國考現場是手寫作答！寫完申論紙直接手機拍照或選圖（前端自動壓縮至 ≤1400px、不占本機空間），免打字也能直接交給免費 Gemini 2.5 Flash 閱卷委員逐條批改。
         </div>
         ${photo ? `
-          <div class="essay-photo-preview row" style="gap:10px;align-items:center;">
+          <div class="essay-photo-preview row wrap" style="gap:10px;align-items:center;">
             <img src="${photo.dataUrl}" alt="手寫申論稿預覽" class="essay-photo-thumb" />
-            <div class="col-sm" style="flex:1;min-width:0;">
+            <div class="col-sm" style="flex:1;min-width:160px;">
               <div style="font-size:11.5px;font-weight:900;color:var(--fire-green);">✅ 已載入手寫申論照片</div>
               <div style="font-size:10.5px;word-break:break-all;" class="text-muted">${escapeHtml(photo.name || "handwritten.jpg")}（已壓縮 ${photo.sizeKB || "?"} KB）</div>
-              <label class="btn btn-xs btn-white" style="width:fit-content;cursor:pointer;">
-                🔄 更換照片
-                <input type="file" id="essay-photo-input" accept="image/*" capture="environment" style="display:none;" />
-              </label>
+              <div class="row wrap" style="gap:6px;margin-top:2px;">
+                <label class="btn btn-xs btn-white" style="cursor:pointer;">
+                  📷 重新拍照
+                  <input type="file" id="essay-photo-camera" accept="image/*" capture="environment" style="display:none;" />
+                </label>
+                <label class="btn btn-xs btn-white" style="cursor:pointer;">
+                  🖼️ 換相簿照片
+                  <input type="file" id="essay-photo-gallery" accept="image/*" style="display:none;" />
+                </label>
+              </div>
             </div>
           </div>
         ` : `
-          <label class="btn btn-sm btn-white btn-full" style="cursor:pointer;border-style:dashed;border-color:var(--fire-navy);">
-            📷 點此開啟相機拍照 或 選擇手寫申論照片
-            <input type="file" id="essay-photo-input" accept="image/*" capture="environment" style="display:none;" />
-          </label>
+          <div class="grid-2" style="gap:8px;">
+            <label class="btn btn-sm btn-white btn-full" style="cursor:pointer;border-style:dashed;border-color:var(--fire-navy);">
+              📷 現場拍照
+              <input type="file" id="essay-photo-camera" accept="image/*" capture="environment" style="display:none;" />
+            </label>
+            <label class="btn btn-sm btn-white btn-full" style="cursor:pointer;border-style:dashed;border-color:var(--fire-green);color:var(--fire-green);">
+              🖼️ 從相簿選圖
+              <input type="file" id="essay-photo-gallery" accept="image/*" style="display:none;" />
+            </label>
+          </div>
         `}
       </div>
 

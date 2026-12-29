@@ -1,6 +1,6 @@
 import { LAWS_MASTER } from "../data/laws.js";
 import { escapeHtml } from "../core/utils.js";
-import { renderAnimationHtml } from "./animations.js";
+import { ANIMATION_IDS, renderAnimationHtml } from "./animations.js";
 import { renderQuestionCardHtml } from "./questionCard.js";
 
 function formatCloakText(raw, cloakOn, revealedMap, cardKey) {
@@ -39,7 +39,7 @@ export function renderCoach(container, ctx) {
         <div style="font-size:12px;font-weight:900;" class="text-yellow">🎓 116 旗艦動畫陪跑教室（${allChapters.length} 大藍圖全覆蓋）</div>
         <div style="font-size:16px;font-weight:900;">互動動畫圖解 ➔ 遮蔽挖空背誦 ➔ 立即快考</div>
         <div style="font-size:11.5px;color:#CBD5E1;line-height:1.5;">
-          全 ${allChapters.length} 課 ${allChapters.reduce((a, c) => a + c.cards.length, 0)} 張高頻圖卡，兩大加權主科（70%）獨家內建 10 組互動動畫圖解與 MOJ 核實法條，翻卡即自動存檔！
+          全 ${allChapters.length} 課 ${allChapters.reduce((a, c) => a + c.cards.length, 0)} 張高頻圖卡，兩大加權主科（70%）獨家內建 ${ANIMATION_IDS.length} 組互動動畫圖解（含電動車鋰電池熱失控）與 MOJ 核實法條，翻卡即自動存檔！
         </div>
       </div>
 
@@ -51,7 +51,7 @@ export function renderCoach(container, ctx) {
         `).join("")}
       </div>
 
-      <div class="col">
+      <div class="tablet-grid-2">
         ${visibleChapters.map((ch) => {
           const p = state.coachProgress[ch.id] || { views: 0, cardsRead: [], bestScore: 0, bestTotal: 5, stars: 0 };
           const readCount = (p.cardsRead || []).length;
