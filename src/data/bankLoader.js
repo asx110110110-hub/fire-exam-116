@@ -32,11 +32,15 @@ function normalizeQuestion(item) {
         ? `⚠️ 舊題新解：當年考選部答案 (${orig}) 已因修法變動，現行正解為 (${ans})。${note}`
         : `考選部 ${item.exam_year} 年正式公告解答為 (${ans})。${note}`);
 
+  const acceptedAnswers = Array.isArray(item.accepted_answers) && item.accepted_answers.length > 0
+    ? item.accepted_answers.map((x) => String(x).trim().toUpperCase())
+    : [ans];
+
   const defaultLights = {
-    A: ans === "A" ? "🟢 正解。" : "🔴 非正確選項。",
-    B: ans === "B" ? "🟢 正解。" : "🔴 非正確選項。",
-    C: ans === "C" ? "🟢 正解。" : "🔴 非正確選項。",
-    D: ans === "D" ? "🟢 正解。" : "🔴 非正確選項。"
+    A: acceptedAnswers.includes("A") ? "🟢 正解。" : "🔴 非正確選項。",
+    B: acceptedAnswers.includes("B") ? "🟢 正解。" : "🔴 非正確選項。",
+    C: acceptedAnswers.includes("C") ? "🟢 正解。" : "🔴 非正確選項。",
+    D: acceptedAnswers.includes("D") ? "🟢 正解。" : "🔴 非正確選項。"
   };
 
   return {
@@ -49,11 +53,16 @@ function normalizeQuestion(item) {
     legal_status: item.legal_status || "VALID",
     calc_level: item.calc_level || "CONCEPT_ZERO_FORMULA",
     law_ref_ids: Array.isArray(item.law_ref_ids) ? item.law_ref_ids : [],
+    exam_tags: Array.isArray(item.exam_tags) ? item.exam_tags : [],
+    anim_id: item.anim_id || null,
     stem: item.stem,
     options: item.options || { A: "", B: "", C: "", D: "" },
     official_original_answer: orig,
     current_valid_answer: ans,
+    accepted_answers: acceptedAnswers,
     amendment_note: note,
+    figure_svg: item.figure_svg || null,
+    figure_caption: item.figure_caption || "",
     card_explanation: {
       one_liner: oneLiner,
       option_lights: item.card_explanation?.option_lights || defaultLights

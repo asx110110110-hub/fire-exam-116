@@ -15,7 +15,7 @@ export function createDefaultPersistedState() {
     xp: 0,
     streakDays: 1,
     lastStudyDate: getTodayKey(),
-    answeredMap: {},      // q_id -> { correctCount, wrongCount, lastCorrect, lastAnsweredAt }
+    answeredMap: {},      // q_id -> { correctCount, wrongCount, firstCorrect, lastCorrect, lastAnsweredAt }
     wrongMap: {},         // q_id -> { tag, streakToClear, addedAt }
     pocketCards: [],      // [{ id, title, rhyme, triggers }]
     customQuestions: [],
@@ -24,7 +24,7 @@ export function createDefaultPersistedState() {
     blueprintDone: {},    // bpId -> true
     pastExamDone: {},     // "111-fire_law" -> true
     paperCounts: { fire_law: 0, fire_sci: 0, phys_chem: 0, law_eng: 0, chinese: 0 },
-    targetScores: { fire_law: 74, fire_sci: 70, phys_chem: 48, law_eng: 56, chinese: 58 },
+    targetScores: { fire_law: 76, fire_sci: 72, phys_chem: 46, law_eng: 54, chinese: 56 },
     dailyMinutes: 45,
     progressGaugeMode: "actual",
     essayDrafts: {},      // essayId -> { draft, checkedBlocks, timerSec, aiResult, bestScore, updatedAt }
@@ -34,7 +34,7 @@ export function createDefaultPersistedState() {
       lastActivityLabel: "",
       lastActivityAt: null,
       coach: { mode: "list", chId: null, cardIdx: 0, cloakOn: false, revealed: {} },
-      practice: { mode: "card", filter: "ALL", subject: "ALL", year: "ALL", unansweredOnly: false, hideOutScope: true, currentQId: null, searchQuery: "" },
+      practice: { mode: "card", filter: "ALL", subject: "ALL", year: "ALL", tag: "ALL", unansweredOnly: false, hideOutScope: true, currentQId: null, searchQuery: "" },
       essaySelectedId: "ES-116-01"
     },
     studyLogs: {},        // "YYYY-MM-DD" -> { answers, cardsRead, essays }
@@ -223,9 +223,16 @@ export function smartMergeStates(localData, incomingData) {
       answeredMap[qId] = rec;
     } else {
       const recLatest = (rec.lastAnsweredAt || "") >= (prev.lastAnsweredAt || "");
+      const mergedFirst =
+        typeof prev.firstCorrect === "boolean"
+          ? prev.firstCorrect
+          : typeof rec.firstCorrect === "boolean"
+            ? rec.firstCorrect
+            : (Math.max(prev.wrongCount || 0, rec.wrongCount || 0) === 0 && Math.max(prev.correctCount || 0, rec.correctCount || 0) > 0);
       answeredMap[qId] = {
         correctCount: Math.max(prev.correctCount || 0, rec.correctCount || 0),
         wrongCount: Math.max(prev.wrongCount || 0, rec.wrongCount || 0),
+        firstCorrect: mergedFirst,
         lastCorrect: recLatest ? rec.lastCorrect : prev.lastCorrect,
         lastAnsweredAt: recLatest ? rec.lastAnsweredAt : prev.lastAnsweredAt
       };

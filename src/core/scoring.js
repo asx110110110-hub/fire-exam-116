@@ -1,4 +1,4 @@
-import { BLUEPRINT_15, EXAM_DATES, SUBJECT_CONFIG } from "../data/config.js";
+import { BLUEPRINT_15, DIAGNOSTIC_TAGS, EXAM_DATES, SUBJECT_CONFIG } from "../data/config.js";
 import { ESSAY_TOPICS } from "../data/essays.js";
 import { getTodayKey } from "./utils.js";
 
@@ -37,6 +37,110 @@ export function getDualCountdowns() {
   return { regStatus, regDays, examDays, phyDays };
 }
 
+export function resolveFirstCorrect(rec) {
+  if (!rec) return false;
+  if (typeof rec.firstCorrect === "boolean") return rec.firstCorrect;
+  return (rec.wrongCount || 0) === 0 && (rec.correctCount || 0) > 0;
+}
+
+export function questionMatchesTag(q, tagDef) {
+  if (!q || !tagDef) return false;
+  if (q.subject !== tagDef.subject) return false;
+  if (Array.isArray(q.exam_tags) && q.exam_tags.length > 0) {
+    return q.exam_tags.includes(tagDef.id);
+  }
+  const blob = `${q.stem || ""} ${Object.values(q.options || {}).join(" ")} ${q.card_explanation?.one_liner || ""} ${(q.law_ref_ids || []).join(" ")}`;
+  return Boolean(tagDef.fallbackRe && tagDef.fallbackRe.test(blob));
+}
+
+export function computeTagDiagnostics(state, allQuestions) {
+  const validQs = allQuestions.filter((q) => q.legal_status !== "OUT_OF_SCOPE_116");
+  const rows = DIAGNOSTIC_TAGS.map((tag) => {
+    const matched = validQs.filter((q) => questionMatchesTag(q, tag));
+    let answered = 0;
+    let firstCorrect = 0;
+    let latestCorrect = 0;
+    const weakQIds = [];
+    matched.forEach((q) => {
+      const rec = state.answeredMap?.[q.q_id];
+      if (rec) {
+        answered++;
+        const fOk = resolveFirstCorrect(rec);
+        if (fOk) firstCorrect++;
+        if (rec.lastCorrect) latestCorrect++;
+        if (!rec.lastCorrect || !fOk) weakQIds.push(q.q_id);
+      } else {
+        weakQIds.push(q.q_id);
+      }
+    });
+
+    const firstAcc = answered > 0 ? Math.round((firstCorrect / answered) * 100) : null;
+    const latestAcc = answered > 0 ? Math.round((latestCorrect / answered) * 100) : null;
+    const coveragePct = matched.length > 0 ? Math.round((answered / matched.length) * 100) : 0;
+
+    let status = "untested";
+    let statusLabel = "⚪ 待檢測";
+    let pillCls = "pill-mist";
+    if (answered > 0) {
+      const basis = firstAcc !== null ? firstAcc : latestAcc;
+      if (basis < 60 || (latestAcc !== null && latestAcc < 60)) {
+        status = "weak";
+        statusLabel = "🔴 急需補強";
+        pillCls = "pill-red";
+      } else if (basis < 80 || (latestAcc !== null && latestAcc < 80)) {
+        status = "mid";
+        statusLabel = "🟡 穩固提升";
+        pillCls = "pill-yellow";
+      } else {
+        status = "strong";
+        statusLabel = "🟢 精熟拿分";
+        pillCls = "pill-green";
+      }
+    }
+
+    const illusionGap = firstAcc !== null && latestAcc !== null ? Math.max(0, latestAcc - firstAcc) : 0;
+
+    return {
+      ...tag,
+      total: matched.length,
+      answered,
+      firstAcc,
+      latestAcc,
+      coveragePct,
+      illusionGap,
+      status,
+      statusLabel,
+      pillCls,
+      qIds: matched.map((q) => q.q_id),
+      weakQIds: weakQIds.length > 0 ? weakQIds : matched.map((q) => q.q_id)
+    };
+  });
+
+  return {
+    fireLaw: rows.filter((r) => r.subjectId === "fire_law"),
+    fireSci: rows.filter((r) => r.subjectId === "fire_sci"),
+    all: rows
+  };
+}
+
+export function computeLawFrequency(allQuestions) {
+  const map = {};
+  allQuestions.forEach((q) => {
+    if (q.legal_status === "OUT_OF_SCOPE_116") return;
+    const refs = Array.isArray(q.law_ref_ids) ? q.law_ref_ids : [];
+    refs.forEach((lawId) => {
+      if (!map[lawId]) map[lawId] = { count: 0, years: new Set(), qIds: [] };
+      map[lawId].count++;
+      if (q.exam_year) map[lawId].years.add(Number(q.exam_year));
+      if (!map[lawId].qIds.includes(q.q_id)) map[lawId].qIds.push(q.q_id);
+    });
+  });
+  Object.keys(map).forEach((k) => {
+    map[k].years = [...map[k].years].sort((a, b) => b - a);
+  });
+  return map;
+}
+
 export function computeProgressMetrics(state, allQuestions, allChapters, allEssays = ESSAY_TOPICS) {
   const validQs = allQuestions.filter((q) => q.legal_status !== "OUT_OF_SCOPE_116");
 
@@ -44,11 +148,13 @@ export function computeProgressMetrics(state, allQuestions, allChapters, allEssa
     const subQs = validQs.filter((q) => q.subject === sc.name);
     let appDone = 0;
     let appCorrect = 0;
+    let appFirstCorrect = 0;
     subQs.forEach((q) => {
       const rec = state.answeredMap[q.q_id];
       if (rec) {
         appDone++;
         if (rec.lastCorrect) appCorrect++;
+        if (resolveFirstCorrect(rec)) appFirstCorrect++;
       }
     });
 
@@ -56,12 +162,15 @@ export function computeProgressMetrics(state, allQuestions, allChapters, allEssa
     const totalDone = appDone + paperDone;
     const pct = Math.min(100, Math.round((totalDone / sc.fullTargetQ) * 100));
     const rawAcc = appDone > 0 ? Math.round((appCorrect / appDone) * 100) : 0;
+    const firstAcc = appDone > 0 ? Math.round((appFirstCorrect / appDone) * 100) : 0;
 
     // Realistic MCQ score with Bayesian smoothing + coverage confidence
+    // Blends latest mastery (65%) and true first-attempt blind accuracy (35%) to prevent rote-memorization inflation
     let mcqEst = 0;
     if (totalDone > 0) {
+      const blendedCorrect = appCorrect * 0.65 + appFirstCorrect * 0.35;
       const smoothedAcc = appDone > 0
-        ? ((appCorrect + 2 * 0.52) / (appDone + 2)) * 100
+        ? ((blendedCorrect + 2 * 0.52) / (appDone + 2)) * 100
         : 55;
       const coverage = Math.min(1, totalDone / Math.max(15, sc.fullTargetQ * 0.25));
       mcqEst = Math.min(94, Math.round(smoothedAcc * (0.55 + 0.45 * coverage)));
@@ -91,6 +200,9 @@ export function computeProgressMetrics(state, allQuestions, allChapters, allEssa
     const estScore = totalDone === 0 && essayPracticedCount === 0
       ? 0
       : Math.round(mcqEst * sc.mcqWeight + essayEst * sc.essayWeight);
+    const targetScore = Number(state.targetScores[sc.id] ?? sc.defaultTarget);
+    const weightedPoints = +(estScore * sc.examWeight).toFixed(1);
+    const weightedTargetPoints = +(targetScore * sc.examWeight).toFixed(1);
 
     return {
       ...sc,
@@ -100,11 +212,14 @@ export function computeProgressMetrics(state, allQuestions, allChapters, allEssa
       totalDone,
       pct,
       acc: rawAcc,
+      firstAcc,
       mcqEst,
       essayEst,
       essayPracticedCount,
       estScore,
-      targetScore: Number(state.targetScores[sc.id] ?? sc.defaultTarget),
+      targetScore,
+      weightedPoints,
+      weightedTargetPoints,
       remainQ: Math.max(0, sc.fullTargetQ - totalDone)
     };
   });
@@ -113,8 +228,17 @@ export function computeProgressMetrics(state, allQuestions, allChapters, allEssa
   const totalDoneQ = perSubject.reduce((a, b) => a + b.totalDone, 0);
   const overallPct = Math.min(100, Math.round((totalDoneQ / totalTargetQ) * 100));
 
-  const actualAvg = +(perSubject.reduce((a, b) => a + b.estScore, 0) / perSubject.length).toFixed(1);
-  const targetAvg = +(perSubject.reduce((a, b) => a + b.targetScore, 0) / perSubject.length).toFixed(1);
+  // 官方加權總平均（消防法規 35% + 火災學 35% + 物化 10% + 法英 10% + 國文 10%）
+  const actualAvg = +(perSubject.reduce((a, b) => a + b.estScore * b.examWeight, 0)).toFixed(1);
+  const targetAvg = +(perSubject.reduce((a, b) => a + b.targetScore * b.examWeight, 0)).toFixed(1);
+  const simpleAvg = +(perSubject.reduce((a, b) => a + b.estScore, 0) / perSubject.length).toFixed(1);
+  const weightedCoreScore = +(
+    perSubject.filter((s) => s.isCoreWeighted).reduce((a, b) => a + b.estScore * b.examWeight, 0)
+  ).toFixed(1);
+  const weightedCoreTarget = +(
+    perSubject.filter((s) => s.isCoreWeighted).reduce((a, b) => a + b.targetScore * b.examWeight, 0)
+  ).toFixed(1);
+
   const displayAvg = state.progressGaugeMode === "target" ? targetAvg : actualAvg;
   const hasZeroSubject = perSubject.some(
     (s) => (state.progressGaugeMode === "target" ? s.targetScore : s.estScore) === 0
@@ -152,7 +276,10 @@ export function computeProgressMetrics(state, allQuestions, allChapters, allEssa
     paceLabel = "🔥 需加速補進度";
   }
 
-  const weakest = [...perSubject].sort((a, b) => a.estScore - b.estScore)[0];
+  // Prioritize the subject with the largest weighted score gap (35% core subjects naturally take priority!)
+  const weakest = [...perSubject].sort(
+    (a, b) => (b.targetScore - b.estScore) * b.examWeight - (a.targetScore - a.estScore) * a.examWeight
+  )[0];
   const todayLog = state.studyLogs?.[getTodayKey()] || { answers: 0, cardsRead: 0, essays: 0 };
 
   return {
@@ -162,9 +289,13 @@ export function computeProgressMetrics(state, allQuestions, allChapters, allEssa
     overallPct,
     actualAvg,
     targetAvg,
+    simpleAvg,
+    weightedCoreScore,
+    weightedCoreTarget,
     displayAvg,
     hasZeroSubject,
     blueprintDone: blueprintDoneCount,
+    blueprintTotal: BLUEPRINT_15.length,
     pastDoneCount,
     totalCards,
     readCards,
