@@ -17,6 +17,7 @@ import {
   formatDateTimeShort,
   formatMMSS,
   getTodayKey,
+  isCorrectAnswer,
   showToast,
   shuffleArray
 } from "./core/utils.js";
@@ -146,7 +147,7 @@ function markCardRead(chId, cardIdx) {
 }
 
 function recordAnswer(q, chosen) {
-  const isCorrect = chosen === q.current_valid_answer;
+  const isCorrect = isCorrectAnswer(q, chosen);
   const prev = state.answeredMap[q.q_id] || { correctCount: 0, wrongCount: 0, lastCorrect: false };
   if (isCorrect) {
     prev.correctCount++;
@@ -454,6 +455,11 @@ document.addEventListener("click", async (e) => {
     render();
     return;
   }
+  if (action === "coach-filter-subj") {
+    runtime.coach.subjectFilter = target.dataset.subj || "ALL";
+    render();
+    return;
+  }
   if (action === "coach-back-list") {
     runtime.coach.mode = "list";
     syncCoachSessionToState();
@@ -507,8 +513,37 @@ document.addEventListener("click", async (e) => {
   if (action === "coach-start-quiz") {
     const count = Number(target.dataset.count) || 5;
     const chId = runtime.coach.chId;
-    let qs = getAllQuestions().filter((q) => q.chapterId === chId);
-    if (qs.length === 0) qs = getAllQuestions().filter((q) => q.legal_status !== "OUT_OF_SCOPE_116");
+    const ch = COACHING_CHAPTERS.find((c) => c.id === chId);
+    const validPool = getAllQuestions().filter((q) => q.legal_status !== "OUT_OF_SCOPE_116");
+    let qs = validPool.filter((q) => q.chapterId === chId);
+    if (qs.length < count && ch?.quizFilter) {
+      const { subject, keywords, idIncludes } = ch.quizFilter;
+      const matched = validPool.filter((q) => {
+        if (subject && q.subject !== subject) return false;
+        if (idIncludes && !q.q_id.includes(idIncludes)) return false;
+        if (Array.isArray(keywords) && keywords.length > 0) {
+          const blob = `${q.stem} ${Object.values(q.options || {}).join(" ")} ${q.card_explanation?.one_liner || ""}`;
+          return keywords.some((kw) => blob.includes(kw));
+        }
+        return true;
+      });
+      const seen = new Set(qs.map((q) => q.q_id));
+      for (const m of matched) {
+        if (!seen.has(m.q_id)) {
+          seen.add(m.q_id);
+          qs.push(m);
+        }
+      }
+      if (qs.length < count && subject) {
+        for (const m of validPool.filter((q) => q.subject === subject)) {
+          if (!seen.has(m.q_id)) {
+            seen.add(m.q_id);
+            qs.push(m);
+          }
+        }
+      }
+    }
+    if (qs.length === 0) qs = validPool;
     runtime.coach.mode = "quiz";
     runtime.coach.quizQs = shuffleArray(qs).slice(0, Math.min(count, qs.length));
     runtime.coach.quizIdx = 0;
@@ -679,17 +714,21 @@ document.addEventListener("click", async (e) => {
   if (action === "mock-start-paper") {
     const year = Number(target.dataset.year) || 115;
     const subjId = target.dataset.subjid;
+    const subfilter = target.dataset.subfilter || "";
     const subj = SUBJECT_CONFIG.find((s) => s.id === subjId);
     if (!subj) return;
-    const qs = getAllQuestions()
-      .filter((q) => q.is_past_exam && Number(q.exam_year) === year && q.subject === subj.name && q.legal_status !== "OUT_OF_SCOPE_116")
-      .sort((a, b) => (a.q_num || 0) - (b.q_num || 0));
+    let qs = getAllQuestions()
+      .filter((q) => q.is_past_exam && Number(q.exam_year) === year && q.subject === subj.name && q.legal_status !== "OUT_OF_SCOPE_116");
+    if (subfilter === "law") qs = qs.filter((q) => q.q_id.includes("-L"));
+    else if (subfilter === "eng") qs = qs.filter((q) => q.q_id.includes("-E"));
+    qs = qs.sort((a, b) => (a.q_num || 0) - (b.q_num || 0));
     if (qs.length === 0) {
       showToast("⚠️ 該份原卷尚無題目", true);
       return;
     }
     const mins = qs.length >= 40 ? 60 : qs.length >= 20 ? 30 : 15;
-    const title = `${year}年 ${subj.short} 原卷`;
+    const subLabel = subfilter === "law" ? "法學知識分卷" : subfilter === "eng" ? "英文分卷" : subj.short;
+    const title = `${year}年 ${subLabel} 原卷`;
     runtime.mockReport = null;
     state.mockSession = {
       active: true,

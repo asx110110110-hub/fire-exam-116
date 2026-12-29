@@ -75,6 +75,13 @@ export function renderEssay(container, ctx) {
         }).join("")}
       </div>
 
+      ${topic.modelAnswer ? `
+        <details class="law-details">
+          <summary>📝 展開國考高分格式擬答示範（背完積木必看考場寫法）</summary>
+          <div class="law-details-body" style="white-space:pre-line;line-height:1.7;">${escapeHtml(topic.modelAnswer)}</div>
+        </details>
+      ` : ""}
+
       <div class="card card-navy row-between" style="padding:10px 13px;border-width:1.5px;">
         <span style="font-size:12px;font-weight:900;">
           ⏱️ 實戰計時：<span id="essay-timer-disp" class="text-yellow font-mono">${formatMMSS(saved.timerSec)}</span>
@@ -87,7 +94,7 @@ export function renderEssay(container, ctx) {
 
       <div class="col-sm">
         <div class="row-between" style="font-size:11px;font-weight:800;">
-          <span class="text-muted">✍️ 作答草稿（每打字自動即時存檔，不會掉字）</span>
+          <span class="text-muted">✍️ 作答草稿（建議寫滿 ${topic.subjectId === "chinese" ? (maxScore <= 25 ? "320+" : "900+") : "500+"} 字）</span>
           <span id="essay-char-meta" class="text-green">
             ${(saved.draft || "").length} 字${saved.updatedAt ? ` • 已存 ${formatDateTimeShort(saved.updatedAt)}` : ""}
           </span>

@@ -17,17 +17,41 @@ export function renderCoach(container, ctx) {
   const cv = runtime.coach;
 
   if (cv.mode === "list") {
+    const subjFilter = cv.subjectFilter || "ALL";
+    const filterGroups = [
+      { id: "ALL", label: `全部 (${allChapters.length})` },
+      { id: "消防法規", label: "📜 消防法規" },
+      { id: "火災學", label: "🔥 火災學" },
+      { id: "物理化學", label: "⚗️ 物化" },
+      { id: "法學英文", label: "⚖️ 法英" },
+      { id: "國文", label: "✍️ 國文" }
+    ];
+    const matchGroup = (ch) => {
+      if (subjFilter === "ALL") return true;
+      if (subjFilter === "消防法規") return ch.subject === "消防法" || ch.subject === "消防法規" || ch.subject === "災防與緊醫法" || ch.subject === "公共危險物品";
+      return ch.subject === subjFilter;
+    };
+    const visibleChapters = allChapters.filter(matchGroup);
+
     container.innerHTML = `
       <div class="card card-navy col-sm fade-in">
-        <div style="font-size:12px;font-weight:900;" class="text-yellow">🎓 消防特考陪跑教室 (SOP 2.2)</div>
+        <div style="font-size:12px;font-weight:900;" class="text-yellow">🎓 116 全五科陪跑教室（15 大藍圖全覆蓋）</div>
         <div style="font-size:16px;font-weight:900;">先開重點遮蔽背圖卡 ➔ 讀完立即快考</div>
         <div style="font-size:11.5px;color:#CBD5E1;line-height:1.5;">
-          每張圖卡的閱讀紀錄、挖空揭曉進度與測驗成績皆即時自動備份，隨時中斷都能原地接續！
+          全 ${allChapters.length} 課 ${allChapters.reduce((a, c) => a + c.cards.length, 0)} 張高頻重點卡皆對應 116 考選部命題重心，閱讀紀錄與快考星等即時自動備份！
         </div>
       </div>
 
+      <div class="row wrap" style="gap:5px;">
+        ${filterGroups.map((g) => `
+          <button type="button" class="btn btn-xs ${subjFilter === g.id ? "btn-red" : "btn-white"}" data-action="coach-filter-subj" data-subj="${g.id}">
+            ${g.label}
+          </button>
+        `).join("")}
+      </div>
+
       <div class="col">
-        ${allChapters.map((ch) => {
+        ${visibleChapters.map((ch) => {
           const p = state.coachProgress[ch.id] || { views: 0, cardsRead: [], bestScore: 0, bestTotal: 5, stars: 0 };
           const readCount = (p.cardsRead || []).length;
           const totalCount = ch.cards.length;

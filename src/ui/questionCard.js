@@ -1,6 +1,16 @@
 import { LAWS_MASTER } from "../data/laws.js";
 import { buildLocalMnemonic } from "../core/ai.js";
-import { escapeHtml } from "../core/utils.js";
+import { escapeHtml, formatAcceptedAnswers, getAcceptedAnswers, isCorrectAnswer } from "../core/utils.js";
+
+export function renderFigureHtml(q) {
+  if (!q?.figure_svg && !q?.figure_caption) return "";
+  return `
+    <div class="q-figure-box" style="background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;">
+      ${q.figure_svg ? `<div style="width:100%;max-width:340px;display:flex;justify-content:center;">${q.figure_svg}</div>` : ""}
+      ${q.figure_caption ? `<div style="font-size:11px;font-weight:700;color:#475569;text-align:center;line-height:1.45;">📐 ${escapeHtml(q.figure_caption)}</div>` : ""}
+    </div>
+  `;
+}
 
 export function renderMnemonicCardHtml(q, style, chosenOpt, ctxPrefix, pocketCards) {
   const res = buildLocalMnemonic(q, style, chosenOpt);
@@ -41,7 +51,9 @@ export function renderMnemonicCardHtml(q, style, chosenOpt, ctxPrefix, pocketCar
 }
 
 export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix, aiStyle, pocketCards) {
-  const isCorrect = sel === q.current_valid_answer;
+  const accepted = getAcceptedAnswers(q);
+  const isCorrect = isCorrectAnswer(q, sel);
+  const ansLabel = formatAcceptedAnswers(q);
   const law = q.law_ref_ids && q.law_ref_ids[0] ? LAWS_MASTER[q.law_ref_ids[0]] : null;
 
   return `
@@ -51,16 +63,19 @@ export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix,
         <span class="pill pill-mist">${escapeHtml(q.subject.slice(0, 8))}</span>
         ${q.prediction_tier === "S" ? '<span class="pill pill-red">🔥 116 S級必考</span>' : ""}
         ${q.legal_status === "AMENDED_ANS_CHANGED" ? '<span class="pill pill-orange">⚠️ 舊題新解</span>' : ""}
+        ${accepted.length > 1 ? '<span class="pill pill-green">✅ 考選部更正多解</span>' : ""}
         ${q.legal_status === "OUT_OF_SCOPE_116" ? '<span class="pill pill-mist">🚫 非116外軌</span>' : ""}
       </div>
 
       <div style="font-size:14.5px;font-weight:900;line-height:1.6;">${escapeHtml(q.stem)}</div>
 
+      ${renderFigureHtml(q)}
+
       <div class="col">
         ${["A", "B", "C", "D"].map((opt) => {
           let cls = "";
           if (sel) {
-            if (opt === q.current_valid_answer) cls = "opt-correct";
+            if (accepted.includes(opt)) cls = "opt-correct";
             else if (opt === sel) cls = "opt-wrong";
             else cls = "opt-dim";
           }
@@ -77,7 +92,7 @@ export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix,
         <div class="col fade-in" style="padding-top:10px;border-top:1.5px solid var(--border);">
           <div class="card ${isCorrect ? "card-green" : ""}" style="padding:11px 12px;${!isCorrect ? "background:#FEF2F2;border-color:#FCA5A5;" : ""}">
             <div style="font-size:12.5px;font-weight:900;" class="${isCorrect ? "text-green" : "text-red"}">
-              ${isCorrect ? "✅ 答對了！+15 XP（已即時備份）" : `❌ 答錯了！現行正解是 (${q.current_valid_answer})（已收入錯題並即時備份）`}
+              ${isCorrect ? `✅ 答對了！+15 XP（正解 ${ansLabel}・已即時備份）` : `❌ 答錯了！現行正解是 ${ansLabel}（已收入錯題並即時備份）`}
             </div>
             <div style="margin-top:4px;font-size:12px;font-weight:700;line-height:1.55;">
               ${escapeHtml(q.card_explanation.one_liner)}
@@ -86,7 +101,7 @@ export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix,
 
           ${q.legal_status === "AMENDED_ANS_CHANGED" ? `
             <div class="card card-amber" style="padding:10px 12px;font-size:11.5px;font-weight:900;line-height:1.5;">
-              ⚠️ 舊題新解防呆：當年考選部答案 (${q.official_original_answer}) 已因修法失效，116 年現行母法正解為 (${q.current_valid_answer})！
+              ⚠️ 舊題新解防呆：${escapeHtml(q.amendment_note || `當年考選部答案 (${q.official_original_answer}) 已因修法變動，116 年現行母法正解為 ${ansLabel}！`)}
             </div>
           ` : ""}
 
@@ -109,3 +124,4 @@ export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix,
     </div>
   `;
 }
+

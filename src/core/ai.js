@@ -1,3 +1,5 @@
+import { formatAcceptedAnswers, isCorrectAnswer } from "./utils.js";
+
 export function buildLocalMnemonic(q, style, chosenOpt) {
   const m = q.mnemonic || {
     rhyme: q.card_explanation.one_liner,
@@ -6,18 +8,19 @@ export function buildLocalMnemonic(q, style, chosenOpt) {
     note: ""
   };
   const ansText = q.options[q.current_valid_answer];
+  const ansLabel = formatAcceptedAnswers(q);
   let styledRhyme = m.rhyme;
 
   if (style === "scene") {
     styledRhyme = `🎬 想像火場畫面：遇到「${m.triggers[0] || "本題情境"}」，現場指揮官立刻大喊「${ansText}」！`;
   } else if (style === "num") {
-    styledRhyme = `🔢 關鍵拆解：抓緊【${m.triggers.join(" ＋ ") || "關鍵字"}】→ 直接鎖定正解 (${q.current_valid_answer}) ${ansText}`;
+    styledRhyme = `🔢 關鍵拆解：抓緊【${m.triggers.join(" ＋ ") || "關鍵字"}】→ 直接鎖定正解 ${ansLabel} ${ansText}`;
   } else if (style === "fast") {
     styledRhyme = `⚡ 3秒秒殺訣：看到題幹出現「${m.triggers[0] || "題眼"}」，直接秒選「${ansText}」！`;
   }
 
   const blindspot =
-    chosenOpt && chosenOpt !== q.current_valid_answer
+    chosenOpt && !isCorrectAnswer(q, chosenOpt)
       ? `你剛剛誤選 (${chosenOpt})：${q.card_explanation.option_lights[chosenOpt] || "非現行正解"}。👉 ${m.blindspot}`
       : m.blindspot;
 
@@ -70,26 +73,39 @@ export function gradeEssayLocally(topic, draftText, checkedBlocks) {
   const totalBlocks = topic.blocks.length || 1;
   const hitBlocks = topic.blocks.filter((_, i) => checkedBlocks[i]).length;
   const textLen = draftText.trim().length;
-  const lenRatio = topic.subjectId === "chinese"
-    ? Math.min(1, textLen / 600)
-    : Math.min(1, textLen / 220);
 
-  const rawScore = Math.round(maxScore * ((hitBlocks / totalBlocks) * 0.72 + lenRatio * 0.28));
-  const score = Math.max(1, Math.min(maxScore, rawScore));
+  // Realistic MOEX grading word-count benchmarks to avoid inflated self-check scores
+  const targetLen = topic.subjectId === "chinese"
+    ? (maxScore <= 25 ? 320 : 900)
+    : 500;
+  const lenRatio = Math.min(1, textLen / targetLen);
+
+  // Without written text, checkboxes alone cannot exceed 50% of realistic exam score
+  const blockWeight = textLen >= targetLen * 0.4 ? 0.62 : 0.48;
+  const lenWeight = 1 - blockWeight;
+  // Cap local self-grade at 88% (realistic top exam band for 25-pt essay is ~20-22)
+  const capScore = Math.round(maxScore * 0.88);
+  const rawScore = Math.round(maxScore * ((hitBlocks / totalBlocks) * blockWeight + lenRatio * lenWeight));
+  const score = Math.max(1, Math.min(capScore, rawScore));
   const ratio = score / maxScore;
 
   const missing = topic.blocks
     .filter((_, i) => !checkedBlocks[i])
     .map((b) => b.title.split("｜")[1] || b.title);
 
+  const lenHint = textLen < targetLen * 0.6
+    ? `（目前 ${textLen} 字，國考實戰建議寫滿 ${targetLen} 字以上以避免篇幅扣分）`
+    : `（篇幅 ${textLen} 字達考場水準）`;
+
   let feedback = "";
-  if (ratio >= 0.8) {
-    feedback = "🟢 架構完整、條號與法定要件精準，已達高分標準！";
+  if (ratio >= 0.76) {
+    feedback = `🟢 架構完整、條號與法定要件精準，已達國考高分水準！${lenHint}`;
   } else if (ratio >= 0.55) {
-    feedback = `🟡 大方向正確，補齊漏寫積木（${missing.join("、") || "字數與條號"}）可再拉高分數！`;
+    feedback = `🟡 大方向正確，補齊漏寫積木（${missing.join("、") || "條號細節與論述深度"}）可再衝高分！${lenHint}`;
   } else {
-    feedback = `🔴 建議先背熟上方得分積木（尚缺：${missing.join("、") || "關鍵要件"}），再計時重寫一次！`;
+    feedback = `🔴 建議先對照下方完整擬答背熟積木（尚缺：${missing.join("、") || "關鍵要件"}），再計時重寫！${lenHint}`;
   }
 
   return { score, feedback, source: "local" };
 }
+

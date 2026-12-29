@@ -105,3 +105,24 @@ export function shuffleArray(arr) {
   }
   return copy;
 }
+
+export function getAcceptedAnswers(q) {
+  if (!q) return [];
+  if (Array.isArray(q.accepted_answers) && q.accepted_answers.length > 0) {
+    return q.accepted_answers.map((x) => String(x).trim().toUpperCase());
+  }
+  return [String(q.current_valid_answer || q.official_original_answer || "A").trim().toUpperCase()];
+}
+
+export function isCorrectAnswer(q, chosen) {
+  if (!chosen) return false;
+  const pick = String(chosen).trim().toUpperCase();
+  return getAcceptedAnswers(q).includes(pick);
+}
+
+export function formatAcceptedAnswers(q) {
+  const list = getAcceptedAnswers(q);
+  if (list.length <= 1) return `(${list[0] || "A"})`;
+  return `(${list.join(" 或 ")} 均給分)`;
+}
+

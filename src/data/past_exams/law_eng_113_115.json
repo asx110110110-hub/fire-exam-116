@@ -15,7 +15,10 @@
       "D": "私有土地雖屬既成道路，但未經都市計畫劃為道路用地，不得用以抵繳遺產稅，並未牴觸憲法"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依釋字第400號，既成道路雖屬特別犧牲，大法官僅促政府訂期籌財逐年徵收補償，未賦予地主直接請求徵收補償之權，故(B)錯誤；另(C)符釋字第440號意旨。"
+    }
   },
   {
     "q_id": "LE-113-02",
@@ -33,7 +36,10 @@
       "D": "公民投票"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依釋字第721號，憲法民主國原則下落實民主選舉之基本原則為「主權在民、民意政治與責任政治」，藉定期改選回應民意並負政治責任，不含直接民主之「公民投票」。"
+    }
   },
   {
     "q_id": "LE-113-03",
@@ -51,7 +57,10 @@
       "D": "國家有保障扶助並促進原住民族發展之義務"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依釋字第719號，該強制進用及繳納代金規定「已限制」廠商之營業自由與財產權，惟國家負扶助原住民族義務，限制符比例與平等原則而合憲，故(A)稱未限制錯誤。"
+    }
   },
   {
     "q_id": "LE-113-04",
@@ -69,7 +78,10 @@
       "D": "立法院應有一定數額之原住民委員"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "憲法增修條文第4條第1項明定立法院應有平地及山地原住民立委各3人；至(A)自治區、(B)公務員比例、(C)原民會設置，均屬法律層次規定，非憲法增修條文所明定。"
+    }
   },
   {
     "q_id": "LE-113-05",
@@ -87,7 +99,10 @@
       "D": "現役軍人犯罪得選擇由軍事法院或刑事法院審判"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依現行軍事審判法第1條，現役軍人僅於「戰時」犯軍法始受軍事審判，非戰時一律由普通法院審判；(A)義務役亦屬現役軍人、(B)軍中文職非現役軍人、(D)不得自選法院。"
+    }
   },
   {
     "q_id": "LE-113-06",
@@ -105,7 +120,10 @@
       "D": "促進防衛性民主"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依釋字第509、644號，言論自由具實現自我、溝通意見、追求真理及監督政治社會活動等功能；(D)「防衛性民主」旨在限制危害憲政秩序之政黨或言論，非言論自由功能。"
+    }
   },
   {
     "q_id": "LE-113-07",
@@ -123,7 +141,10 @@
       "D": "禁止非視障者從事按摩行業"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依釋字第649號，禁止非視障者從事按摩業過度限制工作權與平等權，宣告違憲；(A)憲法第134條、(B)釋字第768號、(C)釋字第719號均認未牴觸平等原則。"
+    }
   },
   {
     "q_id": "LE-113-08",
@@ -141,7 +162,10 @@
       "D": "婚姻自由"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "憲法第22條非明文權利中，大法官已承認名譽權（釋字第656號）、隱私權（釋字第603號）及婚姻自由（釋字第748號），尚未承認「請求安樂死之權利」。"
+    }
   },
   {
     "q_id": "LE-113-09",
@@ -159,7 +183,10 @@
       "D": "司法院大法官"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依憲法第56條，行政院各部會首長（如文化部部長）由行政院長提請總統任命；(A)監委與(D)大法官由總統提名經立法院同意任命，(B)立法院長由立委互選產生。"
+    }
   },
   {
     "q_id": "LE-113-10",
@@ -177,7 +204,10 @@
       "D": "關稅務人員懲處"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依公務人員保障法第3、102條，考試院保訓會主管公務人員保障事件；「公立大學教師」非屬適用或準用對象，不續聘應依教師法向教評申訴會申訴或循行政爭訟救濟。"
+    }
   },
   {
     "q_id": "LE-113-11",
@@ -195,7 +225,10 @@
       "D": "違憲政黨之解散"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依憲法第77、78條及增修條文第5條，司法院掌理訴訟審判、非訟、公務員懲戒與違憲政黨解散；(C)刑事案件偵查屬法務部檢察機關職權，歸行政權而非司法權。"
+    }
   },
   {
     "q_id": "LE-113-12",
@@ -213,7 +246,10 @@
       "D": "立法院認為總統違法失職，向憲法法庭提出彈劾案"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "憲法訴訟法第84條僅許「人民」聲請統一解釋法令，已刪除舊法機關聲請統一解釋制度，故(A)不得聲請；(B)第49條、(C)第82條、(D)第68條均得聲請憲法法庭裁判。"
+    }
   },
   {
     "q_id": "LE-113-13",
@@ -231,7 +267,10 @@
       "D": "規範若有因地制宜之需要，中央法規無論就組織法或作用法均不得以法律予以規範"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依111年憲判字第6號及地制法第30條，自治條例須符權限劃分、法律優位及比例原則；惟涉及全國一致或跨區事項時，中央仍得以法律規範，(D)稱中央均不得規範錯誤。"
+    }
   },
   {
     "q_id": "LE-113-14",
@@ -249,7 +288,10 @@
       "D": "國家保護義務"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依釋字第445號，國家除消極不干預集會自由（防禦功能）外，尚負積極提供適當場所、維持秩序並排除第三人干擾之義務，此即基本權利之「國家保護義務」。"
+    }
   },
   {
     "q_id": "LE-113-15",
@@ -267,7 +309,10 @@
       "D": "立法院通過興建電廠之個別性法律，並非憲法所不許"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依釋字第520號，新任總統或閣揆「得」因施政方針變更而調整先前政策，惟停建涉及重要政策變更須向立法院報告並備質詢，並非「不得變更先前政策」，故(B)錯誤。"
+    }
   },
   {
     "q_id": "LE-113-16",
@@ -285,7 +330,10 @@
       "D": "刑法第 131 條之圖利罪"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "刑法第134條規定，公務員假借職務上權力、機會或方法故意犯瀆職罪章以外之罪者，加重其刑至二分之一；本案不涉賄賂(121、122)或財產圖利(131)，應依第134條加重。"
+    }
   },
   {
     "q_id": "LE-113-17",
@@ -303,7 +351,10 @@
       "D": "雇主應使勞工於工作時間得請假外出另謀工作，請假時數每星期不得超過 2 日之工作時間，請假期間之工資照給"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "勞基法第11條第5款「不能勝任」屬資遣，須依第16條預告、給謀職假及第17條資遣費，無30日除斥期間；「知悉起30日內」係第12條懲戒解僱之限制，故(B)錯誤。"
+    }
   },
   {
     "q_id": "LE-113-18",
@@ -321,7 +372,10 @@
       "D": "對於非跨國婚姻媒合，並未禁止要求或期約報酬，屬於合理的差別待遇，合憲"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依釋字第802號，禁跨國婚媒收報酬僅屬職業「執行方式」限制，非禁止該職業，故採寬鬆「合理關聯」審查即合憲，而非實質關聯，(A)錯誤；(B)(C)(D)皆符解釋意旨。"
+    }
   },
   {
     "q_id": "LE-113-19",
@@ -339,7 +393,10 @@
       "D": "就廢除奢侈稅進行創制"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依公民投票法第2條，重大政策之創制或複決（如重大公共建設規劃方向）得公投；同條第4項明定「預算、租稅、薪俸及人事事項」不得公投，故(A)(B)(D)皆不可。"
+    }
   },
   {
     "q_id": "LE-113-20",
@@ -357,7 +414,10 @@
       "D": "宣告死刑或無期徒刑者，得不宣告褫奪公權"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依刑法第37條第1項，宣告死刑或無期徒刑者，「應」宣告褫奪公權終身（義務性宣告，非得不宣告），故(D)錯誤；(A)從刑為褫奪公權、(C)沒收為獨立法律效果皆正確。"
+    }
   },
   {
     "q_id": "LE-113-21",
@@ -375,7 +435,10 @@
       "D": "閉鎖型股份有限公司得接受信用出資"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依公司法第156條第5項，股東出資除現金外得以公司所需財產、技術抵充。(A)不得同時發行票面與無票面股；(C)非公發票面股不得折價發行；(D)閉鎖型禁信用出資。"
+    }
   },
   {
     "q_id": "LE-113-22",
@@ -393,7 +456,10 @@
       "D": "統一解釋法律及命令案件"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依憲法訴訟法第1條，憲法法庭審理憲法審查、機關爭議、總統副總統「彈劾」、政黨解散、地方自治保障及統一解釋；「罷免」係由立院提案交公民投票，非憲法法庭審理。"
+    }
   },
   {
     "q_id": "LE-113-23",
@@ -411,7 +477,10 @@
       "D": "扶養費給付請求權"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依釋字第107、164號，已登記不動產所有人之回復請求權不適用民法第125條消滅時效；(A)侵權損賠2年/10年，(B)租金與(D)扶養費屬定期給付適用5年時效。"
+    }
   },
   {
     "q_id": "LE-113-24",
@@ -429,7 +498,10 @@
       "D": "法律行為，係乘他人之急迫、輕率或無經驗，使其為財產上之給付或為給付之約定，依當時情形顯失公平者，應向法院於該行為發生後兩年內，聲請撤銷，尚未撤銷判決確定前，其效力未定"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依民法第72條，法律行為背於公序良俗者無效。(B)第71條違強行規定原則無效；(C)第73條不依法定方式無效；(D)第74條暴利行為須於1年內聲請撤銷，撤銷前有效。"
+    }
   },
   {
     "q_id": "LE-113-25",
@@ -447,7 +519,10 @@
       "D": "命令與憲法或法律牴觸者，於不違背公共秩序或善良風俗者，為有效"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依原住民族基本法第6條，政府與原民自治權限爭議由總統府召開協商會議決定。(B)法律由立院通過、總統公布；(C)違憲疑義由司法院解釋；(D)命令牴觸上位法即無效。"
+    }
   },
   {
     "q_id": "LE-113-26",
@@ -465,7 +540,10 @@
       "D": "由具命令備查權限之立法院依職權逕行宣告廢止"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依中央法規標準法第22條第2項但書，命令之廢止由原發布機關為之，原發布機關已裁併者，則由「承受其業務之機關或其上級機關」廢止之。"
+    }
   },
   {
     "q_id": "LE-113-27",
@@ -483,7 +561,10 @@
       "D": "不得宣告法律定期失效，應尊重立法者修法時程之自主安排"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依憲法訴訟法第52條第1項，憲法法庭得判決宣告違憲法規範定期失效，其所定期間，法律位階之法規範不得逾2年，命令位階之法規範不得逾1年。"
+    }
   },
   {
     "q_id": "LE-113-28",
@@ -501,7 +582,10 @@
       "D": "目的性擴張"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "因法律存在漏洞，基於規範目的將法條適用範圍擴大至文義所未涵蓋處，屬漏洞填補中之「目的性擴張」；與比附類似案例的「類推適用」或縮小文義的「目的性限縮」不同。"
+    }
   },
   {
     "q_id": "LE-113-29",
@@ -519,7 +603,10 @@
       "D": "受輔助宣告人仍具遺囑見證人之資格"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依民法第1111條，法院得選定一人或數人為監護人。(A)尚能辨識僅能力不足應為輔助宣告；(B)受輔助人為完全行為能力人；(D)第1198條受輔助人不得任遺囑見證人。"
+    }
   },
   {
     "q_id": "LE-113-30",
@@ -537,7 +624,10 @@
       "D": "對於他人已登記之不動產，無法因取得時效完成，而取得該不動產之所有權"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依民法第769、770條，不動產取得時效限於「他人未登記之不動產」，故(D)正確。(A)第771條會中斷；(B)僅得請求登記為所有人；(C)動產取得時效原則10年（善意5年）。"
+    }
   },
   {
     "q_id": "LE-113-31",
@@ -555,7 +645,10 @@
       "D": "original"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "original 意為「原本的、最初的」，句意為許多英文單字的原始意義數世紀以來已流失。干擾字：bankrupt 破產的、diligent 勤勉的、envious 嫉妒的。"
+    }
   },
   {
     "q_id": "LE-113-32",
@@ -573,7 +666,10 @@
       "D": "thorough"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "thorough 意為「徹底的、透徹的」，指王后透徹了解國王性格而始終掌握主導權。干擾字：compiling 編纂、incapable 無能的、reckless 魯莽的。"
+    }
   },
   {
     "q_id": "LE-113-33",
@@ -591,7 +687,10 @@
       "D": "prohibited"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "preside over 為固定片語「主持（會議）」，句意為會議由財政部長主持以討論全國加稅。干擾字：presume 假定、propel 推動、prohibit 禁止。"
+    }
   },
   {
     "q_id": "LE-113-34",
@@ -609,7 +708,10 @@
       "D": "unconscious"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "be unconscious of「未察覺」，指人們常未察覺傷人話的影響。另：alternative 替代的、educational 教育的、imaginative 富想像力的。"
+    }
   },
   {
     "q_id": "LE-113-35",
@@ -627,7 +729,10 @@
       "D": "violet"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "native speaker 為固定搭配「母語人士」，與後文 mother tongue（母語）呼應。干擾字：double 雙重的、tragic 悲劇的、violet 紫羅蘭色的。"
+    }
   },
   {
     "q_id": "LE-113-36",
@@ -645,7 +750,10 @@
       "D": "distribute"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "owe A to B 意為「將A歸功於B」，句意為程式設計的重要發明將成功歸功於數學理論。干擾字：oblige 迫使/幫忙、contribute 貢獻、distribute 分配。"
+    }
   },
   {
     "q_id": "LE-113-37",
@@ -663,7 +771,10 @@
       "D": "scenery"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "scenery 意為「風景（不可數）」，呼應 breathtaking（令人屏息的）表寺廟風景美得動人。干擾字：salary 薪水、secrecy 保密、species 物種。"
+    }
   },
   {
     "q_id": "LE-113-38",
@@ -681,7 +792,10 @@
       "D": "sincerely"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "obviously 意為「明顯地」，因後文說明飲食與運動在減重皆扮要角，故兩者明顯重要。干擾字：enviously 嫉妒地、passively 被動地、sincerely 真誠地。"
+    }
   },
   {
     "q_id": "LE-113-39",
@@ -699,7 +813,10 @@
       "D": "intervened"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "irritated 意為「被激怒的、惱火的」，句意為別因他無禮而動怒，他只是想引人注目。干擾字：disregard 忽視、distort 扭曲、intervene 干預。"
+    }
   },
   {
     "q_id": "LE-113-40",
@@ -717,7 +834,10 @@
       "D": "conducts"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "offer condolences「致哀、慰問」(常用複數)，呼應車禍身亡語境。另：conversion 轉換、congratulation 祝賀、conduct 行為。"
+    }
   },
   {
     "q_id": "LE-113-41",
@@ -735,7 +855,10 @@
       "D": "flame"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "rise to fame 為慣用語「成名、聲名大噪」，句意為該得獎者13歲以演員身分走紅。形似干擾字：fan 粉絲/電扇、frame 框架、flame 火焰。"
+    }
   },
   {
     "q_id": "LE-113-42",
@@ -753,7 +876,10 @@
       "D": "required"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "be qualified for 意為「具備……資格」，指僅當地居民有資格享展覽票價折扣。干擾字：account for 佔/解釋、provide for 供養、require 要求。"
+    }
   },
   {
     "q_id": "LE-113-43",
@@ -771,7 +897,10 @@
       "D": "sacrifice"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "sacrifice 意為「犧牲」，句意為該男子決定犧牲個人生活以在事業上出人頭地(get ahead)。干擾字：benefit 使受益、pardon 原諒、relish 喜愛/享受。"
+    }
   },
   {
     "q_id": "LE-113-44",
@@ -789,7 +918,10 @@
       "D": "notorious"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "humorous 意為「幽默的」，由線索 always make me laugh（總逗我笑）即可判斷。干擾字：jealous 嫉妒的、subtle 微妙的、notorious 惡名昭彰的。"
+    }
   },
   {
     "q_id": "LE-113-45",
@@ -807,7 +939,10 @@
       "D": "stingy"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "slippery 意為「濕滑的」，由線索 snow is melting（積雪融化）推知地面濕滑。形似干擾字：stormy 暴風雨的、sticky 黏膩的、stingy 小氣的。"
+    }
   },
   {
     "q_id": "LE-113-46",
@@ -825,7 +960,10 @@
       "D": "ecstasy"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "to one's dismay 意為「令某人沮喪/驚愕的是」，呼應評論揭露公司做出不實誤導宣稱的負面結果。干擾字：relief 欣慰、patriot 愛國者、ecstasy 狂喜。"
+    }
   },
   {
     "q_id": "LE-113-47",
@@ -843,7 +981,10 @@
       "D": "technique"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "marketing technique「行銷手法」，定義漂綠乃藉假資訊促銷之手段。另：capacity 容量、occupation 職業、revenue 營收。"
+    }
   },
   {
     "q_id": "LE-113-48",
@@ -861,7 +1002,10 @@
       "D": "sustainable"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "sustainable「永續、環保的」，呼應關心環境者青睞永續品牌。另：ubiquitous 無所不在、luxurious 奢華、prohibitive 高昂/禁止性。"
+    }
   },
   {
     "q_id": "LE-113-49",
@@ -879,7 +1023,10 @@
       "D": "in other words"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "on the other hand「另一方面」表對比（真心環保 vs 造假漂綠）。另：as a result 結果、for one thing 一來、in other words 換言之。"
+    }
   },
   {
     "q_id": "LE-113-50",
@@ -897,7 +1044,10 @@
       "D": "Judging from"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "本句缺動詞須以原形動詞引導祈使句，Beware of（當心、提防）表提防常見漂綠詞彙；其餘 Along with、Instead of、Judging from 皆非動詞無法獨立成句。"
+    }
   },
   {
     "q_id": "LE-114-01",
@@ -915,7 +1065,10 @@
       "D": "附著於土地之礦，屬於土地所有權人"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依憲法第143條第1項，國家領土內之土地屬於國民全體。(B)第144條公用事業以公營為原則；(C)第145條得依法限制私營事業；(D)第143條第2項土地之礦屬國家所有。"
+    }
   },
   {
     "q_id": "LE-114-02",
@@ -933,7 +1086,10 @@
       "D": "軍事審判官非受刑事或懲戒處分，或依其他法定原因，不得免職"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依釋字第436、704號，軍事審判須符正當法律程序並受司法院終審監督，惟軍法官非憲法第81條之法官，不受「終身職」保障（僅有法定免職保障），故(B)錯誤。"
+    }
   },
   {
     "q_id": "LE-114-03",
@@ -951,7 +1107,10 @@
       "D": "生存權"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依釋字第702號及111年憲判字第11號，教師法解聘、停聘或不續聘規定涉及教師職業執行與任教資格之剝奪，係對憲法第15條「工作權」之限制。"
+    }
   },
   {
     "q_id": "LE-114-04",
@@ -969,7 +1128,10 @@
       "D": "所謂「無記名選舉」，即選票上不能有關於投票人姓名或其他足以辨識投票人資訊之記載，以確保選舉的自主性以及秘密性"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "憲法第134條明文規定各種選舉應設婦女當選名額，屬憲法保障之實質平等（優惠性差別待遇），並不違反第129條之平等選舉原則，故(B)錯誤；其餘三原則定義均正確。"
+    }
   },
   {
     "q_id": "LE-114-05",
@@ -987,7 +1149,10 @@
       "D": "憲法第 22 條保障之權利，限於符合公共道德與善良風俗者"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依釋字第603、664號，人格發展自由屬憲法第22條保障之非明文權利。(A)環境權尚未獲承認；(B)外國人亦受部分保障；(D)係以不妨害社會秩序公共利益為要件。"
+    }
   },
   {
     "q_id": "LE-114-06",
@@ -1005,7 +1170,10 @@
       "D": "解散立法院之命令"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依憲法第37條及增修條文第2條第2項，總統發布命令原則須經行政院長副署，僅(A)(B)(D)三類任免與解散命令免副署；故(C)戒嚴及緊急命令仍須經行政院長副署。"
+    }
   },
   {
     "q_id": "LE-114-07",
@@ -1023,7 +1191,10 @@
       "D": "立法院於臨時會中審議不信任案，非憲法所不許"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依釋字第735號，立法院於臨時會審議不信任案非憲法所不許。(A)釋字第632號認不得消極不行使；(B)釋字第645號認合憲；(C)釋字第729號認偵查中卷證不得調閱。"
+    }
   },
   {
     "q_id": "LE-114-08",
@@ -1041,7 +1212,10 @@
       "D": "創制複決等直接民主權利"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依憲法增修條文第5條第5項，政黨之目的或其行為，危害中華民國之存在或「自由民主之憲政秩序」者為違憲，由憲法法庭審理政黨違憲解散案件。"
+    }
   },
   {
     "q_id": "LE-114-09",
@@ -1059,7 +1233,10 @@
       "D": "大法官參與評議人數 4 分之 3 以上"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依憲法訴訟法第75條第1項，總統、副總統彈劾案宣告彈劾成立之判決，應經「大法官現有總額三分之二以上」同意（且同意人數不得少於9人），未達門檻則不成立。"
+    }
   },
   {
     "q_id": "LE-114-10",
@@ -1077,7 +1254,10 @@
       "D": "民意代表定期改選"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "憲法第75條「立法委員不得兼任官吏」旨在落實「權力分立與制衡原則」（防立法與行政混淆），非國民主權原則；(A)國民參審、(C)公投、(D)定期改選皆屬國民主權實踐。"
+    }
   },
   {
     "q_id": "LE-114-11",
@@ -1095,7 +1275,10 @@
       "D": "如將侮辱職務言論之處罰，限縮至處以罰金刑，即符合比例原則，未違反憲法保障言論自由之意旨"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依113年憲判字第5號，刑法第140條「侮辱職務罪」保護法益不明確且過度限制批評公權力言論，縱僅處罰金刑仍違比例原則而違憲失效，故(D)錯誤。"
+    }
   },
   {
     "q_id": "LE-114-12",
@@ -1113,7 +1296,10 @@
       "D": "國家對人民應不分經濟能力強弱，一律課予相同稅率，方符賦稅公平主義"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依釋字第779號，法定空地排除免徵地價稅符平等原則。(A)釋字第746號認滯納金加息違憲；(B)釋字第426號認特別公課得授權命令定之；(D)應依量能課稅而非單一稅率。"
+    }
   },
   {
     "q_id": "LE-114-13",
@@ -1131,7 +1317,11 @@
       "D": "藥害救濟法「常見且可預期之藥物不良反應」之規定"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依釋字第636號，檢肅流氓條例「品行惡劣、遊蕩無賴」用語過於空泛，違反法律明確性原則違憲；(A)同號合憲、(C)釋字第617號合憲、(D)釋字第767號合憲。"
+    },
+    "amendment_note": "「檢肅流氓條例」已於民國98年（2009年）1月21日廢止。"
   },
   {
     "q_id": "LE-114-14",
@@ -1149,7 +1339,10 @@
       "D": "公務人員任免、考績、級俸、陞遷、褒獎之法制事項"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依憲法增修條文第6條，考試院掌考試及公務人員銓敘、保障、撫卹、退休與任免考績等法制；(B)公務人員違法失職之「糾舉、彈劾」依增修條文第7條屬監察院職權。"
+    }
   },
   {
     "q_id": "LE-114-15",
@@ -1167,7 +1360,10 @@
       "D": "合法，因法律所規定之 50 公尺距離，係法律為保留地方因地制宜空間所設之最低標準，並未禁止直轄市以自治條例為應保持更長距離之規範"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依釋字第738號，電子遊戲場業管理條例50公尺係中央所設最低標準，未禁止直轄市依自治權限因地制宜訂定更長距離（100公尺），合於法律優位與比例原則。"
+    }
   },
   {
     "q_id": "LE-114-16",
@@ -1185,7 +1381,10 @@
       "D": "可經由司法審查加以確認"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依釋字第432、636號，法律明確性原則三標準為「意義非難以理解」、「受規範者所得預見」、「可經司法審查確認」，不要求(A)「無其他解釋可能性」。"
+    }
   },
   {
     "q_id": "LE-114-17",
@@ -1203,7 +1402,11 @@
       "D": "臺北市政府衛生局疾病管制業務作業要點"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依中央法規標準法第2條，法律定名為法、律、條例或通則，(A)特別條例屬立法院通過之「法律」位階最高；(B)裁罰基準與(C)(D)要點均屬「行政規則」，位階較低。"
+    },
+    "amendment_note": "「嚴重特殊傳染性肺炎防治及紓困振興特別條例」施行期間已於民國112年6月30日屆滿廢止，惟本題測驗法律與行政規則之位階區分。"
   },
   {
     "q_id": "LE-114-18",
@@ -1221,7 +1424,10 @@
       "D": "甲的行為構成刑法第 136 條的妨害公務罪未遂"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "刑法第137條妨害考試罪僅限「依考試法舉行之國家考試」，大學學測非屬之，故不成立(B)(C)；甲竊取試題紙本看完銷毀，已破壞原支配並具不法所有意圖，成立竊盜罪既遂。"
+    }
   },
   {
     "q_id": "LE-114-19",
@@ -1239,7 +1445,10 @@
       "D": "除與公司有特別約定外，董事不得向公司請求報酬"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依公司法第111條第3項，有限公司董事「得」將出資轉讓他人，僅須經其他股東表決權2/3以上同意，非不得轉讓，故(C)錯誤；(A)(B)(D)皆符公司法第108條規定。"
+    }
   },
   {
     "q_id": "LE-114-20",
@@ -1257,7 +1466,10 @@
       "D": "終身定期金契約"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依民法第421條，動產租賃契約為諾成不要式契約；(B)合會契約（第709-3條）、(C)人事保證（第756-1條）、(D)終身定期金（第730條）均須以書面為之，屬法定要式行為。"
+    }
   },
   {
     "q_id": "LE-114-21",
@@ -1275,7 +1487,10 @@
       "D": "3 年內"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依民法第949條第1項，遺失物等非基於原占有人意思而喪失占有者，原占有人自喪失占有之時起「2年以內」，得向善意受讓之現占有人請求回復其物。"
+    }
   },
   {
     "q_id": "LE-114-22",
@@ -1293,7 +1508,10 @@
       "D": "死刑判決須有 6 票以上同意，國民法官與法官雙方都須有同意票"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依國民法官法第83條，有罪與死刑認定均須達2/3以上（6票以上）且「同時包含國民法官與法官雙方同意票」；(A)僅法官3票同意且無國民法官同意，應為無罪判決，故錯。"
+    }
   },
   {
     "q_id": "LE-114-23",
@@ -1311,7 +1529,10 @@
       "D": "生死不明已滿 1 年"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依民法第1052條第1項，裁判離婚事由包含重婚(第1款)、不治惡疾(第7款)、故意犯罪判刑逾6月確定(第10款)，而生死不明須「已逾3年」(第9款)，非1年，故(D)錯。"
+    }
   },
   {
     "q_id": "LE-114-24",
@@ -1329,7 +1550,10 @@
       "D": "勞工應透過職業工會參加勞工保險"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依勞工保險條例第6條第3項，原僱用5人以上之強制投保單位，嗣後員工減至4人以下時，勞工仍「應於原投保單位繼續參加勞工保險」，雇主不得任意辦理退保。"
+    }
   },
   {
     "q_id": "LE-114-25",
@@ -1347,7 +1571,10 @@
       "D": "絕對權"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "「抗辯權」（如時效抗辯、同時履行抗辯）係妨礙或拒絕他人行使請求權之對抗權；(A)支配權直接支配客體、(C)形成權單方變動法律關係、(D)絕對權具對世效力。"
+    }
   },
   {
     "q_id": "LE-114-26",
@@ -1365,7 +1592,10 @@
       "D": "拘留"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "刑法第33條之拘役、罰金為主刑，第36條之褫奪公權為從刑，均屬刑事制裁；拘留則係社會秩序維護法第19條所定之行政罰，非刑事制裁。"
+    }
   },
   {
     "q_id": "LE-114-27",
@@ -1383,7 +1613,10 @@
       "D": "所有權絕對原則"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "個人主義私法三大原則為所有權絕對、契約自由與過失責任；契約限制、無過失責任及所有權負社會義務，均屬現代社會本位思想對個人主義之修正。"
+    }
   },
   {
     "q_id": "LE-114-28",
@@ -1401,7 +1634,10 @@
       "D": "文義解釋"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "歷史解釋（沿革解釋）係參酌法律修正草案、立法院審議紀錄等立法過程資料以探求立法者真意；題目援引立法院審議刪除過程推論，即屬歷史解釋。"
+    }
   },
   {
     "q_id": "LE-114-29",
@@ -1419,7 +1655,10 @@
       "D": "由繼承人之配偶為見證人所立之代筆遺囑"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依民法第1201條，受遺贈人於遺囑生效前（繼承開始前）死亡者，遺贈不生效力（失效）；其餘違反公序良俗（第72條）或欠缺遺囑法定方式（第73、1190、1198條）皆屬無效。"
+    }
   },
   {
     "q_id": "LE-114-30",
@@ -1437,7 +1676,10 @@
       "D": "丁恐嚇已離婚分居之前配偶之再婚對象"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依家庭暴力防治法第3條及第63條之1，前配偶、直系血親（不限同居）及曾有親密關係之成年伴侶均受規範；前配偶之再婚對象非家庭成員，故不適用本法。"
+    }
   },
   {
     "q_id": "LE-114-31",
@@ -1455,7 +1697,10 @@
       "D": "haze"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "vary 意為「變化、不同」，vary from place to place 為固定搭配「因地而異」；干擾項 stay（停留）、trim（修剪）、haze（使朦朧）皆不合句意。"
+    }
   },
   {
     "q_id": "LE-114-32",
@@ -1473,7 +1718,10 @@
       "D": "drowsy"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "drowsy 意為「昏昏欲睡的、嗜睡的」，呼應過敏藥（allergy pills）副作用致考試失常；ambitious（有抱負的）、bright（聰明的）、elastic（有彈性的）不合。"
+    }
   },
   {
     "q_id": "LE-114-33",
@@ -1491,7 +1739,10 @@
       "D": "frustrates"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "amplify 意為「放大、加劇」，句意為攀升的失業率加劇了疫情的負面影響；eliminates（消除）、deletes（刪除）、frustrates（使受挫）語意不符。"
+    }
   },
   {
     "q_id": "LE-114-34",
@@ -1509,7 +1760,10 @@
       "D": "upmost"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "original 意為「原始的」，指加工食品為保鮮或美味而改變其原始狀態；ultimate（最終的）、transformed（已轉變的）、upmost（最高的）均不符語境。"
+    }
   },
   {
     "q_id": "LE-114-35",
@@ -1527,7 +1781,10 @@
       "D": "asset"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "asset 意為「資產、寶貴資源」，指企業將數據視為取得市場競爭優勢的資產；academy（學院）、ingredient（原料）、overpass（天橋）皆不合句意。"
+    }
   },
   {
     "q_id": "LE-114-36",
@@ -1545,7 +1802,10 @@
       "D": "shortage"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "shortage 意為「短缺、不足」，呼應「援助甚少」與「處境危急（dire）」；device（裝置）、plenty（大量，且不加 a）、realm（領域）語意或文法不符。"
+    }
   },
   {
     "q_id": "LE-114-37",
@@ -1563,7 +1823,10 @@
       "D": "reception"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "reception 意為「招待會、宴會」，wedding reception 為固定搭配「婚宴」；discussion（討論）、permission（允許）、invitation（邀請）皆不合。"
+    }
   },
   {
     "q_id": "LE-114-38",
@@ -1581,7 +1844,10 @@
       "D": "retreat"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "remedy 意為「療法、補救良方」，soothing remedy for a sore throat 指舒緩喉嚨痛的方法；reform（改革）、remark（評論）、retreat（撤退）不合。"
+    }
   },
   {
     "q_id": "LE-114-39",
@@ -1599,7 +1865,10 @@
       "D": "primitive"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "primitive 意為「原始的」，呼應後文主要仰賴農耕與狩獵的生活型態；developed（已開發的）、complex（複雜的）、primary（主要的、初等的）均不合語意。"
+    }
   },
   {
     "q_id": "LE-114-40",
@@ -1617,7 +1886,10 @@
       "D": "overcame"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "overcame 為 overcome（克服、戰勝）之過去式，overcome hardship 指「克服艱難」；achieved（達成）、represented（代表）、obtained（獲得）不搭。"
+    }
   },
   {
     "q_id": "LE-114-41",
@@ -1635,7 +1907,10 @@
       "D": "whose"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "非限定關係子句修飾先行詞 event，後方子句語意結構完整，表「在該活動中（in the event）」須用 in which；in that 表「因為」，whose 表所屬，皆不合。"
+    }
   },
   {
     "q_id": "LE-114-42",
@@ -1653,7 +1928,10 @@
       "D": "take part in"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "take part in 意為「參加」，指服務生穿傳統服裝參加競賽；干擾項 fight against（對抗）、come to terms with（妥協接受）、approve of（贊成）皆不合。"
+    }
   },
   {
     "q_id": "LE-114-43",
@@ -1671,7 +1949,10 @@
       "D": "get off"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "win 意為「贏得」，win the race 表「贏得比賽」；become（成為）語意不合，stand out（脫穎而出）為不及物動詞片語不得直接加受詞，get off（下車）不合。"
+    }
   },
   {
     "q_id": "LE-114-44",
@@ -1689,7 +1970,10 @@
       "D": "offenses"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "tragedies 意為「悲劇、慘事」，呼應後句「水灑出、杯子掉落」的競賽突發慘況；witnesses（目擊者）、explosives（爆裂物）、offenses（冒犯、違法行為）皆不合。"
+    }
   },
   {
     "q_id": "LE-114-45",
@@ -1707,7 +1991,10 @@
       "D": "open"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "be open to 意為「對……開放」，指該競賽開放專業人員、學徒及兼職實習服務生參加；alien（陌生的）、prime（首要的）、exhausted（精疲力竭的）皆不合語意。"
+    }
   },
   {
     "q_id": "LE-114-46",
@@ -1725,7 +2012,10 @@
       "D": "She showed him the true meaning of bravery and hope."
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "第1、2段指出吃得好對邱吉爾極為重要，而廚師 Landemare 熟知他的飲食喜惡且廚藝能滿足他挑剔的味蕾（discerning palate），故選(B)。"
+    }
   },
   {
     "q_id": "LE-114-47",
@@ -1743,7 +2033,10 @@
       "D": "The sense of humor Churchill displayed at his dining table."
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "末段主旨說明邱吉爾善用晚宴進行政治辯論、爭取對手及說服美蘇盟友，發揮會議桌以外的政治外交價值，故選(A)晚宴的政治價值。"
+    }
   },
   {
     "q_id": "LE-114-48",
@@ -1761,7 +2054,10 @@
       "D": "Gourmet, statesman, prime minister."
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "文中以 prime minister（首相）、statesman（政治家）、gourmet（美食家）指稱邱吉爾；ally指盟友、fromagerie指起司店、supplier指供應商。"
+    }
   },
   {
     "q_id": "LE-114-49",
@@ -1779,7 +2075,10 @@
       "D": "Food"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "原句為「應給予身體（the body）美好食物，使靈魂渴望棲居其中（dwell in it）」，依語意及指代關係，it 係指前文的 body（身體）。"
+    }
   },
   {
     "q_id": "LE-114-50",
@@ -1797,7 +2096,10 @@
       "D": "Churchill liked to end his dinner with Cheddar."
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "第2段末句指在魚與貝類（shellfish）間他會選後者（the latter），故(A)正確；他喜愛傳統英菜、不愛甜點，且鍾愛 Stilton 起司而非 Cheddar，故(B)(C)(D)誤。"
+    }
   },
   {
     "q_id": "LE-115-01",
@@ -1815,7 +2117,10 @@
       "D": "法律優越原則"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依司法院釋字第432、594號等解釋，法律以抽象概念表示時，須符合「意義非難以理解、受規範者可預見、可經司法審查確認」三要件，此即法律明確性原則。"
+    }
   },
   {
     "q_id": "LE-115-02",
@@ -1833,7 +2138,10 @@
       "D": "我國近年來大多藉由制定「某某公約施行法」之方式，使國際人權公約之規定具有國內法律之效力"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依釋字第329號解釋及條約締結法第3條，條約包含條約、公約或「協定」等名稱，凡涉及國家重要事項或人民權利義務且具法律效力之國際書面協定均屬之，非僅限條約或公約，故(B)錯誤。"
+    }
   },
   {
     "q_id": "LE-115-03",
@@ -1851,7 +2159,10 @@
       "D": "國家目標條款"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依司法院釋字第578號解釋意旨，憲法第153條第1項明定國家「應制定保護勞工及農民之法律」，屬課予立法者作為義務之「憲法委託」條款，故選(A)。"
+    }
   },
   {
     "q_id": "LE-115-04",
@@ -1869,7 +2180,10 @@
       "D": "立法禁止特定宗教教徒之宗教服飾"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "憲法第13條保障宗教信仰與結社自主（釋字第573號）並要求國家中立；(A)(C)(D)均干預宗教自由，(B)依文資法指定文化資產係出於中立公益目的，未侵害宗教自由。"
+    }
   },
   {
     "q_id": "LE-115-05",
@@ -1887,7 +2201,10 @@
       "D": "立法對室內之集會，不得有任何限制"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依釋字第445、718號解釋，集會自由非絕對權利，縱為室內集會，國家基於公共安全、消防等公益，仍得依憲法第23條為必要限制，非「不得有任何限制」，故(D)錯誤。"
+    }
   },
   {
     "q_id": "LE-115-06",
@@ -1905,7 +2222,10 @@
       "D": "立法者應本於主權在民及權力分立等原則，就公正客觀審核公民投票提案之組織妥為規範"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依公民投票法第15條第2項，立法院就重大政策之創制或複決，經院會通過後亦得交付中選會辦理公投，非不可自行提案，故(A)錯誤；(B)(C)(D)均符釋字第645號意旨。"
+    }
   },
   {
     "q_id": "LE-115-07",
@@ -1923,7 +2243,10 @@
       "D": "法律明確性原則"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依司法院釋字第715號解釋，國防部簡章不分犯罪情節與故意過失，一律禁止曾受刑之宣告者報考志願士兵，逾越必要程度，牴觸憲法第23條比例原則及第18條服公職權。"
+    }
   },
   {
     "q_id": "LE-115-08",
@@ -1941,7 +2264,10 @@
       "D": "對於租稅之客體劃定、稅基計算、評定或稅率設定等事項，立法機關雖具有廣泛形成空間，但租稅課徵不得根本動搖財產之存續"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依憲法法庭判決（如113年憲判字第11號）意旨，立法機關為達成特定經濟或社會政策目的，在具正當理由且符比例原則下，得就相同負稅能力者為合理差別待遇，非一律違憲，故(B)錯誤。"
+    }
   },
   {
     "q_id": "LE-115-09",
@@ -1959,7 +2285,10 @@
       "D": "警察大學之入學資格限制係為提升警政素質，屬於具有重要公共利益之目的"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依司法院釋字第626號解釋，警大碩士班排除色盲入學，符合提升警政素質之重要公益且手段與目的具實質關聯，未違反平等權，亦「未侵害」人民受教育權，故(A)錯誤。"
+    }
   },
   {
     "q_id": "LE-115-10",
@@ -1977,7 +2306,10 @@
       "D": "管理自身健康風險之自主決定權"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依111年憲判字第19號判決（健保停復保案），人民選擇以積蓄、商業保險或親友接濟等方式因應疾病意外風險，屬憲法第22條保障之「管理自身健康風險之自主決定權」。"
+    }
   },
   {
     "q_id": "LE-115-11",
@@ -1995,7 +2327,10 @@
       "D": "總統的國家機密特權，源於行政權固有權能，應為憲法上絕對權力，其他機關應予尊重，不得以任何方式要求總統陳述相關證言或提出相關證物"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依釋字第468號解釋，非政黨推薦之正副總統候選人須連署並繳保證金之規定合憲，故(A)正確；(B)聲請人為總統、(C)參謀總長為國防部長幕僚長、(D)國家機密特權非絕對（釋字627）。"
+    }
   },
   {
     "q_id": "LE-115-12",
@@ -2013,7 +2348,10 @@
       "D": "國家通訊傳播委員會"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "中選會、公平會與NCC皆屬獨立機關，委員由行政院長提名經立法院同意任命；金管會已改制非獨立機關，依其組織法第8條，委員由行政院長提請總統任命，無須立法院同意。"
+    }
   },
   {
     "q_id": "LE-115-13",
@@ -2031,7 +2369,10 @@
       "D": "考績"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依憲法增修條文第6條第1項，考試院掌理公務人員保障及任免、考績等法制事項；公務員之「懲戒」則依憲法第77條歸屬司法院（懲戒法院）掌理，故選(C)。"
+    }
   },
   {
     "q_id": "LE-115-14",
@@ -2049,7 +2390,10 @@
       "D": "審理地方自治保障案件"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依憲法訴訟法第47條，法規範憲法審查原則上僅由「國家最高機關」（如行政院）聲請，下級行政機關應層轉最高機關辦理，並非「任何行政機關」皆得逕行聲請，故(C)錯誤。"
+    }
   },
   {
     "q_id": "LE-115-15",
@@ -2067,7 +2411,10 @@
       "D": "鄉（鎮、市）"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依憲法第124、126條，縣議員與縣長由縣民選舉產生；憲法增修條文第9條已將省虛級化，而直轄市（憲法第118條）及鄉鎮市之民選規定均係由地方制度法另定，故選(B)。"
+    }
   },
   {
     "q_id": "LE-115-16",
@@ -2085,7 +2432,10 @@
       "D": "憲法修正後，行政院院長由總統提名，經立法院同意後任命之"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "我國最近一次成功修憲為民國94年第七次修憲，係經任務型國民大會通過，故(B)正確；(A)18歲公民權複決未過、(C)仍存五權、(D)行政院長由總統直接任命免經立院同意。"
+    }
   },
   {
     "q_id": "LE-115-17",
@@ -2103,7 +2453,10 @@
       "D": "民國 113 年 8 月 3 日"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依中央法規標準法第13條，法律未另定施行日者，自總統公布之日起算至第3日生效；113年7月31日公布（第1日）、8月1日（第2日）、8月2日（第3日）起生效，故選(C)。"
+    }
   },
   {
     "q_id": "LE-115-18",
@@ -2121,7 +2474,10 @@
       "D": "副總統代行總統職權，其期限不得逾三個月"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依憲法第51條，代行總統職權期限「不得逾三個月」僅適用於「行政院院長」代行之情形；副總統依憲法第49條代行總統職權並無三個月期限限制，故(D)錯誤。"
+    }
   },
   {
     "q_id": "LE-115-19",
@@ -2139,7 +2495,10 @@
       "D": "管收處分"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "勒令歇業係行政罰法第2條所定之「行政制裁」（行政罰），非民事制裁；宣告法人解散（民法第36條）、停止親權（民法第1090條）及強制執行之管收處分均歸屬民事制裁。"
+    }
   },
   {
     "q_id": "LE-115-20",
@@ -2157,7 +2516,10 @@
       "D": "請求權之時效，因行政機關為實現該權利所作成之行政處分而中斷"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依行政程序法第131條，公法請求權時效行政機關為5年、人民為10年，完成即當然消滅（非僅生抗辯權），且因行政機關為實現權利所作之行政處分而中斷，故(D)正確。"
+    }
   },
   {
     "q_id": "LE-115-21",
@@ -2175,7 +2537,10 @@
       "D": "目的解釋"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "111年憲判字第13號判決（健保資料庫案）就條文「無從識別特定之當事人」之字面語意出發，直接排除「可直接識別該個人」之資料型態，係採取文義解釋，故選(A)。"
+    }
   },
   {
     "q_id": "LE-115-22",
@@ -2193,7 +2558,10 @@
       "D": "保證"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "有償契約指雙方互負具對價關係之給付義務，買賣、租賃、承攬均屬之；保證契約（民法第739條）僅由保證人單方對債權人負擔保責任，無對價給付，屬無償契約，故選(D)。"
+    }
   },
   {
     "q_id": "LE-115-23",
@@ -2211,7 +2579,10 @@
       "D": "民眾於電影院觀看電影時，以手機私自錄製螢幕上電影內容的行為，涉及著作權法上的公開上映行為"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依著作權法第3條第1項第12款，陳列書籍供交易流通屬散布行為，故(C)正確；(A)家庭聚會非公眾、(B)重製含暫時性重複製作、(D)盜錄電影屬重製而非公開上映。"
+    }
   },
   {
     "q_id": "LE-115-24",
@@ -2229,7 +2600,10 @@
       "D": "婚生子女出生登記前，夫妻未以書面約定子女從姓或約定不成者，於戶政事務所抽籤決定之"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依民法第1059條第1項，婚生子女出生登記前未約定從姓或約定不成者，於戶政事務所抽籤決定，故(D)正確；(A)第1059條之1已有規定、(B)養子女得維持原姓、(C)成年改姓免父母同意。"
+    }
   },
   {
     "q_id": "LE-115-25",
@@ -2247,7 +2621,10 @@
       "D": "共有物分割請求權，不適用消滅時效規定"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依民法第137條第3項，經確定判決確定之請求權，僅原時效「不滿5年」者重行起算改為5年，原為15年者仍維持15年，非一律改為5年，故(B)錯誤。"
+    }
   },
   {
     "q_id": "LE-115-26",
@@ -2265,7 +2642,10 @@
       "D": "依刑法第 1 條，行為之處罰以行為時法律有明文規定者為限。甲行為時已無通姦罪之處罰，故甲不成立犯罪"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "依刑法第1條罪刑法定原則，行為之處罰以行為時法律有明文規定為限；甲誤認已廢除之通姦罪仍具可罰性，屬「幻覺犯」，並非未遂或不能犯，不成立犯罪，故選(D)。"
+    }
   },
   {
     "q_id": "LE-115-27",
@@ -2283,7 +2663,10 @@
       "D": "法律見解具有原則重要性"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "依法院組織法第51條之2、第51條之3，提案大法庭限於裁判基礎之法律見解有歧異（含積極歧異）或具原則重要性；若僅屬理由上歧異而不影響裁判基礎，不得提案，故選(B)。"
+    }
   },
   {
     "q_id": "LE-115-28",
@@ -2301,7 +2684,10 @@
       "D": "經勞雇雙方合意終止勞動契約之未休日數，雇主才須發給工資"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依勞動基準法第38條第4項，勞工因契約終止而未休畢之特別休假，無論終止原因為何（含自請離職或懲戒解僱），雇主一律應折發工資，故(C)正確。"
+    }
   },
   {
     "q_id": "LE-115-29",
@@ -2319,7 +2705,10 @@
       "D": "被保險人之養子女，其收養登記在保險事故發生時未滿 6 個月者，仍得享有領取保險給付之權利"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "依勞工保險條例第2條，普通事故僅含生育、傷病、失能、老年及死亡給付，無失蹤給付，故(A)正確；(B)第29條不得讓與扣押、(C)第26條不負責任、(D)第63條之3須收養滿6個月。"
+    }
   },
   {
     "q_id": "LE-115-30",
@@ -2337,7 +2726,10 @@
       "D": "訴訟與律師費用"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "依家庭暴力防治法第58條，主管機關得提供被害人房屋租金、醫療與身心治療、訴訟及律師費等補助（保護令亦含醫療等給付）；「隨行安全保護」非本法所定權益或補助項目，故選(C)。"
+    }
   },
   {
     "q_id": "LE-115-31",
@@ -2355,7 +2747,10 @@
       "D": "accomplishment"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "security cameras 意為「安全監視器」，呼應後文「提升社區安全（enhance the safety）」；appetite（食慾）、happiness（快樂）、accomplishment（成就）皆不合。"
+    }
   },
   {
     "q_id": "LE-115-32",
@@ -2373,7 +2768,10 @@
       "D": "indulgent"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "diligent 意為「勤奮的、用功的」，與 intelligent（聰明的）並列呼應好成績；形近干擾項 detergent（清潔劑）、emergent（新興的）、indulgent（縱容的）皆不合。"
+    }
   },
   {
     "q_id": "LE-115-33",
@@ -2391,7 +2789,10 @@
       "D": "urgent"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "urgent 意為「緊急的、迫切的」，與 immediate（立即的）並列形容淹水災區對防雨住所的急迫需求；casual（隨意的）、dense（濃密的）、elastic（有彈性的）不合。"
+    }
   },
   {
     "q_id": "LE-115-34",
@@ -2409,7 +2810,10 @@
       "D": "drought"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "landslide victory 為固定搭配，意為「壓倒性勝利」（landslide 原指土石流）；干擾項 botanical（植物的）、horizontal（水平的）、drought（乾旱）皆不合句意。"
+    }
   },
   {
     "q_id": "LE-115-35",
@@ -2427,7 +2831,10 @@
       "D": "zippers"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "murmurs 意為「低語聲、呢喃聲」，指隔壁傳來的低聲交談聲干擾專注；annuals（年刊、一年生植物）、lotions（乳液）、zippers（拉鍊）皆不合語境。"
+    }
   },
   {
     "q_id": "LE-115-36",
@@ -2445,7 +2852,10 @@
       "D": "mercy"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "pursuit 意為「追求、追尋」，in his pursuit of success 指「在追求事業成功的路上」；virtue（美德）、status（地位）、mercy（仁慈）皆不合語意。"
+    }
   },
   {
     "q_id": "LE-115-37",
@@ -2463,7 +2873,10 @@
       "D": "tactic"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "relief 意為「救濟、賑濟」，disaster relief 為常見搭配「救災、賑災」；干擾項 style（風格）、origin（起源）、tactic（戰術、策略）皆不合句意。"
+    }
   },
   {
     "q_id": "LE-115-38",
@@ -2481,7 +2894,10 @@
       "D": "mended"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "bonded 為 bond（使結合、凝聚情感）之過去式，指相似信念使隊員瞬間緊密團結；coded（編碼）、loaned（借出）、mended（修補）皆不合句意。"
+    }
   },
   {
     "q_id": "LE-115-39",
@@ -2499,7 +2915,10 @@
       "D": "dairy"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "poultry 意為「家禽」，呼應後文提供新鮮雞蛋與雞肉（eggs and chicken）；tension（緊張）、fantasy（幻想）、dairy（乳製品、乳牛業）皆不合。"
+    }
   },
   {
     "q_id": "LE-115-40",
@@ -2517,7 +2936,10 @@
       "D": "surrender"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "surrender 意為「投降、屈服」，surrender to 表「向……投降」，呼應敵軍強大火力；resolve（決心、解決）、contribute（貢獻）、dedicate（奉獻）皆不合。"
+    }
   },
   {
     "q_id": "LE-115-41",
@@ -2535,7 +2957,10 @@
       "D": "Because of"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "Besides 意為「除了……之外（還有）」，與後句 also 呼應，表西洋棋除了有趣外還有諸多益處；Despite（儘管）、Instead of（而非）、Because of（因為）語意不符。"
+    }
   },
   {
     "q_id": "LE-115-42",
@@ -2553,7 +2978,10 @@
       "D": "locally"
     },
     "official_original_answer": "C",
-    "current_valid_answer": "C"
+    "current_valid_answer": "C",
+    "card_explanation": {
+      "one_liner": "mentally 意為「心智上、腦力上」，呼應前句大腦鍛鍊（exercise for the brain）；physically（身體上）、globally（全球地）、locally（在地地）不合。"
+    }
   },
   {
     "q_id": "LE-115-43",
@@ -2571,7 +2999,10 @@
       "D": "demands"
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "demands 意為「要求、需要」，呼應下句 The requirement（這項要求），指棋局需全神貫注；avoids（避免）、tracks（追蹤）、appoints（任命）皆不合。"
+    }
   },
   {
     "q_id": "LE-115-44",
@@ -2589,7 +3020,10 @@
       "D": "by no means"
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "by its nature 意為「本質上」，指西洋棋本質上即屬慢步調遊戲，有助培養耐心；in case（萬一）、in contrast（相反地）、by no means（絕非）皆不合文意。"
+    }
   },
   {
     "q_id": "LE-115-45",
@@ -2607,7 +3041,10 @@
       "D": "empathy"
     },
     "official_original_answer": "A",
-    "current_valid_answer": "A"
+    "current_valid_answer": "A",
+    "card_explanation": {
+      "one_liner": "creativity 意為「創造力」，呼應後句「獨特原創策略、發揮想像力、跳脫框架思考」；dependence（依賴）、sympathy（同情）、empathy（同理心）皆不合。"
+    }
   },
   {
     "q_id": "LE-115-46",
@@ -2625,7 +3062,10 @@
       "D": "Technology is improving and people want fast and eco-friendly travel options."
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "第1段末句明言城市空中交通日益普及，係因科技進步且人們追求快速又環保的移動方式（fast and good for the environment），故選(D)。"
+    }
   },
   {
     "q_id": "LE-115-47",
@@ -2643,7 +3083,10 @@
       "D": "The development of urban air mobility contribute significantly to pollution in cities."
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "第3段首句指出城市空中交通「可能改變城市的建設與規劃（how cities are built and planned）」，故(B)正確；(A)(C)(D)均與文意相反。"
+    }
   },
   {
     "q_id": "LE-115-48",
@@ -2661,7 +3104,10 @@
       "D": "Uncertain."
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "versatile 意為「多用途的、靈活多變的」，由前文可用於緊急救援、送貨與運輸推知與 flexible（靈活的）最接近；difficult（困難）、likely（可能）、uncertain（不確定）不合。"
+    }
   },
   {
     "q_id": "LE-115-49",
@@ -2679,7 +3125,10 @@
       "D": "Upbeat."
     },
     "official_original_answer": "D",
-    "current_valid_answer": "D"
+    "current_valid_answer": "D",
+    "card_explanation": {
+      "one_liner": "末段雖提及法規與起降場挑戰，但展望飛行計程車將比預期更快走入日常、使交通更快更環保，語氣積極樂觀，故選 upbeat（樂觀的）；pessimistic（悲觀）、ironic（諷刺）不合。"
+    }
   },
   {
     "q_id": "LE-115-50",
@@ -2697,6 +3146,9 @@
       "D": "To criticize the inefficiencies of urban transportation systems."
     },
     "official_original_answer": "B",
-    "current_valid_answer": "B"
+    "current_valid_answer": "B",
+    "card_explanation": {
+      "one_liner": "全文介紹城市空中交通（UAM）的運作方式，並探討其緩解塞車、減碳環保、多元用途及改變城市規劃等優勢與發展潛力，故主旨為(B)。"
+    }
   }
 ]

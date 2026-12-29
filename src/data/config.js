@@ -70,15 +70,15 @@ export const BLUEPRINT_15 = [
   { id: "bp4", subj: "消防法規", title: "消防法：火調、刑責、職安與吹哨", coachId: "ch4" },
   { id: "bp5", subj: "消防法規", title: "災害防救法（含114/05最新修正）", coachId: "ch7" },
   { id: "bp6", subj: "消防法規", title: "公共危險物品與可燃性高壓氣體管理", coachId: "ch8" },
-  { id: "bp7", subj: "消防法規", title: "緊急醫療救護法與緊急救護辦法", coachId: "ch7" },
+  { id: "bp7", subj: "消防法規", title: "緊急醫療救護法與緊急救護辦法（佔35%）", coachId: "ch9" },
   { id: "bp8", subj: "火災學", title: "燃燒四面體、閃燃、複燃與沸溢", coachId: "ch5" },
   { id: "bp9", subj: "火災學", title: "火災分類、熱傳遞與煙囪效應", coachId: "ch6" },
-  { id: "bp10", subj: "火災學", title: "電氣火災、化學物質自燃與滅火藥劑", coachId: null },
-  { id: "bp11", subj: "物理化學", title: "力學、流體力學(白努利)與氣體定律", coachId: null },
-  { id: "bp12", subj: "物理化學", title: "熱力學、電學與常見救災化學反應", coachId: null },
-  { id: "bp13", subj: "法學英文", title: "憲法與法學緒論高頻核心條文", coachId: null },
-  { id: "bp14", subj: "法學英文", title: "消防特考高頻單字與克漏字", coachId: null },
-  { id: "bp15", subj: "國文", title: "作文結構模板(佔80%)與應用文測驗", coachId: null }
+  { id: "bp10", subj: "火災學", title: "電氣火災、化學自燃、爆炸與滅火藥劑", coachId: "ch10" },
+  { id: "bp11", subj: "物理化學", title: "物理核心：力學、流體、熱力與電學", coachId: "ch11" },
+  { id: "bp12", subj: "物理化學", title: "化學核心：計量、酸鹼、氧化還原與救災", coachId: "ch12" },
+  { id: "bp13", subj: "法學英文", title: "憲法核心、大法官釋字與法學緒論", coachId: "ch13" },
+  { id: "bp14", subj: "法學英文", title: "警消高頻單字、克漏字文法與閱讀攻略", coachId: "ch14" },
+  { id: "bp15", subj: "國文", title: "作文結構模板(佔80%)、佳句與應用文", coachId: "ch15" }
 ];
 
 export const FINE_MATCH_PAIRS = [

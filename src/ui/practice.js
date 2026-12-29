@@ -1,6 +1,6 @@
 import { FINE_MATCH_PAIRS, SUBJECT_CONFIG } from "../data/config.js";
-import { escapeHtml, formatMMSS } from "../core/utils.js";
-import { renderQuestionCardHtml } from "./questionCard.js";
+import { escapeHtml, formatMMSS, isCorrectAnswer } from "../core/utils.js";
+import { renderFigureHtml, renderQuestionCardHtml } from "./questionCard.js";
 
 export function getFilteredPracticeQs(state, runtime, allQuestions) {
   const pr = state.readingSession.practice;
@@ -123,7 +123,7 @@ export function renderPractice(container, ctx) {
           <div style="font-size:12px;font-weight:900;">🔍 逐題檢討矩陣（點擊題號看解析與口訣）</div>
           <div class="grid-10">
             ${report.qs.map((q, i) => {
-              const ok = report.answers[i] === q.current_valid_answer;
+              const ok = isCorrectAnswer(q, report.answers[i]);
               const isCur = report.reviewIdx === i;
               return `
                 <button type="button" class="matrix-cell" style="background:${ok ? "var(--fire-green)" : "var(--fire-red)"};color:#fff;${isCur ? "outline:2.5px solid var(--fire-navy);" : ""}" data-action="mock-review-idx" data-idx="${i}">
@@ -148,7 +148,7 @@ export function renderPractice(container, ctx) {
         <div class="card col-lg fade-in">
           <div style="font-size:15.5px;font-weight:900;">🏛️ 考選部 111–115 原卷全真模考</div>
           <div style="font-size:11.5px;line-height:1.55;" class="text-muted">
-            直接演練完整年度原卷（自動排除已移出之爆竹煙火舊題），交卷自動幫你在「進度表 → 25 格歷屆矩陣」打卡！
+            直接演練完整年度原卷（自動排除已移出之爆竹煙火舊題；111–112舊制法英自動分卷為50題法學＋50題英文），交卷自動幫你在「進度表 → 25 格歷屆矩陣」打卡！
           </div>
           <div class="row" style="gap:5px;">
             ${years.map((y) => `
@@ -161,6 +161,26 @@ export function renderPractice(container, ctx) {
                 (q) => q.is_past_exam && Number(q.exam_year) === mockYear && q.subject === s.name && q.legal_status !== "OUT_OF_SCOPE_116"
               );
               const done = Boolean(state.pastExamDone[`${mockYear}-${s.id}`]);
+              if (s.id === "law_eng" && paperQs.length > 60) {
+                const lawQs = paperQs.filter((q) => q.q_id.includes("-L"));
+                const engQs = paperQs.filter((q) => q.q_id.includes("-E"));
+                return `
+                  <button type="button" class="card card-press row-between" style="padding:11px 13px;background:var(--fire-mist);" data-action="mock-start-paper" data-year="${mockYear}" data-subjid="${s.id}" data-subfilter="law">
+                    <div style="text-align:left;">
+                      <div style="font-size:12.5px;font-weight:900;">⚖️ ${mockYear}年 法學知識（舊制分卷） ${done ? '<span class="pill pill-green">已考過</span>' : ""}</div>
+                      <div style="font-size:10.5px;" class="text-muted">${lawQs.length} 題（憲法＋法緒）• 限時 60 分鐘</div>
+                    </div>
+                    <span class="text-red" style="font-size:12px;font-weight:900;">開考 ➔</span>
+                  </button>
+                  <button type="button" class="card card-press row-between" style="padding:11px 13px;background:var(--fire-mist);" data-action="mock-start-paper" data-year="${mockYear}" data-subjid="${s.id}" data-subfilter="eng">
+                    <div style="text-align:left;">
+                      <div style="font-size:12.5px;font-weight:900;">🔤 ${mockYear}年 英文（舊制分卷） ${done ? '<span class="pill pill-green">已考過</span>' : ""}</div>
+                      <div style="font-size:10.5px;" class="text-muted">${engQs.length} 題（字彙・克漏字・閱讀）• 限時 60 分鐘</div>
+                    </div>
+                    <span class="text-red" style="font-size:12px;font-weight:900;">開考 ➔</span>
+                  </button>
+                `;
+              }
               const mins = paperQs.length >= 40 ? 60 : paperQs.length >= 20 ? 30 : 15;
               return `
                 <button type="button" class="card card-press row-between" style="padding:11px 13px;background:var(--fire-mist);" data-action="mock-start-paper" data-year="${mockYear}" data-subjid="${s.id}" ${paperQs.length === 0 ? "disabled" : ""}>
@@ -217,6 +237,7 @@ export function renderPractice(container, ctx) {
           </button>
         </div>
         <div style="font-size:14.5px;font-weight:900;line-height:1.6;">${escapeHtml(q.stem)}</div>
+        ${renderFigureHtml(q)}
         <div class="col">
           ${["A", "B", "C", "D"].map((o) => `
             <button type="button" class="opt-btn ${chosen === o ? "opt-selected" : ""}" data-action="mock-pick" data-opt="${o}">
