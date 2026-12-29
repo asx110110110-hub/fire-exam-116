@@ -421,7 +421,7 @@ const ANIMATIONS = {
               <text x="336" y="122" fill="#E2E8F0" font-size="9.5" text-anchor="middle">堤高</text>
               <text x="336" y="134" fill="#FACC15" font-size="9.5" font-weight="bold" text-anchor="middle">≥0.5m</text>
             </svg>`,
-          caption: "【管理辦法§11、§37~38】儲槽＝容量超過 600 公升且不可移動；第四類室外儲槽防液堤容量須達「最大儲槽容量之 110% 以上」、堤高 ≥ 0.5m、面積 ≤ 8 萬㎡、排水閥平時關閉。"
+          caption: "【管理辦法§6、§37~38】儲槽＝容量超過 600 公升且不可移動；第四類室外儲槽防液堤容量須達「最大儲槽容量之 110% 以上」、堤高 ≥ 0.5m（儲槽合計逾20萬公秉堤高 ≥ 1m）、面積 ≤ 8 萬㎡、排水閥平時關閉。"
         };
       }
       if (step === "distance") {
@@ -670,6 +670,136 @@ const ANIMATIONS = {
             <text x="180" y="133" fill="#FCA5A5" font-size="9.5" text-anchor="middle">🚫 不含醫院急診室內！｜§25 醫療指導醫師｜§21 地方衛生每年定期檢查</text>
           </svg>`,
         caption: "【緊急醫療救護法全流程 6 大條號一次記牢】§12 指揮中心 → §14 1車7人 → §18 出勤2人 → §26 三地點（不含急診室）→ §29 送就近適當醫院 → §34 紀錄存 7 年！"
+      };
+    }
+  },
+  "anim-ev-battery": {
+    title: "🔋 電動車／鋰電池火災：熱失控四階段・劇毒危害・115消防署實證搶救",
+    defaultStep: "runaway",
+    tabs: [
+      { id: "runaway", label: "🔥 熱失控四階段" },
+      { id: "toxicity", label: "☠️ 毒氣與HF危害" },
+      { id: "tactics", label: "🚒 115實證SOP＆禁忌" }
+    ],
+    render(step) {
+      if (step === "toxicity") {
+        return {
+          svg: `
+            <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="175" fill="#0F172A"/>
+              <text x="180" y="18" fill="#FACC15" font-size="10.5" font-weight="bold" text-anchor="middle">UL FSRI 實測：鋰電池熱失控未燃氣體組成＆劇毒二次危害</text>
+
+              <rect x="14" y="28" width="166" height="94" rx="8" fill="#1E293B" stroke="#38BDF8" stroke-width="1.5"/>
+              <text x="97" y="43" fill="#7DD3FC" font-size="9.5" font-weight="bold" text-anchor="middle">排氣主成分（極易閃火爆燃）</text>
+              <text x="22" y="61" fill="#CBD5E1" font-size="9">CO₂</text>
+              <rect x="52" y="52" width="84" height="11" rx="3" fill="#64748B"/>
+              <text x="141" y="61" fill="#E2E8F0" font-size="9" font-weight="bold">29.0%</text>
+
+              <text x="22" y="79" fill="#FEF08A" font-size="9" font-weight="bold">H₂</text>
+              <rect class="svg-pulse" x="52" y="70" width="83" height="11" rx="3" fill="#F59E0B"/>
+              <text x="141" y="79" fill="#FEF08A" font-size="9" font-weight="bold">28.7%</text>
+
+              <text x="22" y="97" fill="#FCA5A5" font-size="9" font-weight="bold">CO</text>
+              <rect x="52" y="88" width="77" height="11" rx="3" fill="#EF4444"/>
+              <text x="141" y="97" fill="#FCA5A5" font-size="9" font-weight="bold">26.7%</text>
+
+              <text x="22" y="114" fill="#A7F3D0" font-size="9">HC</text>
+              <rect x="52" y="105" width="46" height="11" rx="3" fill="#10B981"/>
+              <text x="103" y="114" fill="#A7F3D0" font-size="8.5" font-weight="bold">15.5% 烴類</text>
+
+              <rect x="188" y="28" width="158" height="94" rx="8" fill="#450A0A" stroke="#F87171" stroke-width="1.5"/>
+              <text x="267" y="43" fill="#FCA5A5" font-size="9.5" font-weight="bold" text-anchor="middle">☠️ 兩大隱形致死毒物</text>
+              <text x="196" y="61" fill="#FEF08A" font-size="9.5" font-weight="bold">① 氫氟酸 HF（溶骨阻鈣）</text>
+              <text x="196" y="74" fill="#FECACA" font-size="8.5">LiPF₆ / PVDF 遇水／汗水解</text>
+              <text x="196" y="86" fill="#FECACA" font-size="8.5">50–250 ppm 數分鐘致死！</text>
+              <text x="196" y="102" fill="#93C5FD" font-size="9.5" font-weight="bold">② 正極重金屬微粒</text>
+              <text x="196" y="115" fill="#E0F2FE" font-size="8.5">Ni 鎳超 IDLH(10mg/m³)・Co・Mn</text>
+
+              <rect x="14" y="130" width="332" height="36" rx="7" fill="#3B0764" stroke="#C084FC" stroke-width="1.5"/>
+              <text x="180" y="145" fill="#F3E8FF" font-size="9.5" font-weight="bold" text-anchor="middle">⚠️ H₂ 爆炸範圍 4%–75% 極廣！密閉排氣蓄積遇火源即劇烈爆燃</text>
+              <text x="180" y="159" fill="#DDD6FE" font-size="9" text-anchor="middle">全程（含殘火與移交）強制佩戴 SCBA ＋ 現場立即 Gross Decon 初步水霧除污！</text>
+            </svg>`,
+          caption: "【UL FSRI 氣體實證】鋰電池熱失控釋出近 29% 氫氣（H₂ 爆炸範圍 4–75%）與 27% 一氧化碳；電解質 LiPF₆ 遇水/汗生成劇毒氫氟酸（HF），煙流鎳微粒常超 NIOSH IDLH（10 mg/m³）！"
+        };
+      }
+      if (step === "tactics") {
+        return {
+          svg: `
+            <svg viewBox="0 0 360 178" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="178" fill="#0F172A"/>
+              <text x="180" y="17" fill="#6EE7B7" font-size="10.5" font-weight="bold" text-anchor="middle">消防署 115/09 最新實證搶救 SOP＆三大鐵律禁忌</text>
+
+              <rect x="12" y="26" width="108" height="60" rx="8" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.5"/>
+              <text x="66" y="42" fill="#7DD3FC" font-size="9.5" font-weight="bold" text-anchor="middle">① 快壓車廂明火</text>
+              <text x="66" y="56" fill="#FFF" font-size="9" text-anchor="middle">&lt;75秒 / ≤200加侖</text>
+              <text x="66" y="69" fill="#BAE6FD" font-size="8.2" text-anchor="middle">約757L 阻斷向下延燒</text>
+              <text x="66" y="81" fill="#FDE68A" font-size="8" text-anchor="middle">隔離帶 ≥5m (12.5kW/m²)</text>
+
+              <path class="svg-flow" d="M122 56 L132 56" stroke="#FACC15" stroke-width="2.5"/>
+              <rect x="134" y="26" width="108" height="60" rx="8" fill="#064E3B" stroke="#34D399" stroke-width="1.5"/>
+              <text x="188" y="42" fill="#6EE7B7" font-size="9.5" font-weight="bold" text-anchor="middle">② 管理性燃燒/冷卻</text>
+              <text x="188" y="56" fill="#FFF" font-size="8.5" text-anchor="middle">密封IP67完好→管理燃燒</text>
+              <text x="188" y="69" fill="#A7F3D0" font-size="8.2" text-anchor="middle">破損外露→持續冷卻降溫</text>
+              <text x="188" y="81" fill="#FDE68A" font-size="8" text-anchor="middle">大型儲能 BESS 警戒≥100m</text>
+
+              <path class="svg-flow" d="M244 56 L254 56" stroke="#FACC15" stroke-width="2.5"/>
+              <rect x="256" y="26" width="92" height="60" rx="8" fill="#312E81" stroke="#818CF8" stroke-width="1.5"/>
+              <text x="302" y="42" fill="#C7D2FE" font-size="9.5" font-weight="bold" text-anchor="middle">③ 防復燃移交</text>
+              <text x="302" y="56" fill="#FFF" font-size="8.5" text-anchor="middle">TIC 連續 ≥45 分</text>
+              <text x="302" y="69" fill="#E0E7FF" font-size="8.2" text-anchor="middle">無煙無音降溫</text>
+              <text x="302" y="81" fill="#FDE68A" font-size="8" text-anchor="middle">平板拖吊・淨空≥15m</text>
+
+              <rect x="12" y="95" width="336" height="75" rx="8" fill="#7F1D1D" stroke="#F87171" stroke-width="1.8"/>
+              <text x="180" y="111" fill="#FEF08A" font-size="9.5" font-weight="bold" text-anchor="middle">🚫 116 必考三大救災禁忌（破除舊迷思！）</text>
+              <text x="20" y="128" fill="#FFF" font-size="8.4">❌ 嚴禁室內／地下停車場用滅火毯（蓄 H₂/CO 爆燃）且禁配車底噴嘴！</text>
+              <text x="20" y="144" fill="#FFF" font-size="8.4">❌ 嚴禁撬棒／穿刺噴嘴「刺穿」電池包（防連鎖短路爆炸與高壓觸電）！</text>
+              <text x="20" y="160" fill="#FECACA" font-size="8.4">❌ 嚴禁貿然開冒煙「密閉儲能貨櫃門」（防爆燃）；並截流重金屬廢水！</text>
+            </svg>`,
+          caption: "【消防署 115/09 實證突破】EV 與燃油車自由燃燒 HRR Max 皆約 5–10 MW！勿對密封電池包盲目狂灌水：先 <75 秒快壓車廂、完整密封採管理性燃燒＋周邊防護、室內禁用滅火毯、TIC 監測 ≥45 分鐘＋暫存區 ≥15m 淨空！"
+        };
+      }
+      return {
+        svg: `
+          <svg viewBox="0 0 360 176" xmlns="http://www.w3.org/2000/svg">
+            <rect width="360" height="176" fill="#0F172A"/>
+            <text x="180" y="17" fill="#FACC15" font-size="10.2" font-weight="bold" text-anchor="middle">鋰離子電池「熱失控 (Thermal Runaway)」四階段連鎖機理</text>
+
+            <rect x="10" y="28" width="78" height="84" rx="7" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.5"/>
+            <text x="49" y="44" fill="#7DD3FC" font-size="9.5" font-weight="bold" text-anchor="middle">① SEI 膜分解</text>
+            <text x="49" y="59" fill="#FEF08A" font-size="10" font-weight="bold" text-anchor="middle">80–120℃</text>
+            <text x="49" y="75" fill="#E2E8F0" font-size="8.2" text-anchor="middle">機械/電氣/熱濫用</text>
+            <text x="49" y="88" fill="#CBD5E1" font-size="8.2" text-anchor="middle">負極與電解液反應</text>
+            <text x="49" y="101" fill="#BAE6FD" font-size="8.2" text-anchor="middle">開始放熱產氣</text>
+
+            <path class="svg-flow" d="M90 70 L98 70" stroke="#FACC15" stroke-width="2.5"/>
+            <rect x="100" y="28" width="78" height="84" rx="7" fill="#78350F" stroke="#FBBF24" stroke-width="1.5"/>
+            <text x="139" y="44" fill="#FDE68A" font-size="9.5" font-weight="bold" text-anchor="middle">② 隔膜熔融</text>
+            <text x="139" y="59" fill="#FEF08A" font-size="10" font-weight="bold" text-anchor="middle">130–170℃</text>
+            <text x="139" y="75" fill="#FFF" font-size="8.2" text-anchor="middle">PE/PP 隔膜收縮</text>
+            <text x="139" y="88" fill="#FDE68A" font-size="8.2" text-anchor="middle">正負極內部短路</text>
+            <text x="139" y="101" fill="#FED7AA" font-size="8.2" text-anchor="middle">鼓脹排白煙(H₂/CO)</text>
+
+            <path class="svg-flow" d="M180 70 L188 70" stroke="#F97316" stroke-width="2.5"/>
+            <rect x="190" y="28" width="78" height="84" rx="7" fill="#9A3412" stroke="#FB923C" stroke-width="1.8"/>
+            <text x="229" y="44" fill="#FFEDD5" font-size="9.5" font-weight="bold" text-anchor="middle">③ 正極釋氧</text>
+            <text x="229" y="59" fill="#FEF08A" font-size="10" font-weight="bold" text-anchor="middle">180–250℃</text>
+            <text x="229" y="75" fill="#FFF" font-size="8.2" text-anchor="middle">NMC/NCA 熱分解</text>
+            <text x="229" y="88" fill="#FEF08A" font-size="8.5" font-weight="bold" text-anchor="middle">自行釋放 O₂！</text>
+            <text x="229" y="101" fill="#FED7AA" font-size="8.2" text-anchor="middle">窒息法完全無效</text>
+
+            <path class="svg-flow" d="M270 70 L278 70" stroke="#EF4444" stroke-width="2.5"/>
+            <rect class="svg-pulse" x="280" y="28" width="72" height="84" rx="7" fill="#7F1D1D" stroke="#F87171" stroke-width="2"/>
+            <text x="316" y="44" fill="#FCA5A5" font-size="9.5" font-weight="bold" text-anchor="middle">④ 噴射火焰</text>
+            <text x="316" y="59" fill="#FEF08A" font-size="9.5" font-weight="bold" text-anchor="middle">&gt;300–1000℃</text>
+            <text x="316" y="75" fill="#FFF" font-size="8.2" text-anchor="middle">2.5m 噴射焰</text>
+            <text x="316" y="88" fill="#FECACA" font-size="8.2" text-anchor="middle">熱傳導連鎖擴散</text>
+            <text x="316" y="101" fill="#FEF08A" font-size="8.2" text-anchor="middle">殘餘電能易復燃</text>
+
+            <rect x="12" y="122" width="336" height="44" rx="8" fill="#1E293B" stroke="#F59E0B" stroke-width="1.4"/>
+            <text x="180" y="139" fill="#FDE68A" font-size="8.5" font-weight="bold" text-anchor="middle">🔥 三元鋰(NMC/NCA)自產 O₂；磷酸鐵鋰(LFP)較穩但排氣 H₂ 仍易爆</text>
+            <text x="180" y="155" fill="#CBD5E1" font-size="8.2" text-anchor="middle">&gt;1,000℃ 鋁殼熔融電池脫落・殘餘電能(Stranded Energy)致延遲復燃</text>
+          </svg>`,
+        caption: "【116 S級必背四階段】80–120℃ SEI膜分解 → 130–170℃ 隔膜熔融內短路 → 180–250℃ 正極熱分解「自產 O₂」（窒息法失效元凶！）→ >300–1,000℃ 2.5m 噴射火焰＆連鎖傳播，撲滅後因殘餘電能極易延遲復燃！"
       };
     }
   }

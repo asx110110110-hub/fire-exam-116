@@ -106,14 +106,14 @@ export const SYLLABUS_116_SCOPE = {
       title: "災害防救法（含114/05/28最新修正）",
       weight: "約占法規 12%",
       date: "114/05/28 修正 §3、§22、§48",
-      notes: "災害定義與中央業務主管機關(§2、§3含114增列海纜/管線)、三級防災組織與應變中心(§7~§13)、三級防災計畫(§17~§21)、減災與撤離警戒區(§22、§24、§30)、徵調徵用(§31)、災區協助與國軍支援(§35)、乘災加重與謠言罰則(§53~§56)。"
+      notes: "災害定義與中央業務主管機關(§2、§3配合組改更名農業部/環境部/核安會)、三級防災組織與應變中心(§7四項~§13)、三級防災計畫(§17~§21)、減災增列專業知識培養(§22)、撤離/警戒區與搜救費求償(§24、§30③)、徵調徵用(§31)、災區協助與國軍支援(§35)、乘災加重與謠言罰則(§53~§56)。"
     },
     {
       code: "FIRE-SCI",
       title: "火災學概要（116 四等命題大綱）",
       weight: "筆試加權 35%",
-      date: "聖經版核心架構＋近五年申論趨勢",
-      notes: "燃燒三/四要素與火焰型態、熱傳導(傅立葉)/對流(牛頓冷卻)/輻射(T⁴)計算、建築物火災成長/閃燃/複燃/中性帶與煙囪效應、機械排煙與抽孔(Plugholing)、地下空間與高層火災、油槽沸溢(Boilover)/BLEVE/粉塵爆炸、電氣與靜電火災、自然發火與五大類滅火藥劑。"
+      date: "聖經版核心架構＋近五年申論＋116電動車趨勢",
+      notes: "燃燒三/四要素與火焰型態、熱傳導(傅立葉)/對流(牛頓冷卻)/輻射(T⁴)計算、建築物火災成長/閃燃/複燃/中性帶與煙囪效應、機械排煙與抽孔(Plugholing)、地下空間與高層火災、油槽沸溢(Boilover)/BLEVE/粉塵爆炸、電動車鋰電池熱失控＆搶救實證、電氣與靜電火災、自然發火與五大類滅火藥劑。"
     }
   ],
   excludedOutOfScope: [
@@ -153,15 +153,15 @@ export const DIAGNOSTIC_TAGS = [
   { id: "law_disaster", subjectId: "fire_law", subject: "消防與災害防救法規概要", group: "法規分科", label: "災害防救法", icon: "🌪️", fallbackRe: /災害防救|災害應變中心|警戒區|撤離|徵調|徵用|防救計畫|災害防救會報|謠言|國軍支援/ },
   { id: "type_fine", subjectId: "fire_law", subject: "消防與災害防救法規概要", group: "高頻題型", label: "罰鍰金額＆刑責", icon: "💰", fallbackRe: /罰鍰|罰金|有期徒刑|拘役|停業|廢止許可|吊銷牌照|萬元|千元/ },
   { id: "type_number", subjectId: "fire_law", subject: "消防與災害防救法規概要", group: "高頻題型", label: "期限・距離・倍數數字", icon: "🔢", fallbackRe: /日內|小時|個月|年內|公尺|平方公尺|倍以上|公斤|人以上|半數|保存.*年|複訓/ },
-  { id: "type_amended", subjectId: "fire_law", subject: "消防與災害防救法規概要", group: "高頻題型", label: "112–115 新修法必考", icon: "🆕", fallbackRe: /112|113|114|115|修法|修正|退避權|危害風險標示板|專人|職安|保安監督人|300萬|500萬|1,000萬|1000萬|海纜/ },
+  { id: "type_amended", subjectId: "fire_law", subject: "消防與災害防救法規概要", group: "高頻題型", label: "112–115 新修法必考", icon: "🆕", fallbackRe: /112|113|114|115|修法|修正|退避權|危害風險標示板|專人|職安|保安監督人|300萬|500萬|1,000萬|1000萬|專業知識培養/ },
 
   // 火災學概要（35% 加權主科）
   { id: "sci_combustion", subjectId: "fire_sci", subject: "火災學概要", group: "火災學核心", label: "燃燒基礎＆火焰型態", icon: "🔥", fallbackRe: /燃燒|四面體|連鎖反應|閃火點|著火點|發火溫度|預混|擴散火焰|燃燒界限|燃燒上下限|當量比|理論空氣|化學計量|無焰/ },
   { id: "sci_heat_smoke", subjectId: "fire_sci", subject: "火災學概要", group: "火災學核心", label: "熱傳遞・煙控・煙囪效應", icon: "💨", fallbackRe: /熱傳導|熱對流|熱輻射|傅立葉|史蒂芬|波茲曼|煙囪效應|中性帶|浮力|煙層|羽流|能見度|減光係數|排煙|抽孔|Plugholing/ },
   { id: "sci_building", subjectId: "fire_sci", subject: "火災學概要", group: "火災學核心", label: "建築火災・閃燃・複燃", icon: "🏢", fallbackRe: /閃燃|Flashover|複燃|Backdraft|滾燃|Rollover|通風控制|燃料控制|火載量|開口因子|最盛期|成長期|地下建築|高層建築|區劃/ },
-  { id: "sci_hazmat_exp", subjectId: "fire_sci", subject: "火災學概要", group: "火災學核心", label: "油槽沸溢・爆炸・BLEVE", icon: "💥", fallbackRe: /沸溢|Boilover|濺溢|Slopover|BLEVE|粉塵爆炸|氣體爆炸|蒸氣雲|爆轟|爆燃|油池火災|液面下降|火焰傳播速度|最小點火能量/ },
-  { id: "sci_electric_chem", subjectId: "fire_sci", subject: "火災學概要", group: "火災學核心", label: "電氣・靜電・自然發火", icon: "⚡", fallbackRe: /電氣|短路|過負載|積污導電|金原現象|接觸不良|半斷線|靜電|自然發火|蓄熱|亞麻仁油|賽璐珞|活性碳|發火源/ },
-  { id: "sci_extinguish", subjectId: "fire_sci", subject: "火災學概要", group: "火災學核心", label: "火災分類＆滅火藥劑", icon: "🧯", fallbackRe: /滅火|冷卻|窒息|移除|抑制|A類|B類|C類|D類|K類|水霧|泡沫|二氧化碳|乾粉|海龍|潔淨藥劑|膨脹比|鹼金屬/ },
+  { id: "sci_hazmat_exp", subjectId: "fire_sci", subject: "火災學概要", group: "火災學核心", label: "油槽沸溢・爆炸・BLEVE", icon: "💥", fallbackRe: /沸溢|Boilover|濺溢|Slopover|BLEVE|粉塵爆炸|氣體爆炸|蒸氣雲|爆轟|爆燃|油池火災|液面下降|火焰傳播速度|最小點火能量|電動車|鋰電池|熱失控|氫氟酸|管理性燃燒/ },
+  { id: "sci_electric_chem", subjectId: "fire_sci", subject: "火災學概要", group: "火災學核心", label: "電氣・靜電・鋰電池・自燃", icon: "⚡", fallbackRe: /電氣|短路|過負載|積污導電|金原現象|接觸不良|半斷線|靜電|自然發火|蓄熱|亞麻仁油|賽璐珞|活性碳|發火源|電動車|鋰電池|熱失控|SEI|氫氟酸/ },
+  { id: "sci_extinguish", subjectId: "fire_sci", subject: "火災學概要", group: "火災學核心", label: "火災分類＆滅火藥劑", icon: "🧯", fallbackRe: /滅火|冷卻|窒息|移除|抑制|A類|B類|C類|D類|K類|水霧|泡沫|二氧化碳|乾粉|海龍|潔淨藥劑|膨脹比|鹼金屬|管理性燃燒|滅火毯/ },
   { id: "sci_calc", subjectId: "fire_sci", subject: "火災學概要", group: "火災學核心", label: "公式計算題", icon: "🧮", fallbackRe: /計算|公式|kW|MJ|kJ|kcal|W\/m|℃|K\b|mol|倍|%|公尺|秒|m\/s|kg|莫耳|濃度/ }
 ];
 
@@ -176,7 +176,7 @@ export const BLUEPRINT_15 = [
   { id: "bp8", subj: "火災學", title: "燃燒四面體、閃燃、複燃與沸溢", coachId: "ch5" },
   { id: "bp9", subj: "火災學", title: "火災分類、熱傳遞與煙囪效應", coachId: "ch6" },
   { id: "bp10", subj: "火災學", title: "電氣火災、化學自燃、爆炸與滅火藥劑", coachId: "ch10" },
-  { id: "bp16", subj: "火災學", title: "火災學高頻計算公式與特殊空間（抽孔・地下・靜電）", coachId: "ch16" },
+  { id: "bp16", subj: "火災學", title: "計算公式・抽孔地下・電動車／鋰電池火災（116預測）", coachId: "ch16" },
   { id: "bp11", subj: "物理化學", title: "物理核心：力學、流體、熱力與電學", coachId: "ch11" },
   { id: "bp12", subj: "物理化學", title: "化學核心：計量、酸鹼、氧化還原與救災", coachId: "ch12" },
   { id: "bp13", subj: "法學英文", title: "憲法核心、大法官釋字與法學緒論", coachId: "ch13" },
@@ -187,16 +187,16 @@ export const BLUEPRINT_15 = [
 // 16 組經全國法規資料庫逐條核實之高頻罰鍰配對（含消防法113/11/29、災防法114/05/28、緊醫法）
 export const FINE_MATCH_PAIRS = [
   { id: "m1", law: "消防法", act: "田野引火燃燒未申請許可（消防法§41）", fine: "3千元以下" },
-  { id: "m2", law: "消防法", act: "LPG零售資料/安技人員未複訓限改未改（消防法§42-4）", fine: "3千～1萬5千元" },
+  { id: "m2", law: "消防法", act: "LPG零售資料/安技人員未複訓逕罰並限改（消防法§42-4）", fine: "3千～1萬5千元" },
   { id: "m3", law: "緊醫法", act: "EMT未填救護紀錄表／冒用名稱（緊醫法§47）", fine: "5千～2萬5千元" },
   { id: "m4", law: "消防法", act: "破壞火災現場／拒絕火調（消防法§43）", fine: "6千～10萬元" },
   { id: "m5", law: "消防法", act: "謊報火警／亂打119／不聽救災處置（消防法§36）", fine: "1萬～5萬元" },
   { id: "m6", law: "消防法", act: "不實檢修報告／非營業防火管理限改未改（消防法§38③/§40③）", fine: "2萬～10萬元" },
   { id: "m7", law: "消防法", act: "營業場所未維設備防焰／30倍未訂防災計畫（消防法§37/§42④）", fine: "2萬～30萬元" },
-  { id: "m8", law: "消防法", act: "無照設計監造檢修／明火表演違規（消防法§38①/§41-1）", fine: "3萬～15萬元" },
+  { id: "m8", law: "消防法", act: "無照設計監造測試檢修／明火表演違規（消防法§38①/§41-1）", fine: "3萬～15萬元" },
   { id: "m9", law: "消防法", act: "消防機關職安專責單位限改未改（消防法§43-2）", fine: "3萬～30萬元" },
   { id: "m10", law: "緊醫法", act: "救護車違規濫用警鳴紅燈／超收費用（緊醫法§42）", fine: "6萬～30萬元" },
-  { id: "m11", law: "災防法", act: "強闖災害警戒區／不遵撤離命令（災防法§55）", fine: "5萬～25萬元" },
+  { id: "m11", law: "災防法", act: "無證強闖災害警戒區／違§24②除去物件（災防法§55）", fine: "5萬～25萬元" },
   { id: "m12", law: "緊醫法", act: "救護車擅自設置／未配置2人以上出勤（緊醫法§41）", fine: "10萬～50萬元" },
   { id: "m13", law: "消防法", act: "公危場所位置構造設備不符／未設危害標示板（消防法§42②/§43-1④）", fine: "2萬～150萬元" },
   { id: "m14", law: "消防法", act: "工廠未提供平面配置圖及搶救資訊（消防法§43-1①）", fine: "5萬～300萬元" },

@@ -1329,11 +1329,12 @@ function compressImageToJpeg(file, maxSide = 1400, quality = 0.82) {
 
 document.addEventListener("change", async (e) => {
   const el = e.target;
-  if (el.id === "essay-photo-input") {
+  if (el.id === "essay-photo-input" || el.id === "essay-photo-camera" || el.id === "essay-photo-gallery") {
     const file = el.files?.[0];
     if (!file) return;
     if (!file.type.startsWith("image/")) {
       showToast("⚠️ 請選擇圖片格式（JPG / PNG / HEIC 等）", true);
+      el.value = "";
       return;
     }
     try {
@@ -1343,6 +1344,8 @@ document.addEventListener("change", async (e) => {
       render();
     } catch (err) {
       showToast(`❌ 圖片處理失敗：${err.message}`, true);
+    } finally {
+      el.value = "";
     }
     return;
   }

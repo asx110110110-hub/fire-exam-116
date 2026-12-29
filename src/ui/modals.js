@@ -159,7 +159,7 @@ function renderNumbersSection(title, rows) {
   return `
     <div class="col-sm">
       <div style="font-size:12.5px;font-weight:900;color:var(--fire-navy);">${title}</div>
-      <div style="overflow-x:auto;border:1.5px solid var(--border);border-radius:12px;">
+      <div class="table-scroll">
         <table class="num-table">
           <thead>
             <tr>

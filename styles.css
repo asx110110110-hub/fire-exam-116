@@ -33,9 +33,10 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
-button, input, textarea, select {
+button, a, label, summary, input, textarea, select {
   font-family: inherit;
   color: inherit;
+  touch-action: manipulation;
 }
 
 button {
@@ -66,7 +67,7 @@ button:disabled {
   background: var(--fire-mist);
   box-shadow: 0 0 48px rgba(20, 30, 48, 0.14);
   position: relative;
-  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
 }
 
 /* Header */
@@ -74,6 +75,7 @@ button:disabled {
   position: sticky;
   top: 0;
   z-index: 40;
+  padding-top: env(safe-area-inset-top, 0px);
   background: var(--fire-navy);
   color: #fff;
   box-shadow: 0 4px 16px rgba(20, 30, 48, 0.2);
@@ -123,9 +125,9 @@ button:disabled {
 }
 
 .hdr-btn {
-  padding: 7px 10px;
+  padding: 8px 11px;
   border-radius: 11px;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 900;
   transition: transform 0.12s ease, opacity 0.15s ease;
 }
@@ -201,7 +203,8 @@ button:disabled {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 7px 2px;
+  min-height: 46px;
+  padding: 6px 2px;
   border-radius: 14px;
   color: var(--ink-muted);
   transition: all 0.15s ease;
@@ -310,8 +313,8 @@ button:disabled {
 }
 .btn:active { transform: scale(0.97); }
 .btn-full { width: 100%; }
-.btn-sm { padding: 7px 11px; font-size: 11px; border-radius: 11px; }
-.btn-xs { padding: 4px 8px; font-size: 10px; border-radius: 9px; }
+.btn-sm { padding: 8px 12px; font-size: 12px; border-radius: 11px; }
+.btn-xs { padding: 5px 10px; min-height: 30px; font-size: 11px; border-radius: 9px; }
 .btn-red { background: var(--fire-red); color: #fff; box-shadow: 0 4px 12px rgba(200, 16, 46, 0.26); }
 .btn-navy { background: var(--fire-navy); color: var(--fire-yellow); }
 .btn-navy-white { background: var(--fire-navy); color: #fff; }
@@ -340,14 +343,14 @@ button:disabled {
 .seg-btn.active { background: var(--fire-red); color: #fff; }
 .seg-btn.active-navy { background: var(--fire-navy); color: var(--fire-yellow); }
 
-/* Inputs */
+/* Inputs (16px prevents iOS Safari auto-zoom on focus) */
 .input, .textarea, .select {
   width: 100%;
   padding: 10px 12px;
   border-radius: 13px;
   border: 1.5px solid var(--border);
   background: var(--fire-mist);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 600;
   outline: none;
   transition: border-color 0.15s ease;
@@ -356,13 +359,13 @@ button:disabled {
   border-color: var(--fire-red);
   background: #fff;
 }
-.textarea { resize: vertical; line-height: 1.6; }
+.textarea { resize: vertical; line-height: 1.65; }
 .textarea-dark {
   background: #0F172A;
   color: #86EFAC;
   border-color: #334155;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 11px;
+  font-size: 13px;
 }
 .range-slider {
   width: 100%;
@@ -438,8 +441,15 @@ button:disabled {
 }
 
 /* Law Numbers Quick-Ref Table */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
 .num-table {
   width: 100%;
+  min-width: 440px;
   border-collapse: collapse;
   font-size: 11px;
 }
@@ -509,6 +519,7 @@ button:disabled {
 .svg-flame { transform-box: fill-box; transform-origin: center bottom; animation: flameFlicker 1.2s ease-in-out infinite; }
 .svg-flow { stroke-dasharray: 7 7; animation: dashFlow 1.2s linear infinite; }
 .svg-shock { transform-box: fill-box; transform-origin: center; animation: shockPulse 1.5s ease-out infinite; }
+.svg-pulse { animation: pulse 1.6s ease-in-out infinite; }
 
 /* Stat Box */
 .stat-grid {
@@ -555,17 +566,17 @@ button:disabled {
 /* Question Options */
 .opt-btn {
   width: 100%;
-  padding: 11px 12px;
+  padding: 12px 13px;
   border-radius: 15px;
   border: 2px solid var(--border);
   background: var(--fire-mist);
   text-align: left;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  line-height: 1.5;
+  line-height: 1.55;
   transition: all 0.14s ease;
 }
 .opt-btn:hover:not(:disabled) { border-color: var(--fire-navy); }
@@ -598,7 +609,7 @@ button:disabled {
 }
 .matrix-cell {
   width: 100%;
-  padding: 7px 0;
+  padding: 8px 0;
   border-radius: 10px;
   font-weight: 900;
   font-size: 11px;
@@ -611,10 +622,20 @@ button:disabled {
   display: flex;
   gap: 6px;
   overflow-x: auto;
-  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  padding-bottom: 3px;
   scrollbar-width: none;
 }
+.chip-row > * { scroll-snap-align: start; }
 .chip-row::-webkit-scrollbar { display: none; }
+
+/* Responsive 2-column grid on tablet, 1-column stack on phone */
+.tablet-grid-2 {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
 
 /* Details Accordion */
 .law-details {
@@ -622,7 +643,7 @@ button:disabled {
   border: 1px solid rgba(30, 148, 132, 0.35);
   border-radius: 14px;
   padding: 10px 12px;
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .law-details summary {
   font-weight: 900;
@@ -632,7 +653,7 @@ button:disabled {
 .law-details-body {
   margin-top: 8px;
   color: #334155;
-  line-height: 1.65;
+  line-height: 1.68;
 }
 
 /* Modal */
@@ -645,7 +666,7 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 12px calc(12px + env(safe-area-inset-bottom, 0px));
 }
 .modal-panel {
   background: #fff;
@@ -670,17 +691,20 @@ button:disabled {
   gap: 10px;
 }
 .modal-close {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.16);
   color: #fff;
   font-weight: 900;
-  font-size: 14px;
+  font-size: 15px;
+  flex-shrink: 0;
 }
 .modal-body {
   padding: 14px 16px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -689,7 +713,7 @@ button:disabled {
 /* Toast */
 .toast {
   position: fixed;
-  top: 14px;
+  top: calc(14px + env(safe-area-inset-top, 0px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 150;
@@ -741,4 +765,69 @@ button:disabled {
 @keyframes pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
+}
+
+/* =========================================================================
+   Responsive: Narrow Phones (≤ 390px)
+   ========================================================================= */
+@media (max-width: 390px) {
+  .header-row { padding: 9px 10px 7px; gap: 6px; }
+  .brand-icon { width: 34px; height: 34px; font-size: 16px; }
+  .brand-title { font-size: 14px; }
+  .hdr-btn { padding: 7px 8px; font-size: 10.5px; }
+  .app-main { padding: 11px 10px; gap: 11px; }
+  .card { padding: 13px 12px; }
+  .stat-val { font-size: 15px; }
+  .nav-lbl { font-size: 9.5px; }
+}
+
+/* =========================================================================
+   Responsive: Tablets & iPad (≥ 720px) — Spacious Reading & 2-Column Grids
+   ========================================================================= */
+@media (min-width: 720px) {
+  .app-shell,
+  .app-nav,
+  .modal-panel {
+    max-width: 820px;
+  }
+  .header-row { padding: 12px 20px 10px; }
+  .sync-strip { padding: 6px 20px; font-size: 12px; }
+  .brand-title { font-size: 17px; }
+  .brand-sub { font-size: 12px; }
+  .hdr-btn { padding: 9px 14px; font-size: 12.5px; }
+  .app-main { padding: 18px 20px; gap: 16px; }
+  .card { padding: 18px 20px; }
+  .tablet-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .btn { padding: 12px 16px; font-size: 13.5px; }
+  .btn-sm { padding: 9px 14px; font-size: 13px; }
+  .btn-xs { padding: 6px 12px; min-height: 34px; font-size: 12px; }
+  .opt-btn { font-size: 14.5px; padding: 14px 16px; gap: 12px; }
+  .opt-badge { width: 28px; height: 28px; font-size: 12.5px; }
+  .opt-light-item { font-size: 13.5px; padding: 10px 13px; }
+  .law-details { font-size: 13.5px; padding: 12px 15px; }
+  .anim-box { padding: 15px 16px; }
+  .anim-stage svg { max-width: 580px; margin: 0 auto; }
+  .anim-caption { font-size: 13px; padding: 10px 13px; }
+  .num-table { font-size: 13px; }
+  .num-table th { font-size: 12px; padding: 9px 10px; }
+  .num-table td { padding: 9px 10px; }
+  .stat-val { font-size: 20px; }
+  .stat-lbl { font-size: 11.5px; }
+  .app-nav { padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); gap: 8px; }
+  .nav-btn { flex-direction: row; gap: 6px; min-height: 48px; padding: 8px 10px; }
+  .nav-ico { font-size: 18px; }
+  .nav-lbl { font-size: 12.5px; margin-top: 0; }
+  .nav-badge { top: 4px; right: 6px; }
+}
+
+@media (min-width: 1024px) {
+  .app-shell,
+  .app-nav,
+  .modal-panel {
+    max-width: 880px;
+  }
 }
