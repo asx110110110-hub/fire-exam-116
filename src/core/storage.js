@@ -39,7 +39,7 @@ export function createDefaultPersistedState() {
       lastActivityLabel: "",
       lastActivityAt: null,
       coach: { mode: "list", chId: null, cardIdx: 0, cloakOn: false, revealed: {} },
-      practice: { mode: "card", filter: "ALL", subject: "ALL", year: "ALL", tag: "ALL", unansweredOnly: false, hideOutScope: true, currentQId: null, searchQuery: "" },
+      practice: { mode: "card", filter: "ALL", subject: "ALL", year: "ALL", tag: "ALL", unansweredOnly: false, hideOutScope: true, shuffleMode: false, shuffleOptions: false, shuffleSeed: 1, lawOnlyInLawEng: false, currentQId: null, searchQuery: "" },
       essaySelectedId: "ES-116-01"
     },
     studyLogs: {},        // "YYYY-MM-DD" -> { answers, cardsRead, essays }

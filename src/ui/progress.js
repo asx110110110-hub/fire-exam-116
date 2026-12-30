@@ -1,4 +1,5 @@
 import { BLUEPRINT_15, SUBJECT_CONFIG } from "../data/config.js";
+import { LAWS_MASTER } from "../data/laws.js";
 import { computeProgressMetrics, computeTagDiagnostics } from "../core/scoring.js";
 import { escapeHtml } from "../core/utils.js";
 import { formatLawReadable } from "../core/lawFormat.js";
@@ -64,6 +65,28 @@ export function renderProgress(container, ctx) {
         : "var(--fire-red)";
   const coreContrib = state.progressGaugeMode === "target" ? m.weightedCoreTarget : m.weightedCoreScore;
 
+  // Two-Core-Subject 70% Bank & MOJ 64-Law Coverage Metrics
+  const coreQs = allQuestions.filter(
+    (q) =>
+      q.legal_status !== "OUT_OF_SCOPE_116" &&
+      (q.subject === "消防與災害防救法規概要" || q.subject === "火災學概要")
+  );
+  const coreDoneCount = coreQs.filter((q) => Boolean(state.answeredMap[q.q_id])).length;
+  const coreUnansweredCount = coreQs.length - coreDoneCount;
+  const activeLawKeys = Object.keys(LAWS_MASTER).filter((k) => !LAWS_MASTER[k].outOfScope && k !== "D0120027-OUT");
+  const coveredLawSet = new Set();
+  const practicedLawSet = new Set();
+  for (const q of coreQs) {
+    for (const lid of q.law_ref_ids || []) {
+      if (activeLawKeys.includes(lid)) {
+        coveredLawSet.add(lid);
+        if (state.answeredMap[q.q_id]) practicedLawSet.add(lid);
+      }
+    }
+  }
+  const corePct = coreQs.length > 0 ? Math.round((coreDoneCount / coreQs.length) * 100) : 0;
+  const lawBankPct = activeLawKeys.length > 0 ? Math.round((coveredLawSet.size / activeLawKeys.length) * 100) : 0;
+
   container.innerHTML = `
     <!-- 官方加權 50 / 55 / 60 上榜三線儀表板 -->
     <div class="card card-navy col-lg fade-in">
@@ -118,6 +141,42 @@ export function renderProgress(container, ctx) {
         <div class="pill ${m.displayAvg >= 50 ? "pill-green" : "pill-red"}" style="justify-content:center;padding:6px;">${m.displayAvg >= 50 ? "🟢" : "🔴"} 加權≥50</div>
         <div class="pill ${!m.hasZeroSubject ? "pill-green" : "pill-red"}" style="justify-content:center;padding:6px;">${!m.hasZeroSubject ? "🟢" : "🔴"} 無單科零分</div>
         <div class="pill pill-yellow" style="justify-content:center;padding:6px;">🏃 體測10/9</div>
+      </div>
+    </div>
+
+    <!-- 🔥 只靠兩大主科（70%）穩上檢核卡（v5.0） -->
+    <div class="card card-amber col fade-in">
+      <div class="row-between">
+        <div style="font-size:13px;font-weight:900;color:var(--fire-navy);">🔥 兩大主科（70%）穩上檢核 ＆ 母法覆蓋率</div>
+        <span class="pill ${lawBankPct === 100 ? "pill-green" : "pill-orange"}">母法 ${coveredLawSet.size}/${activeLawKeys.length} 條 (${lawBankPct}%)</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-cell">
+          <div class="stat-lbl">兩大主科總題庫</div>
+          <div class="stat-val text-red" style="font-size:15px;">${coreDoneCount}/${coreQs.length}</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-lbl">已練過母法</div>
+          <div class="stat-val text-green" style="font-size:15px;">${practicedLawSet.size}/${activeLawKeys.length}</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-lbl">主科單靠達標</div>
+          <div class="stat-val" style="font-size:15px;">${coreContrib >= 45.5 ? "🟢 穩上" : `${coreContrib}/45.5`}</div>
+        </div>
+      </div>
+      <div class="bar-track" style="height:7px;">
+        <div class="bar-fill" style="width:${corePct}%;background:linear-gradient(90deg,var(--fire-red),var(--fire-orange));"></div>
+      </div>
+      <div style="font-size:11px;line-height:1.55;font-weight:700;" class="text-muted">
+        📌 <b>穩上算式</b>：兩大主科各拿 <b>65 分＝45.5/70</b> ＋ 三小科保守底標（國文50＋法英45＋物化30＝12.5/30）＝ <b>58.0 分穩穩上榜</b>！若兩科衝至 <b>72 分＝50.4/70</b>，光靠兩科即直接跨過 50 分錄取門檻！
+      </div>
+      <div class="grid-2" style="gap:6px;">
+        <button type="button" class="btn btn-sm btn-red" data-action="quick-drill-core70">
+          🎯 刷主科未寫 (${coreUnansweredCount}題)
+        </button>
+        <button type="button" class="btn btn-sm btn-navy" data-action="quick-drill-law-only">
+          ⚖️ 法英只刷純法條
+        </button>
       </div>
     </div>
 

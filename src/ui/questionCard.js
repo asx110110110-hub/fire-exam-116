@@ -3,9 +3,48 @@ import { LAWS_MASTER } from "../data/laws.js";
 import { buildLocalMnemonic } from "../core/ai.js";
 import { escapeHtml, formatAcceptedAnswers, getAcceptedAnswers, isCorrectAnswer } from "../core/utils.js";
 import { formatLawParagraphsHtml, formatLawReadable } from "../core/lawFormat.js";
-import { renderAnimationHtml } from "./animations.js?v=4.4.0";
+import { renderAnimationHtml } from "./animations.js?v=5.0.0";
 
 const TAG_MAP = new Map(DIAGNOSTIC_TAGS.map((t) => [t.id, t]));
+const OPT_KEYS = ["A", "B", "C", "D"];
+const UNSAFE_SHUFFLE_RE = /以上皆|皆是|皆非|皆正確|皆錯誤|皆對|皆錯|以上均|均正確|均錯誤|均是|均非|均對|均錯|前兩項|前列|\([A-D]\)|（[A-D]）|[A-D]\s*[與及和、]\s*[A-D]|選項\s*[A-D]/i;
+
+function fnv1aHash(str) {
+  let h = 2166136261;
+  const s = String(str || "");
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+export function canShuffleOptions(q) {
+  if (!q || !q.options) return false;
+  for (const k of OPT_KEYS) {
+    const txt = String(q.options[k] || "");
+    if (!txt || UNSAFE_SHUFFLE_RE.test(txt)) return false;
+  }
+  return true;
+}
+
+export function getShuffledOptionOrder(q, seed = 1) {
+  if (!canShuffleOptions(q)) return OPT_KEYS.slice();
+  const arr = OPT_KEYS.slice();
+  let state = fnv1aHash(`${seed}:${q.q_id}`) || 1;
+  for (let i = arr.length - 1; i > 0; i--) {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    const j = state % (i + 1);
+    const tmp = arr[i];
+    arr[i] = arr[j];
+    arr[j] = tmp;
+  }
+  // Ensure at least one option moves so anti-memorization is genuine
+  if (arr.every((k, idx) => k === OPT_KEYS[idx])) {
+    [arr[0], arr[1]] = [arr[1], arr[0]];
+  }
+  return arr;
+}
 
 export function renderFigureHtml(q) {
   if (!q?.figure_svg && !q?.figure_caption) return "";
@@ -55,10 +94,15 @@ export function renderMnemonicCardHtml(q, style, chosenOpt, ctxPrefix, pocketCar
   `;
 }
 
-export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix, aiStyle, pocketCards, animStates = {}) {
+export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix, aiStyle, pocketCards, animStates = {}, optionOrder = null) {
   const accepted = getAcceptedAnswers(q);
   const isCorrect = isCorrectAnswer(q, sel);
-  const ansLabel = formatAcceptedAnswers(q);
+  const order = Array.isArray(optionOrder) && optionOrder.length === 4 ? optionOrder : OPT_KEYS;
+  const isOptionShuffled = order.some((k, idx) => k !== OPT_KEYS[idx]);
+  const displayAccepted = OPT_KEYS.filter((_, idx) => accepted.includes(order[idx]));
+  const ansLabel = isOptionShuffled
+    ? displayAccepted.map((x) => `(${x})`).join("或")
+    : formatAcceptedAnswers(q);
   const laws = (Array.isArray(q.law_ref_ids) ? q.law_ref_ids : [])
     .map((id) => LAWS_MASTER[id])
     .filter(Boolean);
@@ -70,12 +114,13 @@ export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix,
   return `
     <div class="card col-lg fade-in">
       <div class="row wrap" style="gap:5px;">
-        <span class="pill pill-navy">${q.exam_year}年</span>
+        <span class="pill pill-navy">${q.exam_year === 116 ? "116精編" : `${q.exam_year}年`}</span>
         <span class="pill pill-mist">${escapeHtml(q.subject.slice(0, 8))}</span>
         ${q.prediction_tier === "S" ? '<span class="pill pill-red">🔥 116 S級必考</span>' : ""}
         ${q.legal_status === "AMENDED_ANS_CHANGED" ? '<span class="pill pill-orange">⚠️ 舊題新解</span>' : ""}
         ${accepted.length > 1 ? '<span class="pill pill-green">✅ 考選部更正多解</span>' : ""}
         ${q.legal_status === "OUT_OF_SCOPE_116" ? '<span class="pill pill-mist">🚫 非116外軌</span>' : ""}
+        ${isOptionShuffled ? '<span class="pill pill-navy">🔀 選項已亂數重排</span>' : ""}
         ${tagDefs.map((t) => `<span class="pill pill-mist">${t.icon} ${escapeHtml(t.label)}</span>`).join("")}
       </div>
 
@@ -84,17 +129,18 @@ export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix,
       ${renderFigureHtml(q)}
 
       <div class="col">
-        ${["A", "B", "C", "D"].map((opt) => {
+        ${OPT_KEYS.map((displayLetter, slotIdx) => {
+          const origKey = order[slotIdx];
           let cls = "";
           if (sel) {
-            if (accepted.includes(opt)) cls = "opt-correct";
-            else if (opt === sel) cls = "opt-wrong";
+            if (accepted.includes(origKey)) cls = "opt-correct";
+            else if (origKey === sel) cls = "opt-wrong";
             else cls = "opt-dim";
           }
           return `
-            <button type="button" class="opt-btn card-press ${cls}" data-action="${pickAction}" data-opt="${opt}" ${sel ? "disabled" : ""}>
-              <span class="opt-badge">${opt}</span>
-              <span>${escapeHtml(formatLawReadable(q.options[opt]))}</span>
+            <button type="button" class="opt-btn card-press ${cls}" data-action="${pickAction}" data-qid="${escapeHtml(q.q_id)}" data-opt="${origKey}" ${sel ? "disabled" : ""}>
+              <span class="opt-badge">${displayLetter}</span>
+              <span>${escapeHtml(formatLawReadable(q.options[origKey]))}</span>
             </button>
           `;
         }).join("")}
@@ -119,13 +165,14 @@ export function renderQuestionCardHtml(q, sel, pickAction, nextAction, aiPrefix,
 
           <!-- 四選項逐項拆彈勘誤 -->
           <div class="col-sm" style="background:var(--fire-mist);padding:10px 11px;border-radius:14px;">
-            <div style="font-size:11.5px;font-weight:900;color:var(--fire-navy);">💣 四選項逐項拆彈勘誤</div>
+            <div style="font-size:11.5px;font-weight:900;color:var(--fire-navy);">💣 四選項逐項拆彈勘誤${isOptionShuffled ? "（已依本次重排順序對應）" : ""}</div>
             <div class="opt-light-grid">
-              ${["A", "B", "C", "D"].map((o) => {
-                const ok = accepted.includes(o);
+              ${OPT_KEYS.map((displayLetter, slotIdx) => {
+                const origKey = order[slotIdx];
+                const ok = accepted.includes(origKey);
                 return `
                   <div class="opt-light-item ${ok ? "opt-light-correct" : "opt-light-wrong"}">
-                    <b>(${o})</b> ${escapeHtml(formatLawReadable(q.card_explanation.option_lights?.[o] || (ok ? "✅ 正解。" : "❌ 錯誤選項。")))}
+                    <b>(${displayLetter})</b> ${escapeHtml(formatLawReadable(q.card_explanation.option_lights?.[origKey] || (ok ? "✅ 正解。" : "❌ 錯誤選項。")))}
                   </div>
                 `;
               }).join("")}

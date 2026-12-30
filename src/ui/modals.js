@@ -1,10 +1,10 @@
 import { GITHUB_ACTION_YAML, SYLLABUS_116_SCOPE } from "../data/config.js";
 import { LAW_NUMBERS_TABLE, LAWS_MASTER } from "../data/laws.js";
 import { computeLawFrequency } from "../core/scoring.js";
-import { encodeSyncPairingPayload, isGitHubPagesHost, listSnapshots } from "../core/storage.js?v=4.4.0";
+import { encodeSyncPairingPayload, isGitHubPagesHost, listSnapshots } from "../core/storage.js?v=5.0.0";
 import { escapeHtml, formatDateTimeShort } from "../core/utils.js";
 import { formatLawParagraphsHtml, formatLawReadable } from "../core/lawFormat.js";
-import { ANIMATION_META, getAnimationMeta, renderAnimationHtml } from "./animations.js?v=4.4.0";
+import { ANIMATION_META, getAnimationMeta, renderAnimationHtml } from "./animations.js?v=5.0.0";
 
 const GAS_QUICK_GUIDE = `/**
  * FireExam 116｜Google Drive 即時雲端同步後端 (Google Apps Script v4.3)
@@ -305,7 +305,7 @@ export async function renderSyncModal(subTab, ctx, opts = {}) {
             `}
 
             <button type="button" class="btn btn-mist btn-sm btn-full" data-action="force-pwa-refresh">
-              🔄 強制檢查並更新至最新版 App（目前 v4.4・保留所有存檔）
+              🔄 強制檢查並更新至最新版 App（目前 v5.0・保留所有存檔）
             </button>
 
             <details class="law-details" ${showAdvancedOpen ? "open" : ""}>

@@ -1,7 +1,7 @@
 import { escapeHtml, formatDateTimeShort, formatMMSS } from "../core/utils.js";
 import { formatLawParagraphsHtml, formatLawReadable } from "../core/lawFormat.js";
 import { LAWS_MASTER } from "../data/laws.js";
-import { hasAnimation, renderAnimationHtml } from "./animations.js?v=4.4.0";
+import { hasAnimation, renderAnimationHtml } from "./animations.js?v=5.0.0";
 
 export function renderEssay(container, ctx) {
   const { state, runtime, allEssays } = ctx;
