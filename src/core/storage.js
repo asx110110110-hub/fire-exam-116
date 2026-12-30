@@ -604,11 +604,12 @@ export function smartMergeStates(localData, incomingData) {
 // Auto-Save & Real-Time Cross-Device Cloud Sync Controller
 // =========================================================================
 export class AutoSaveEngine {
-  constructor(getPayloadFn, onStatusChange, { onBeforeFlush, onRemoteMerge } = {}) {
+  constructor(getPayloadFn, onStatusChange, { onBeforeFlush, onRemoteMerge, firebaseAdapter } = {}) {
     this.getPayload = getPayloadFn;
     this.onStatusChange = onStatusChange;
     this.onBeforeFlush = typeof onBeforeFlush === "function" ? onBeforeFlush : null;
     this.onRemoteMerge = typeof onRemoteMerge === "function" ? onRemoteMerge : null;
+    this.firebaseAdapter = firebaseAdapter || null;
 
     this.cloudTimer = null;
     this.syncPromise = null;
@@ -643,6 +644,10 @@ export class AutoSaveEngine {
           if (this.cloudTimer) {
             clearTimeout(this.cloudTimer);
             this.cloudTimer = null;
+          }
+          if (this.isFirebaseActive(payload)) {
+            this.pushToCloud({ keepalive: true, reason: "離開頁面自動補存" });
+            return;
           }
           const cfg = payload.syncConfig;
           if (
@@ -705,6 +710,29 @@ export class AutoSaveEngine {
     }
   }
 
+  setFirebaseAdapter(adapter) {
+    this.firebaseAdapter = adapter || null;
+    this.emitStatus();
+  }
+
+  isFirebaseActive(payload) {
+    if (!this.firebaseAdapter || typeof this.firebaseAdapter.isSignedIn !== "function") return false;
+    return Boolean(this.firebaseAdapter.isSignedIn());
+  }
+
+  handleRealtimeRemoteState(remoteData) {
+    if (!remoteData || typeof remoteData !== "object" || Object.keys(remoteData).length === 0) return;
+    const current = this.getPayload();
+    const merged = smartMergeStates(current, remoteData);
+    if (hasStudyProgressDiff(current, merged)) {
+      this.applyMergedState(merged, "他機即時同步");
+      this.onRemoteMerge?.(merged, "他機即時同步");
+    }
+    this.lastCloudSyncedAt = new Date().toISOString();
+    this.lastError = "";
+    this.emitStatus();
+  }
+
   destroy() {
     if (this.cloudTimer) {
       clearTimeout(this.cloudTimer);
@@ -755,6 +783,7 @@ export class AutoSaveEngine {
   }
 
   hasCloudConfigured(payload) {
+    if (this.isFirebaseActive(payload)) return true;
     const cfg = payload?.syncConfig;
     if (!cfg || !cfg.autoCloud) return false;
     if (cfg.mode === "gas") return Boolean(cfg.endpoint && cfg.endpoint.startsWith("http"));
@@ -971,13 +1000,37 @@ export class AutoSaveEngine {
       return { ok: false, error: this.lastError };
     }
 
-    const url = this.buildCloudUrl(cfg);
     this.isSyncing = true;
     this.lastError = "";
     this.emitStatus();
 
     try {
       const cleanData = sanitizeForCloud(payload);
+
+      if (this.isFirebaseActive(payload)) {
+        const res = await this.firebaseAdapter.write(cleanData, {
+          forceOverwrite: Boolean(forceOverwrite),
+          mergeFn: (existing, incoming) => sanitizeForCloud(smartMergeStates(existing, incoming))
+        });
+        if (!res?.ok) throw new Error(res?.error || "Google 帳號雲端寫入失敗");
+        if (res.data && typeof res.data === "object" && !forceOverwrite) {
+          const current = this.getPayload();
+          if (hasStudyProgressDiff(current, res.data)) {
+            const merged = smartMergeStates(current, res.data);
+            this.applyMergedState(merged, reason);
+            this.onRemoteMerge?.(merged, reason);
+          }
+        }
+        this.setPendingCloud(false);
+        this.isSyncing = false;
+        this.lastCloudSyncedAt = new Date().toISOString();
+        this.lastReason = reason;
+        this.lastError = "";
+        this.emitStatus();
+        return { ok: true };
+      }
+
+      const url = this.buildCloudUrl(cfg);
       let res;
       if (cfg.mode === "gist") {
         const bodyStr = JSON.stringify({
@@ -1054,9 +1107,28 @@ export class AutoSaveEngine {
 
   async pullFromCloud() {
     const payload = this.getPayload();
+    if (this.isFirebaseActive(payload)) {
+      this.isSyncing = true;
+      this.lastError = "";
+      this.emitStatus();
+      try {
+        const res = await this.firebaseAdapter.read();
+        if (!res?.ok) throw new Error(res?.error || "雲端讀取失敗");
+        this.isSyncing = false;
+        this.lastCloudSyncedAt = new Date().toISOString();
+        this.emitStatus();
+        return { ok: true, data: res.data || null };
+      } catch (err) {
+        this.isSyncing = false;
+        this.lastError = err?.message || "讀取失敗";
+        this.emitStatus();
+        return { ok: false, error: this.lastError };
+      }
+    }
+
     const cfg = payload.syncConfig;
     if (!cfg || !["gas", "gist", "cloudflare"].includes(cfg.mode)) {
-      return { ok: false, error: "請先選擇雲端模式並填入同步網址" };
+      return { ok: false, error: "請先登入 Google 帳號或設定雲端同步" };
     }
     const baseUrl = this.buildCloudUrl(cfg);
     if (!baseUrl) return { ok: false, error: "同步網址不可為空" };
@@ -1116,6 +1188,7 @@ export class AutoSaveEngine {
 
   getStatusSnapshot() {
     const payload = this.getPayload();
+    const isFb = this.isFirebaseActive(payload);
     const hasCloud = this.hasCloudConfigured(payload);
     if (this.isSyncing) {
       return { dot: "dot-syncing", text: "🔄 正在跨裝置雲端雙向同步...", meta: this.lastReason || "同步中" };
@@ -1123,8 +1196,8 @@ export class AutoSaveEngine {
     if (!hasCloud) {
       return {
         dot: "dot-local",
-        text: "⚠️ 僅存本機（換平板／手機未同步）",
-        meta: "點此啟用跨裝置同步 ▸"
+        text: "⚠️ 僅存本機｜點此登入 Google 帳號同步",
+        meta: "手機／平板自動互通 ▸"
       };
     }
     if (this.lastError) {
@@ -1137,14 +1210,16 @@ export class AutoSaveEngine {
     if (hasCloud && this.lastCloudSyncedAt && !this.pendingCloud) {
       return {
         dot: "dot-synced",
-        text: `☁️ 跨裝置雲端已同步 ${formatTimeHMS(this.lastCloudSyncedAt)}`,
-        meta: "關機換機皆可接續 ▸"
+        text: isFb
+          ? `☁️ Google 帳號雲端已同步 ${formatTimeHMS(this.lastCloudSyncedAt)}`
+          : `☁️ 跨裝置雲端已同步 ${formatTimeHMS(this.lastCloudSyncedAt)}`,
+        meta: "手機／平板即時互通 ▸"
       };
     }
     return {
       dot: "dot-local",
       text: `💾 本機已存檔 ${formatTimeHMS(this.lastLocalSavedAt)}（待上傳雲端）`,
-      meta: "待同步雲端"
+      meta: "即將自動同步"
     };
   }
 

@@ -1,10 +1,10 @@
 import { GITHUB_ACTION_YAML, SYLLABUS_116_SCOPE } from "../data/config.js";
 import { LAW_NUMBERS_TABLE, LAWS_MASTER } from "../data/laws.js";
 import { computeLawFrequency } from "../core/scoring.js";
-import { encodeSyncPairingPayload, isGitHubPagesHost, listSnapshots } from "../core/storage.js?v=4.3.0";
+import { encodeSyncPairingPayload, isGitHubPagesHost, listSnapshots } from "../core/storage.js?v=4.4.0";
 import { escapeHtml, formatDateTimeShort } from "../core/utils.js";
 import { formatLawParagraphsHtml, formatLawReadable } from "../core/lawFormat.js";
-import { ANIMATION_META, getAnimationMeta, renderAnimationHtml } from "./animations.js?v=4.3.0";
+import { ANIMATION_META, getAnimationMeta, renderAnimationHtml } from "./animations.js?v=4.4.0";
 
 const GAS_QUICK_GUIDE = `/**
  * FireExam 116｜Google Drive 即時雲端同步後端 (Google Apps Script v4.3)
@@ -196,7 +196,7 @@ export function closeModal() {
 }
 
 export async function renderSyncModal(subTab, ctx, opts = {}) {
-  const { state, autoSave } = ctx;
+  const { state, autoSave, authUser = null, authPopupFallback = null } = ctx;
   const root = document.getElementById("modal-root");
   if (!root) return;
 
@@ -204,12 +204,13 @@ export async function renderSyncModal(subTab, ctx, opts = {}) {
   const activeMode = opts.draftMode || savedCfg.mode || "local";
   const activeEndpoint = opts.draftEndpoint !== undefined ? opts.draftEndpoint : (savedCfg.endpoint || "");
   const activeSyncKey = opts.draftSyncKey !== undefined ? opts.draftSyncKey : (savedCfg.syncKey || "");
-  const hasCloud = autoSave.hasCloudConfigured(state);
+  const hasManualCloud = !authUser && autoSave.hasCloudConfigured(state);
   const onGhPages = isGitHubPagesHost();
   const snapList = subTab === "snapshots" ? await listSnapshots() : [];
   const status = autoSave.getStatusSnapshot();
   const answeredCount = Object.keys(state.answeredMap || {}).length;
-  const pairInfo = hasCloud ? encodeSyncPairingPayload(savedCfg) : null;
+  const pairInfo = hasManualCloud ? encodeSyncPairingPayload(savedCfg) : null;
+  const showAdvancedOpen = Boolean(opts.draftMode || hasManualCloud);
 
   const endpointLabel =
     activeMode === "gas"
@@ -241,7 +242,7 @@ export async function renderSyncModal(subTab, ctx, opts = {}) {
 
   root.innerHTML = `
     <div class="modal-backdrop" data-action="modal-backdrop">
-      <div class="modal-panel">
+      <div class="modal-panel" id="sync-modal-panel" data-subtab="${escapeHtml(subTab)}">
         <div class="modal-header">
           <div>
             <div style="font-size:14.5px;font-weight:900;" class="text-yellow">☁️ 即時自動儲存＆跨裝置同步中心</div>
@@ -258,79 +259,103 @@ export async function renderSyncModal(subTab, ctx, opts = {}) {
 
         <div class="modal-body">
           ${subTab === "cloud" ? `
-            ${hasCloud ? `
+            ${authUser ? `
               <div class="card card-green col-sm" style="padding:12px;font-size:11.5px;line-height:1.58;">
-                <div style="font-weight:900;font-size:12.5px;" class="text-green">✅ 跨裝置 24 小時雲端同步運作中</div>
+                <div style="font-weight:900;font-size:13px;" class="text-green">✅ Google 帳號 24 小時即時同步運作中</div>
                 <div>
-                  電腦關機後，平板與手機仍會透過雲端<b>全自動雙向智慧合併</b>（答題、錯題、閱讀卡、申論草稿皆不互相覆蓋，喚醒分頁與關閉前自動補存）。<br>
-                  <b>目前進度</b>：${state.xp} XP・已答 ${answeredCount} 題・Rev.${state.revision || 0}
+                  <b>已登入帳號</b>：${escapeHtml(authUser.displayName ? `${authUser.displayName}（${authUser.email}）` : authUser.email)}<br>
+                  <b>目前進度</b>：${state.xp} XP・已答 ${answeredCount} 題・Rev.${state.revision || 0}<br>
+                  只要在另一台手機、平板或電腦登入同一個 Google 帳號，答題、錯題、閱讀圖卡與申論草稿皆會<b>自動雙向即時同步</b>（離線先存本機，連網自動補傳，絕不互相覆蓋）。
                 </div>
-                <div style="margin-top:6px;padding-top:8px;border-top:1px dashed rgba(30,148,132,0.45);" class="col-sm">
-                  <div style="font-weight:900;font-size:11.5px;color:#0F5132;">📱 平板／手機 3 秒一鍵配對（免重打長網址）</div>
-                  <div class="grid-2">
-                    <button type="button" class="btn btn-xs btn-green" data-action="copy-sync-pair-link">📋 複製配對連結</button>
-                    <button type="button" class="btn btn-xs btn-navy" data-action="share-sync-pair-link">📲 AirDrop／LINE 傳送</button>
-                  </div>
-                  ${pairInfo ? `<div style="font-size:10px;color:#475569;">配對碼前綴：<b>${escapeHtml(pairInfo.code.slice(0, 18))}…</b>（在另一台開啟連結立即自動綁定並合併進度）</div>` : ""}
+                <div class="grid-2" style="margin-top:6px;">
+                  <button type="button" class="btn btn-xs btn-navy" data-action="cloud-push-now">🔄 立即雙向同步</button>
+                  <button type="button" class="btn btn-xs btn-mist" data-action="firebase-sign-out">🚪 登出此帳號</button>
                 </div>
               </div>
             ` : `
-              <div class="card card-amber col-sm" style="padding:12px;font-size:11.5px;line-height:1.58;">
-                <div style="font-weight:900;font-size:12.5px;" class="text-orange">⚠️ 目前僅存本機瀏覽器（跨裝置尚未同步）</div>
-                <div>
-                  網站本身託管於 <b>GitHub Pages</b>，<b>電腦關機後 24 小時仍可正常開啟</b>；但因尚未綁定下方雲端後端，各裝置進度彼此隔離。<br>
-                  只需選用下方 <b>Google Drive（推薦）</b>或 <b>GitHub Gist</b>（皆 0 元永久免費）完成一次綁定，並點「複製配對連結」到平板／手機，即可永久自動同步！
-                </div>
+              <div class="card ${hasManualCloud ? "card-green" : "card-amber"} col-sm" style="padding:12px;font-size:11.5px;line-height:1.58;">
+                ${hasManualCloud ? `
+                  <div style="font-weight:900;font-size:12.5px;" class="text-green">✅ 跨裝置 24 小時雲端同步運作中</div>
+                  <div>
+                    電腦關機後，平板與手機仍會透過雲端<b>全自動雙向智慧合併</b>。<br>
+                    <b>目前進度</b>：${state.xp} XP・已答 ${answeredCount} 題・Rev.${state.revision || 0}
+                  </div>
+                  <div style="margin-top:6px;padding-top:8px;border-top:1px dashed rgba(30,148,132,0.45);" class="col-sm">
+                    <div style="font-weight:900;font-size:11.5px;color:#0F5132;">📱 平板／手機 3 秒一鍵配對（免重打長網址）</div>
+                    <div class="grid-2">
+                      <button type="button" class="btn btn-xs btn-green" data-action="copy-sync-pair-link">📋 複製配對連結</button>
+                      <button type="button" class="btn btn-xs btn-navy" data-action="share-sync-pair-link">📲 AirDrop／LINE 傳送</button>
+                    </div>
+                    ${pairInfo ? `<div style="font-size:10px;color:#475569;">配對碼前綴：<b>${escapeHtml(pairInfo.code.slice(0, 18))}…</b>（在另一台開啟連結立即自動綁定並合併進度）</div>` : ""}
+                  </div>
+                ` : `
+                  <div style="font-weight:900;font-size:13px;" class="text-orange">☁️ 登入 Google 帳號・跨裝置自動同步（0 元免費）</div>
+                  <div>
+                    <b>免貼網址、免設定程式碼！</b>只要在手機、平板與電腦登入同一個 Google 帳號，所有刷題、錯題、閱讀卡與申論草稿就會 <b>24 小時全自動雙向同步</b>（首次登入會完整保留並合併這台裝置的既有進度）。
+                  </div>
+                  <button type="button" class="btn btn-red btn-full" style="margin-top:4px;" data-action="firebase-sign-in">🔐 使用 Google 帳號登入並自動同步</button>
+                  ${authPopupFallback ? `
+                    <div style="margin-top:6px;padding:8px;border-radius:10px;background:#FFF7ED;border:1px solid rgba(234,88,12,0.35);font-size:11px;">
+                      若是在 LINE / 內建瀏覽器無法彈出登入視窗，請點下方改用系統瀏覽器開啟：
+                      <a class="btn btn-navy btn-sm btn-full" style="margin-top:6px;display:block;text-align:center;text-decoration:none;" href="${escapeHtml(authPopupFallback)}" target="_blank" rel="noopener noreferrer">🌐 在外部瀏覽器開啟以登入 Google</a>
+                    </div>
+                  ` : ""}
+                `}
               </div>
             `}
 
-            <div class="col-sm">
-              <label style="font-size:11.5px;font-weight:900;">雲端同步模式</label>
-              <select id="sync-mode-select" class="select" data-action="sync-mode-change">
-                <option value="gas" ${activeMode === "gas" ? "selected" : ""}>Google Drive 即時同步（永久免費・推薦・存於個人雲端硬碟）</option>
-                <option value="gist" ${activeMode === "gist" ? "selected" : ""}>GitHub Gist 私密雲端同步（永久免費・免部署腳本・自動建檔）</option>
-                <option value="cloudflare" ${activeMode === "cloudflare" ? "selected" : ""}>Cloudflare KV / 自訂同步 API 網址</option>
-                <option value="local" ${activeMode === "local" ? "selected" : ""}>僅本機離線儲存（跨裝置不會同步）</option>
-              </select>
-            </div>
-
-            ${onGhPages && activeMode === "cloudflare" ? `
-              <div class="card" style="padding:9px 11px;background:#FFF5F5;border-color:rgba(200,16,46,0.35);font-size:11px;line-height:1.5;color:#9E0B22;font-weight:700;">
-                ⚠️ 提醒：GitHub Pages 靜態託管不支援相對路徑 <code>/api/sync</code>（會回傳 404）。若無自建 Cloudflare Pages 網域，請改選「Google Drive 即時同步」或「GitHub Gist 私密雲端同步」。
-              </div>
-            ` : ""}
-
-            <div class="col-sm">
-              <label style="font-size:11.5px;font-weight:900;">${endpointLabel}</label>
-              <input id="sync-endpoint-input" class="input" type="text" placeholder="${escapeHtml(endpointPlaceholder)}" value="${escapeHtml(activeEndpoint)}">
-            </div>
-
-            ${activeMode !== "local" ? `
-              <div class="col-sm">
-                <label style="font-size:11.5px;font-weight:900;">${keyLabel}</label>
-                <input id="sync-key-input" class="input" type="${activeMode === "gist" ? "password" : "text"}" placeholder="${escapeHtml(keyPlaceholder)}" value="${escapeHtml(activeSyncKey)}">
-              </div>
-            ` : `<input id="sync-key-input" type="hidden" value="${escapeHtml(activeSyncKey)}">`}
-
-            <button type="button" class="btn btn-red btn-full" data-action="save-sync-config">💾 儲存同步設定並雙向智慧合併</button>
-
-            <div class="grid-2">
-              <button type="button" class="btn btn-navy" data-action="cloud-push-now">🔄 立即雙向同步</button>
-              <button type="button" class="btn btn-green" data-action="cloud-pull-merge">⬇️ 僅拉取合併</button>
-            </div>
-
             <button type="button" class="btn btn-mist btn-sm btn-full" data-action="force-pwa-refresh">
-              🔄 強制檢查並更新至最新版 App（目前 v4.3・保留所有存檔）
+              🔄 強制檢查並更新至最新版 App（目前 v4.4・保留所有存檔）
             </button>
 
-            <details class="law-details">
-              <summary>📋 展開最新 Google Drive 後端程式碼 (Code.gs v4.3・含防覆蓋合併鎖)</summary>
-              <div class="col-sm" style="margin-top:8px;">
-                <div style="font-size:11px;line-height:1.55;">
-                  貼進你的 Google Apps Script「消防特考APP」→「程式碼.gs」並更新部署為網頁應用程式（結尾為 <b>/exec</b>），貼回上方即可自動同步至 <b>FireExam116_進度存檔.json</b>！
+            <details class="law-details" ${showAdvancedOpen ? "open" : ""}>
+              <summary>⚙️ 進階手動同步（Google Drive Apps Script / GitHub Gist / 配對碼）</summary>
+              <div class="col-sm" style="margin-top:10px;">
+                <div class="col-sm">
+                  <label style="font-size:11.5px;font-weight:900;">進階雲端同步模式</label>
+                  <select id="sync-mode-select" class="select" data-action="sync-mode-change">
+                    <option value="gas" ${activeMode === "gas" ? "selected" : ""}>Google Drive 即時同步（Apps Script・存於個人雲端硬碟）</option>
+                    <option value="gist" ${activeMode === "gist" ? "selected" : ""}>GitHub Gist 私密雲端同步（免部署腳本・自動建檔）</option>
+                    <option value="cloudflare" ${activeMode === "cloudflare" ? "selected" : ""}>Cloudflare KV / 自訂同步 API 網址</option>
+                    <option value="local" ${activeMode === "local" ? "selected" : ""}>停用進階手動模式（僅用 Google 帳號或本機）</option>
+                  </select>
                 </div>
-                <textarea readonly rows="8" class="textarea textarea-dark">${escapeHtml(GAS_QUICK_GUIDE)}</textarea>
-                <button type="button" class="btn btn-sm btn-green" data-action="copy-gas-code">📋 一鍵複製 Code.gs v4.3</button>
+
+                ${onGhPages && activeMode === "cloudflare" ? `
+                  <div class="card" style="padding:9px 11px;background:#FFF5F5;border-color:rgba(200,16,46,0.35);font-size:11px;line-height:1.5;color:#9E0B22;font-weight:700;">
+                    ⚠️ 提醒：靜態網頁不支援相對路徑 <code>/api/sync</code>（會回傳 404）。建議直接使用上方「Google 帳號登入」自動同步。
+                  </div>
+                ` : ""}
+
+                <div class="col-sm">
+                  <label style="font-size:11.5px;font-weight:900;">${endpointLabel}</label>
+                  <input id="sync-endpoint-input" class="input" type="text" placeholder="${escapeHtml(endpointPlaceholder)}" value="${escapeHtml(activeEndpoint)}">
+                </div>
+
+                ${activeMode !== "local" ? `
+                  <div class="col-sm">
+                    <label style="font-size:11.5px;font-weight:900;">${keyLabel}</label>
+                    <input id="sync-key-input" class="input" type="${activeMode === "gist" ? "password" : "text"}" placeholder="${escapeHtml(keyPlaceholder)}" value="${escapeHtml(activeSyncKey)}">
+                  </div>
+                ` : `<input id="sync-key-input" type="hidden" value="${escapeHtml(activeSyncKey)}">`}
+
+                <button type="button" class="btn btn-red btn-full" data-action="save-sync-config">💾 儲存進階設定並雙向智慧合併</button>
+
+                <div class="grid-2">
+                  <button type="button" class="btn btn-navy" data-action="cloud-push-now">🔄 立即雙向同步</button>
+                  <button type="button" class="btn btn-green" data-action="cloud-pull-merge">⬇️ 僅拉取合併</button>
+                </div>
+
+                <details class="law-details">
+                  <summary>📋 展開最新 Google Drive 後端程式碼 (Code.gs v4.3)</summary>
+                  <div class="col-sm" style="margin-top:8px;">
+                    <div style="font-size:11px;line-height:1.55;">
+                      貼進你的 Google Apps Script「消防特考APP」→「程式碼.gs」並更新部署為網頁應用程式（結尾為 <b>/exec</b>），貼回上方即可同步至 <b>FireExam116_進度存檔.json</b>！
+                    </div>
+                    <textarea readonly rows="8" class="textarea textarea-dark">${escapeHtml(GAS_QUICK_GUIDE)}</textarea>
+                    <button type="button" class="btn btn-sm btn-green" data-action="copy-gas-code">📋 一鍵複製 Code.gs v4.3</button>
+                  </div>
+                </details>
               </div>
             </details>
           ` : subTab === "io" ? `

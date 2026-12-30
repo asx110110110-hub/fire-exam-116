@@ -1,0 +1,10 @@
+{
+  "name": "fire-exam-116",
+  "version": "4.4.0",
+  "private": true,
+  "type": "module",
+  "description": "FireExam 116｜116年四等外軌消防特考旗艦備戰系統（跨裝置即時雲端同步＋PWA離線可用）",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
