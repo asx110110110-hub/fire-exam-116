@@ -1,8 +1,9 @@
-# FireExam 116｜116年四等外軌消防特考旗艦備戰系統（v4.2）
+# FireExam 116｜116年四等外軌消防特考旗艦備戰系統（v4.3）
 
-**0 元永久免費**、零建置依賴、100% PWA 離線可用（捷運地下室無網路也能流暢刷題與看互動動畫）、專為**平板（iPad / Android 平板寬版兩欄）與手機（單手操作、iOS 防放大、拍照／相簿雙鍵上傳）**優化、三層即時自動儲存與跨裝置雲端同步的原生 ES Modules 現代 Web App。
+**0 元永久免費**、零建置依賴、100% PWA 離線可用（捷運地下室無網路也能流暢刷題與看互動動畫）、專為**平板（iPad / Android 平板寬版兩欄）與手機（單手操作、iOS 防放大、拍照／相簿雙鍵上傳）**優化、三層即時自動儲存與 **24 小時跨裝置雙向雲端同步（含 `#sync=` 一鍵配對連結）**的原生 ES Modules 現代 Web App。
 
-## v4.2 視覺清晰＆首頁動畫直達旗艦亮點（兩大 35% 加權科目全面強化）
+## v4.3 跨裝置 24H 雲端同步＆旗艦備戰亮點（兩大 35% 加權科目全面強化）
+- **真正 24 小時跨裝置雙向雲端同步（電腦關機也正常同步）**：支援 **Google Drive (`Code.gs` v4.3：`LockService` + 伺服端 `mergeSaveData_`)**、**GitHub Gist（免部署 Apps Script 替代方案）**與 **Cloudflare Pages KV (`functions/api/sync.js` v4.3)**。每次存檔先 Pull 合併再 Push（絕不發生 `0 XP` 覆蓋雲端），正確同步錯題滅火（`clearedWrongMap`）、關閉分頁以 `navigator.sendBeacon` 強制補傳、切回 App 自動喚醒拉取，並內建 **3 秒配對連結（`#sync=...` / `FE116-...`）**與誠實的未連線本機警告橫幅。
 - **開 App 立刻看得到互動動畫（12 組純離線 SVG 圖解＋動畫館）**：首頁直接內嵌可即時切換的互動動畫精選卡，頂部導覽列新增「**🎬 動畫**」一鍵開啟 **12 組互動動畫館**（火災學 7 組＋消防法規 5 組，含最新「電動車／鋰電池底盤熱失控剖面」、「動畫救護車與緊醫法 5 階罰則」、「災防法中央四組織＆警戒區第 55 條」、「LPG 瓦斯鋼瓶四級距」），兩大加權科全部 11 個核心章節第 1 張圖卡即附互動圖解。
 - **白話條號排版（告別 `§12/§17①` 符號眼花）**：新增獨立排版模組 `lawFormat.js`，全站所有母法條文、圖卡、題解、數字罰則表與 SVG 圖說全面呈現清晰繁中條號（如「第12條、第17條第1項」、「第73-1條」）與逐段留白排版，手機與平板長時間閱讀更輕鬆。
 - **65 條全國法規資料庫（MOJ 115/12/24 基準）逐條核實母法庫**：含消防法（113/11/29 修正、114/6/1 施行、115/1/1 倉庫納管）、施行細則、公危管理辦法 `D0120025`（113/7/16）、災防法（114/5/28，含第 7 條現行 4 項、第 30 條第 3 項搜救費求償、第 55 條逕罰）、緊醫法與 **114/1/1 施行之 EMT 管理辦法**；內建 55 條 111–115 歷屆考頻熱度反查、50 條四大數字罰則速查表與 116 必考 vs 5 項汰除清單。
@@ -16,15 +17,15 @@ fire-exam-116/
 ├── index.html              # 主入口與 PWA Shell（含早期 SW 自動更新、混載恢復、雙指縮放與 iOS 安全區）
 ├── styles.css              # 100% 離線獨立樣式（平板 820px+ 兩欄寬版＋手機 390px 零溢位＋白話條文行距）
 ├── manifest.json           # 手機／平板加入主畫面 PWA 設定
-├── sw.js                   # 網路優先強制校驗離線快取 Service Worker（fire-exam-116-v4.2.1）
+├── sw.js                   # 網路優先強制校驗離線快取 Service Worker（fire-exam-116-v4.3.0）
 ├── _headers                # Cloudflare Pages 安全標頭
-├── functions/api/sync.js   # Cloudflare Pages KV 即時雲端同步 API
-├── gas-sync/Code.gs        # Google Drive 即時雲端同步後端（對應 FireExam116_進度存檔.json）
+├── functions/api/sync.js   # Cloudflare Pages KV 雙向合併雲端同步 API（v4.3，Cache-Control: no-store）
+├── gas-sync/Code.gs        # Google Drive 雙向合併雲端同步後端（v4.3，LockService + mergeSaveData_）
 └── src/
-    ├── main.js             # 應用啟動、事件代理、動畫館互動、相機/相簿圖片壓縮與即時自動存檔綁定
+    ├── main.js             # 應用啟動、事件代理、配對連結解析、動畫館互動、相機/相簿壓縮與自動存檔綁定
     ├── core/
     │   ├── lawFormat.js    # 白話條號轉譯與母法逐段排版引擎（全站渲染零 § 縮寫）
-    │   ├── storage.js      # 三層自動儲存引擎（LocalStorage + IndexedDB時光機 + 雲端即時同步）
+    │   ├── storage.js      # 三層自動儲存與雙向智慧合併引擎（LocalStorage + IndexedDB + GAS/Gist/CF + sendBeacon）
     │   ├── scoring.js      # 官方 35/35/10/10/10 加權計分、首刷分離、考點診斷與法條考頻引擎
     │   ├── ai.js           # 本地口訣教練 + Gemini 2.5 Flash 多模態（文字＋手寫照片）AI 批改
     │   └── utils.js        # 工具函式與多解判分工具
@@ -45,16 +46,20 @@ fire-exam-116/
         ├── wrong.js        # 錯題滅火（一鍵連續滅火）＆口訣口袋卡
         ├── essay.js        # 申論＆作文工坊（頂部展開動畫＋高分擬答＋母法原文＋拍照/相簿 AI 批改）
         ├── questionCard.js # 共用題卡元件（四選項拆彈勘誤＋多母法展開＋互動動畫＋SVG 圖解）
-        └── modals.js       # 12 組互動動畫館、雲端同步中心、時光機快照還原、4 分頁母法庫
+        └── modals.js       # 12 組互動動畫館、誠實雲端同步與配對中心、時光機快照還原、4 分頁母法庫
 ```
 
-## 部署方式（二選一，皆 0 元永久免費）
+## 部署與 24H 跨裝置同步方式（三選一，皆 0 元永久免費）
 
-### 方式 A：GitHub Pages + Google Drive 即時同步
-1. 將 `fire-exam-116` 推送到 GitHub Repo，開啟 Settings → Pages（從 `main` 根目錄發佈）。
-2. 打開你的 Google Apps Script「消防特考APP」，貼入 `gas-sync/Code.gs` 並部署為「網頁應用程式」。
-3. 將網址貼入 App 上方「☁️ 存檔 → Google Drive 即時同步」，之後每次閱讀與作答都會在 1.2 秒內自動寫回你雲端的 `FireExam116_進度存檔.json`！
+### 方式 A：GitHub Pages + Google Drive 雙向同步（推薦）
+1. 將 `fire-exam-116` 推送到 GitHub Repo，開啟 Settings → Pages（從 `main` 根目錄發佈，電腦關機後仍 24 小時在線）。
+2. 打開你的 Google Apps Script，貼入 `gas-sync/Code.gs`（v4.3，含 `LockService` 與 `mergeSaveData_`）並部署為「網頁應用程式」，取得 `/exec` 網址。
+3. 將 `/exec` 網址貼入 App 上方「☁️ 存檔 → Google Drive 即時同步」儲存，完成後按「📋 複製配對連結」傳給平板／手機打開即可 **3 秒自動配對**（所有裝置自動先 Pull 合併再 Push，寫回 `FireExam116_進度存檔.json`）。
 
-### 方式 B：Cloudflare Pages（可選配免費 KV 毫秒雲端同步）
+### 方式 B：GitHub Gist 雙向同步（免部署 Apps Script）
+1. 在 GitHub 建立僅勾選 `gist` 權限的 Token。
+2. 於 App 上方「☁️ 存檔」切換為 `GitHub Gist`，填入 Token（Gist ID 可留空自動建立私人 Gist）並儲存，同樣可用「📋 複製配對連結」配對第二台裝置。
+
+### 方式 C：Cloudflare Pages（含 KV 毫秒雲端同步）
 1. 將整個 `fire-exam-116` 資料夾上傳或連結至 Cloudflare Pages（Build command 留空、輸出目錄填 `.`）。
-2. （選配）在 Pages 專案設定 → Functions → KV namespace bindings 新增 `FIRE_EXAM_KV`，並在 App 上方「☁️ 存檔」選擇 `Cloudflare Pages KV 即時同步`，網址填 `/api/sync`。
+2. （選配）在 Pages 專案設定 → Functions → KV namespace bindings 新增 `FIRE_EXAM_KV`，並在 App 上方「☁️ 存檔」選擇 `Cloudflare Pages KV 即時同步`，網址填 `/api/sync`（或完整 `https://你的網域/api/sync`；注意 GitHub Pages 上無法使用相對路徑 `/api/sync`）。

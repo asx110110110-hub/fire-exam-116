@@ -1,14 +1,17 @@
 import { BLUEPRINT_15, DIAGNOSTIC_TAGS, FINE_MATCH_PAIRS, GITHUB_ACTION_YAML, SUBJECT_CONFIG } from "./data/config.js";
-import { COACHING_CHAPTERS } from "./data/chapters.js?v=4.2.1";
+import { COACHING_CHAPTERS } from "./data/chapters.js?v=4.3.0";
 import { getCombinedEssays, getCombinedQuestions, loadPastExamBanks } from "./data/bankLoader.js";
 import {
   AutoSaveEngine,
   createDefaultPersistedState,
+  decodeSyncPairingPayload,
+  encodeSyncPairingPayload,
+  isGitHubPagesHost,
   listSnapshots,
   normalizePersistedData,
   saveAutoSnapshot,
   smartMergeStates
-} from "./core/storage.js";
+} from "./core/storage.js?v=4.3.0";
 import { computeTagDiagnostics, getRankInfo } from "./core/scoring.js";
 import { gradeEssayLocally, gradeEssayWithGemini } from "./core/ai.js";
 import {
@@ -21,19 +24,19 @@ import {
   showToast,
   shuffleArray
 } from "./core/utils.js";
-import { renderHome } from "./ui/home.js?v=4.2.1";
-import { renderProgress } from "./ui/progress.js?v=4.2.1";
-import { renderCoach } from "./ui/coach.js?v=4.2.1";
-import { getFilteredPracticeQs, renderPractice } from "./ui/practice.js?v=4.2.1";
-import { renderWrong } from "./ui/wrong.js?v=4.2.1";
-import { renderEssay } from "./ui/essay.js?v=4.2.1";
+import { renderHome } from "./ui/home.js?v=4.3.0";
+import { renderProgress } from "./ui/progress.js?v=4.3.0";
+import { renderCoach } from "./ui/coach.js?v=4.3.0";
+import { getFilteredPracticeQs, renderPractice } from "./ui/practice.js?v=4.3.0";
+import { renderWrong } from "./ui/wrong.js?v=4.3.0";
+import { renderEssay } from "./ui/essay.js?v=4.3.0";
 import {
   closeModal,
   GAS_QUICK_GUIDE,
   renderAnimationGalleryModal,
   renderLawVaultModal,
   renderSyncModal
-} from "./ui/modals.js?v=4.2.1";
+} from "./ui/modals.js?v=4.3.0";
 
 function createFineGameRound(size = 8) {
   const count = Math.min(size, FINE_MATCH_PAIRS.length);
@@ -115,8 +118,27 @@ function setLastActivity(label) {
   state.readingSession.lastActivityAt = new Date().toISOString();
 }
 
+function restoreCoachFromState() {
+  const savedCoach = state.readingSession?.coach;
+  if (savedCoach) {
+    runtime.coach.chId = savedCoach.chId || null;
+    runtime.coach.cardIdx = savedCoach.cardIdx || 0;
+    runtime.coach.cloakOn = Boolean(savedCoach.cloakOn);
+    runtime.coach.revealed = savedCoach.revealed || {};
+  }
+}
+
+const FOCUS_PROTECTED_IDS = new Set([
+  "essay-draft-box",
+  "practice-search-input",
+  "law-search-input",
+  "sync-endpoint-input",
+  "sync-key-input",
+  "gemini-key-input"
+]);
+
 // =========================================================================
-// Real-Time Auto-Save Engine
+// Real-Time Auto-Save & Cross-Device Cloud Sync Engine
 // =========================================================================
 const autoSave = new AutoSaveEngine(
   () => state,
@@ -127,6 +149,31 @@ const autoSave = new AutoSaveEngine(
     if (dot) dot.className = `sync-dot ${snap.dot}`;
     if (txt) txt.textContent = snap.text;
     if (meta) meta.textContent = snap.meta;
+  },
+  {
+    onBeforeFlush: () => {
+      if (runtime.essayDraftSaveTimer) {
+        clearTimeout(runtime.essayDraftSaveTimer);
+        runtime.essayDraftSaveTimer = null;
+        const { topic, rec } = getOrInitEssayDraft(state.readingSession.essaySelectedId);
+        const box = document.getElementById("essay-draft-box");
+        if (box) rec.draft = box.value;
+        const nowIso = new Date().toISOString();
+        rec.updatedAt = nowIso;
+        state.updatedAt = nowIso;
+        state.revision = (state.revision || 0) + 1;
+        setLastActivity(`✍️ 申論草稿：${topic.id}（${(rec.draft || "").length}字）`);
+      }
+    },
+    onRemoteMerge: (mergedState) => {
+      state = mergedState;
+      restoreCoachFromState();
+      updateHeaderAndNav();
+      const activeId = document.activeElement?.id || "";
+      if (!FOCUS_PROTECTED_IDS.has(activeId)) {
+        render();
+      }
+    }
   }
 );
 
@@ -168,6 +215,7 @@ function markCardRead(chId, cardIdx) {
 
 function recordAnswer(q, chosen) {
   const isCorrect = isCorrectAnswer(q, chosen);
+  const nowIso = new Date().toISOString();
   const existing = state.answeredMap[q.q_id];
   const prev = existing
     ? { ...existing }
@@ -175,14 +223,17 @@ function recordAnswer(q, chosen) {
   if (typeof prev.firstCorrect !== "boolean") {
     prev.firstCorrect = (prev.wrongCount || 0) === 0 && (prev.correctCount || 0) > 0;
   }
+  if (!state.clearedWrongMap) state.clearedWrongMap = {};
   if (isCorrect) {
     prev.correctCount++;
     prev.lastCorrect = true;
     state.xp += 15;
     if (state.wrongMap[q.q_id]) {
       state.wrongMap[q.q_id].streakToClear = (state.wrongMap[q.q_id].streakToClear || 0) + 1;
+      state.wrongMap[q.q_id].updatedAt = nowIso;
       if (state.wrongMap[q.q_id].streakToClear >= 3) {
         delete state.wrongMap[q.q_id];
+        state.clearedWrongMap[q.q_id] = nowIso;
         showToast("🧯 殘火處理完畢！該錯題已連對3次移出錯題庫！");
       }
     }
@@ -193,10 +244,11 @@ function recordAnswer(q, chosen) {
     state.wrongMap[q.q_id] = {
       tag: state.wrongMap[q.q_id]?.tag || "📜 母法條文不熟",
       streakToClear: 0,
-      addedAt: state.wrongMap[q.q_id]?.addedAt || new Date().toISOString()
+      addedAt: state.wrongMap[q.q_id]?.addedAt || nowIso,
+      updatedAt: nowIso
     };
   }
-  prev.lastAnsweredAt = new Date().toISOString();
+  prev.lastAnsweredAt = nowIso;
   state.answeredMap[q.q_id] = prev;
   bumpDailyLog("answers");
   setLastActivity(`🎴 刷題：${q.q_id}（${q.subject.slice(0, 6)}）`);
@@ -312,7 +364,8 @@ function submitMockExam() {
     if (ans) {
       if (recordAnswer(q, ans)) correct++;
     } else {
-      state.wrongMap[q.q_id] = { tag: "⏱️ 模考未作答", streakToClear: 0, addedAt: new Date().toISOString() };
+      const nowIso = new Date().toISOString();
+      state.wrongMap[q.q_id] = { tag: "⏱️ 模考未作答", streakToClear: 0, addedAt: nowIso, updatedAt: nowIso };
     }
   });
   const score = Math.round((correct / Math.max(1, qs.length)) * 100);
@@ -932,6 +985,7 @@ document.addEventListener("click", async (e) => {
     const qId = target.dataset.qid;
     if (state.wrongMap[qId]) {
       state.wrongMap[qId].tag = target.dataset.tag;
+      state.wrongMap[qId].updatedAt = new Date().toISOString();
       persist(`錯題標籤 ${qId}`);
       render();
     }
@@ -1155,35 +1209,124 @@ document.addEventListener("click", async (e) => {
     });
     return;
   }
+  if (action === "copy-sync-pair-link") {
+    if (!autoSave.hasCloudConfigured(state)) {
+      showToast("⚠️ 請先綁定並儲存雲端同步設定，才能產生配對連結！", true);
+      return;
+    }
+    const pair = encodeSyncPairingPayload(state.syncConfig);
+    await copyTextSafe(pair.url, "📋 已複製配對連結！在平板／手機打開即可 3 秒同步！");
+    return;
+  }
+  if (action === "share-sync-pair-link") {
+    if (!autoSave.hasCloudConfigured(state)) {
+      showToast("⚠️ 請先綁定並儲存雲端同步設定，才能傳送配對連結！", true);
+      return;
+    }
+    const pair = encodeSyncPairingPayload(state.syncConfig);
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: "FireExam 116 跨裝置同步配對連結",
+          text: "點開這個連結，即可自動綁定 FireExam 116 雲端同步並載入最新進度：",
+          url: pair.url
+        });
+        return;
+      } catch (err) {
+        if (err?.name === "AbortError") return;
+      }
+    }
+    await copyTextSafe(pair.url, "📋 已複製配對連結（可貼到 AirDrop / LINE 傳到另一台）！");
+    return;
+  }
   if (action === "save-sync-config") {
-    const mode = document.getElementById("sync-mode-select")?.value || "local";
-    const endpoint = (document.getElementById("sync-endpoint-input")?.value || "").trim();
-    const syncKey = (document.getElementById("sync-key-input")?.value || "").trim();
+    let mode = document.getElementById("sync-mode-select")?.value || "local";
+    let endpoint = (document.getElementById("sync-endpoint-input")?.value || "").trim();
+    let syncKey = (document.getElementById("sync-key-input")?.value || "").trim();
+
+    // Auto-detect pairing URL (#sync=...) or pairing code (FE116-...)
+    const decoded = decodeSyncPairingPayload(endpoint);
+    if (decoded && !decoded.isRawUrl) {
+      mode = decoded.mode;
+      endpoint = decoded.endpoint;
+      syncKey = decoded.syncKey || syncKey;
+      showToast("🔑 已自動解析跨裝置配對碼，正在雙向合併進度...");
+    }
+
+    if (mode === "gas") {
+      if (endpoint.includes("script.google.com/d/") || endpoint.includes("/edit")) {
+        showToast("⚠️ 你貼的是編輯器網址！請點 Apps Script 右上角「部署 → 管理部署作業」複製結尾為 /exec 的網址。", true);
+        return;
+      }
+      const isLocalTest = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(endpoint);
+      if (!endpoint.startsWith("https://script.google.com/macros/s/") && !isLocalTest) {
+        showToast("⚠️ 請貼上正確的 Google Apps Script 網頁應用程式網址（以 https://script.google.com/macros/s/.../exec 開頭）。", true);
+        return;
+      }
+    } else if (mode === "cloudflare") {
+      if (isGitHubPagesHost() && !endpoint.startsWith("http")) {
+        showToast("⚠️ GitHub Pages 不支援 /api/sync 相對路徑！請填入完整 https://.../api/sync 網址，或改選 Google Drive / GitHub Gist。", true);
+        return;
+      }
+    } else if (mode === "gist") {
+      if (!syncKey) {
+        showToast("⚠️ GitHub Gist 同步需填入具備 gist 權限的 GitHub Personal Access Token！", true);
+        return;
+      }
+      if (!endpoint) {
+        showToast("🔄 正在於你的 GitHub 建立私密同步 Gist 檔案...");
+        const created = await autoSave.createInitialGist(syncKey, state);
+        if (!created.ok) {
+          showToast(`⚠️ 建立私密 Gist 失敗：${created.error}`, true);
+          return;
+        }
+        endpoint = created.gistId;
+      }
+    }
+
     state.syncConfig = { mode, endpoint, syncKey, autoCloud: mode !== "local" };
-    persist("更新雲端同步設定");
+    autoSave.writeLocalSync(state);
+    autoSave.emitStatus();
+
     if (mode !== "local") {
-      const res = await autoSave.pushToCloud({ reason: "首次連線測試備份" });
-      if (res.ok) showToast("☁️ 雲端同步連線成功！之後每次操作皆會自動即時備份！");
-      else showToast(`⚠️ 設定已儲存，但雲端測試失敗：${res.error}`, true);
+      // Pull & smart-merge FIRST so a fresh 0 XP device never overwrites existing cloud progress!
+      const res = await autoSave.syncWithCloud({ reason: "首次綁定雙向智慧合併", forcePushAfterMerge: true, isInitialBoot: true });
+      if (res.ok) {
+        restoreCoachFromState();
+        render();
+        showToast(`☁️ 同步綁定成功！已雙向合併最新進度（${state.xp} XP・已答 ${Object.keys(state.answeredMap).length} 題）`);
+      } else {
+        showToast(`⚠️ 設定已儲存，但雲端合併失敗：${res.error}`, true);
+      }
     } else {
-      showToast("💾 已切換為本機＋IndexedDB 離線自動儲存");
+      autoSave.setPendingCloud(false);
+      autoSave.emitStatus();
+      showToast("💾 已切換為僅本機離線儲存（跨裝置不會同步）");
     }
     await renderSyncModal("cloud", { state, autoSave });
     return;
   }
   if (action === "cloud-push-now") {
-    const res = await autoSave.pushToCloud({ reason: "手動推送雲端" });
-    if (res.ok) showToast("☁️ 已成功將最新進度備份至雲端！");
-    else showToast(`⚠️ 推送失敗：${res.error}`, true);
+    const res = await autoSave.syncWithCloud({ reason: "手動雙向同步", forcePushAfterMerge: true });
+    if (res.ok) {
+      if (res.localChanged) {
+        restoreCoachFromState();
+        render();
+      }
+      showToast(`☁️ 雙向同步完成！（目前 ${state.xp} XP・已答 ${Object.keys(state.answeredMap).length} 題）`);
+    } else {
+      showToast(`⚠️ 同步失敗：${res.error}`, true);
+    }
     await renderSyncModal("cloud", { state, autoSave });
     return;
   }
   if (action === "cloud-pull-merge") {
     const res = await autoSave.pullFromCloud();
-    if (res.ok && res.data) {
+    if (res.ok && res.data && Object.keys(res.data).length > 0) {
       state = smartMergeStates(state, res.data);
-      persist("雲端拉取智慧合併", { forceSnapshot: true });
-      showToast("☁️ 已從雲端拉取並智慧合併最新進度！");
+      autoSave.applyMergedState(state, "手動拉取智慧合併");
+      restoreCoachFromState();
+      showToast(`☁️ 已從雲端拉取並智慧合併最新進度！（${state.xp} XP・已答 ${Object.keys(state.answeredMap).length} 題）`);
       closeModal();
       render();
     } else {
@@ -1192,7 +1335,7 @@ document.addEventListener("click", async (e) => {
     return;
   }
   if (action === "copy-gas-code") {
-    await copyTextSafe(GAS_QUICK_GUIDE, "✅ 已複製 Google Apps Script 同步程式碼！");
+    await copyTextSafe(GAS_QUICK_GUIDE, "✅ 已複製 Google Apps Script v4.3 同步程式碼！");
     return;
   }
   if (action === "export-progress-json") {
@@ -1239,7 +1382,10 @@ document.addEventListener("click", async (e) => {
     const hit = list.find((s) => s.id === snapId);
     if (!hit) return;
     state = normalizePersistedData(hit.data);
-    persist(`還原快照 Rev.${hit.revision}`, { immediateCloud: true });
+    persist(`還原快照 Rev.${hit.revision}`, { immediateCloud: false });
+    if (autoSave.hasCloudConfigured(state)) {
+      await autoSave.pushToCloud({ reason: `還原快照 Rev.${hit.revision}`, forceOverwrite: true });
+    }
     showToast(`🕰️ 已成功還原至 Rev.${hit.revision}！`);
     closeModal();
     render();
@@ -1306,10 +1452,12 @@ document.addEventListener("input", (e) => {
     const metaEl = document.getElementById("essay-char-meta");
     if (metaEl) metaEl.textContent = `${el.value.length} 字 • 即時儲存中...`;
 
-    // Instant local write so even closing mid-sentence never loses a char
+    // Instant local write + mark pending cloud so closing mid-sentence flushes on unload
     autoSave.writeLocalSync(state);
+    autoSave.markDirty("申論草稿編輯中");
     if (runtime.essayDraftSaveTimer) clearTimeout(runtime.essayDraftSaveTimer);
     runtime.essayDraftSaveTimer = setTimeout(() => {
+      runtime.essayDraftSaveTimer = null;
       persist(`申論草稿 ${topic.id}`);
       const m2 = document.getElementById("essay-char-meta");
       if (m2) m2.textContent = `${el.value.length} 字 • 已存 ${formatDateTimeShort(rec.updatedAt)}`;
@@ -1420,6 +1568,13 @@ document.addEventListener("change", async (e) => {
     render();
     return;
   }
+  if (el.dataset.action === "sync-mode-change") {
+    const draftMode = el.value;
+    const draftEndpoint = document.getElementById("sync-endpoint-input")?.value || "";
+    const draftSyncKey = document.getElementById("sync-key-input")?.value || "";
+    await renderSyncModal("cloud", { state, autoSave }, { draftMode, draftEndpoint, draftSyncKey });
+    return;
+  }
   if (el.dataset.action === "practice-subject") {
     state.readingSession.practice.subject = el.value;
     state.readingSession.practice.tag = "ALL";
@@ -1431,22 +1586,56 @@ document.addEventListener("change", async (e) => {
 });
 
 // =========================================================================
-// Boot Sequence (Load Local/IndexedDB -> Optional Cloud Pull -> Render)
+// Cross-Device Magic Pairing Link Consumer (#sync=... / ?sync=...)
+// =========================================================================
+async function tryConsumeSyncPairingFromUrl() {
+  const hash = window.location.hash || "";
+  const search = window.location.search || "";
+  const combined = hash.includes("sync=") ? hash : search.includes("sync=") ? search : "";
+  if (!combined) return false;
+
+  const parsed = decodeSyncPairingPayload(combined);
+  if (!parsed || parsed.isRawUrl) return false;
+
+  // Strip token from URL immediately so tokens never sit in history/screenshots
+  try {
+    window.history.replaceState(null, "", window.location.pathname);
+  } catch (_) {
+    // ignore history errors
+  }
+
+  state.syncConfig = {
+    mode: parsed.mode,
+    endpoint: parsed.endpoint,
+    syncKey: parsed.syncKey || "",
+    autoCloud: true
+  };
+  autoSave.writeLocalSync(state);
+  autoSave.emitStatus();
+
+  const res = await autoSave.syncWithCloud({
+    reason: "跨裝置連結配對",
+    forcePushAfterMerge: true,
+    isInitialBoot: true
+  });
+  restoreCoachFromState();
+  render();
+  if (res.ok) {
+    showToast(`🎉 跨裝置雲端同步配對成功！已載入最新進度（${state.xp} XP・已答 ${Object.keys(state.answeredMap).length} 題）`);
+  } else {
+    showToast(`⚠️ 已套用配對設定，但連線失敗：${res.error || "請確認網路與後端網址"}`, true);
+  }
+  return true;
+}
+
+// =========================================================================
+// Boot Sequence (Load Local/IndexedDB -> Pairing / Bidirectional Cloud Sync)
 // =========================================================================
 async function boot() {
   // 0ms Instant First Paint from localStorage
   state = autoSave.loadLocalSync();
 
-  const restoreCoach = () => {
-    const savedCoach = state.readingSession?.coach;
-    if (savedCoach) {
-      runtime.coach.chId = savedCoach.chId || null;
-      runtime.coach.cardIdx = savedCoach.cardIdx || 0;
-      runtime.coach.cloakOn = Boolean(savedCoach.cloakOn);
-      runtime.coach.revealed = savedCoach.revealed || {};
-    }
-  };
-  restoreCoach();
+  restoreCoachFromState();
   render();
 
   if (state.mockSession && state.mockSession.active) {
@@ -1464,22 +1653,19 @@ async function boot() {
   const idbMerged = await autoSave.loadInitialState();
   if ((idbMerged.revision || 0) > (state.revision || 0)) {
     state = idbMerged;
-    restoreCoach();
+    restoreCoachFromState();
     render();
   }
 
-  // Auto pull & smart-merge from cloud on startup if configured
-  if (autoSave.hasCloudConfigured(state)) {
-    const remote = await autoSave.pullFromCloud();
-    if (remote.ok && remote.data && Object.keys(remote.data).length > 0) {
-      const merged = smartMergeStates(state, remote.data);
-      if ((merged.revision || 0) !== (state.revision || 0)) {
-        state = merged;
-        autoSave.writeLocalSync(state);
-        restoreCoach();
-        render();
-      }
-    }
+  // Listen for pairing links opened on an already-active tab
+  window.addEventListener("hashchange", () => {
+    tryConsumeSyncPairingFromUrl();
+  });
+
+  // Pair via #sync=... / ?sync=... first; otherwise run bidirectional startup sync
+  const paired = await tryConsumeSyncPairingFromUrl();
+  if (!paired) {
+    await autoSave.syncWithCloud({ reason: "啟動自動同步", isInitialBoot: true });
   }
 }
 

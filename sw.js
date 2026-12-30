@@ -1,4 +1,4 @@
-const CACHE_NAME = "fire-exam-116-v4.2.1";
+const CACHE_NAME = "fire-exam-116-v4.3.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",

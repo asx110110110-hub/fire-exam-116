@@ -1,6 +1,6 @@
 import { computeProgressMetrics, getDualCountdowns, getRankInfo } from "../core/scoring.js";
 import { escapeHtml, formatDateTimeShort } from "../core/utils.js";
-import { ANIMATION_IDS, renderAnimationHtml } from "./animations.js?v=4.2.1";
+import { ANIMATION_IDS, renderAnimationHtml } from "./animations.js?v=4.3.0";
 
 const HOME_SPOTLIGHT_ANIMS = [
   { id: "anim-ev-battery", label: "🔋 電動車熱失控" },
@@ -124,7 +124,7 @@ export function renderHome(container, ctx) {
     <!-- 陪跑教室 Hero -->
     <div class="card card-navy card-press col" style="cursor:pointer;" data-action="switch-tab" data-tab="coach" data-submode="list">
       <div class="row-between">
-        <span class="pill pill-yellow">🎓 旗艦動畫陪跑 v4.2</span>
+        <span class="pill pill-yellow">🎓 旗艦動畫陪跑 v4.3</span>
         <span style="font-size:11px;font-weight:700;color:#CBD5E1;">${allChapters.length} 大章節・互動圖解＋遮蔽背誦</span>
       </div>
       <div style="font-size:17px;font-weight:900;">互動動畫圖解 ➔ 遮蔽挖空 ➔ 立即快考</div>
