@@ -144,7 +144,7 @@ export function renderProgress(container, ctx) {
       </div>
     </div>
 
-    <!-- 🔥 只靠兩大主科（70%）穩上檢核卡（v5.0） -->
+    <!-- 🔥 只靠兩大主科（70%）穩上檢核卡（v5.1） -->
     <div class="card card-amber col fade-in">
       <div class="row-between">
         <div style="font-size:13px;font-weight:900;color:var(--fire-navy);">🔥 兩大主科（70%）穩上檢核 ＆ 母法覆蓋率</div>

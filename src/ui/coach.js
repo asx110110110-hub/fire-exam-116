@@ -1,8 +1,8 @@
 import { LAWS_MASTER } from "../data/laws.js";
 import { escapeHtml } from "../core/utils.js";
 import { formatLawParagraphsHtml, formatLawReadable } from "../core/lawFormat.js";
-import { ANIMATION_IDS, renderAnimationHtml } from "./animations.js?v=5.0.0";
-import { renderQuestionCardHtml } from "./questionCard.js?v=5.0.0";
+import { ANIMATION_IDS, renderAnimationHtml } from "./animations.js?v=5.1.0";
+import { renderQuestionCardHtml } from "./questionCard.js?v=5.1.0";
 
 function formatCloakText(raw, cloakOn, revealedMap, cardKey) {
   let tokenIdx = 0;

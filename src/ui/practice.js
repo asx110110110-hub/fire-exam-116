@@ -2,7 +2,7 @@ import { DIAGNOSTIC_TAGS, FINE_MATCH_PAIRS, SUBJECT_CONFIG } from "../data/confi
 import { questionMatchesTag } from "../core/scoring.js";
 import { escapeHtml, formatMMSS, isCorrectAnswer } from "../core/utils.js";
 import { formatLawReadable } from "../core/lawFormat.js";
-import { renderFigureHtml, getShuffledOptionOrder, renderQuestionCardHtml } from "./questionCard.js?v=5.0.0";
+import { renderFigureHtml, getShuffledOptionOrder, renderQuestionCardHtml } from "./questionCard.js?v=5.1.0";
 
 export const CORE_70_SUBJECT_VALUE = "CORE_70";
 const CORE_70_NAMES = new Set(["消防與災害防救法規概要", "火災學概要"]);
@@ -495,8 +495,8 @@ export function renderPractice(container, ctx) {
             <option value="${CORE_70_SUBJECT_VALUE}" ${pr.subject === CORE_70_SUBJECT_VALUE ? "selected" : ""}>🎯 兩大加權主科 70%（法規＋火災學）</option>
             ${SUBJECT_CONFIG.map((s) => `<option value="${escapeHtml(s.name)}" ${pr.subject === s.name ? "selected" : ""}>${escapeHtml(s.short)}${s.isCoreWeighted ? " (35%)" : " (10%)"}</option>`).join("")}
           </select>
-          <button type="button" class="btn btn-xs ${pr.hideOutScope ? "btn-green" : "btn-mist"} shrink-0" data-action="practice-toggle-scope">
-            ${pr.hideOutScope ? "✅ 隱藏非116" : "👁️ 顯示非116"}
+          <button type="button" class="btn btn-xs ${pr.hideOutScope || !allQuestions.some((item) => item.legal_status === "OUT_OF_SCOPE_116") ? "btn-green" : "btn-mist"} shrink-0" data-action="practice-toggle-scope">
+            ${!allQuestions.some((item) => item.legal_status === "OUT_OF_SCOPE_116") ? "✅ 100% 純116範圍" : pr.hideOutScope ? "✅ 隱藏非116" : "👁️ 顯示非116"}
           </button>
         </div>
 

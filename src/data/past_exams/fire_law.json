@@ -175,40 +175,6 @@
     "anim_id": "anim-lpg-cascade"
   },
   {
-    "q_id": "FL-111-06",
-    "subject": "消防與災害防救法規概要",
-    "exam_year": 111,
-    "q_num": 6,
-    "prediction_tier": "C",
-    "legal_status": "OUT_OF_SCOPE_116",
-    "calc_level": "CONCEPT_ZERO_FORMULA",
-    "law_ref_ids": [
-      "D0120027-OUT"
-    ],
-    "stem": "依爆竹煙火管理條例規定，有關儲存、販賣場所達中央主管機關所定管制量多少倍，負責人應選任爆竹煙火監督人？",
-    "options": {
-      "A": "5",
-      "B": "10",
-      "C": "20",
-      "D": "30"
-    },
-    "official_original_answer": "D",
-    "current_valid_answer": "D",
-    "amendment_note": "113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍",
-    "card_explanation": {
-      "one_liner": "🚫 113年起考選部已將《爆竹煙火管理條例》移出四等外軌消防法規範圍，系統預設自動隱藏（舊題原答D：達管制量30倍以上）。",
-      "option_lights": {
-        "A": "❌ 錯誤（舊範圍）：爆竹煙火監督人非 5 倍門檻。",
-        "B": "❌ 錯誤（舊範圍）：非 10 倍門檻。",
-        "C": "❌ 錯誤（舊範圍）：非 20 倍門檻。",
-        "D": "✅ 舊題原答（116已汰除不考）：爆竹煙火條例舊題為 30 倍；現行四等外軌請專攻消防法§15-6 公危 30 倍保安監督人。"
-      }
-    },
-    "exam_tags": [
-      "type_number"
-    ]
-  },
-  {
     "q_id": "FL-111-07",
     "subject": "消防與災害防救法規概要",
     "exam_year": 111,
@@ -590,72 +556,6 @@
     ]
   },
   {
-    "q_id": "FL-111-18",
-    "subject": "消防與災害防救法規概要",
-    "exam_year": 111,
-    "q_num": 18,
-    "prediction_tier": "C",
-    "legal_status": "OUT_OF_SCOPE_116",
-    "calc_level": "CONCEPT_ZERO_FORMULA",
-    "law_ref_ids": [
-      "D0120027-OUT"
-    ],
-    "stem": "有關爆竹煙火工作項目之權責劃分，下列何者屬於地方政府主管權責？①輸入一般爆竹煙火之封存 ②煙火監督人講習、訓練之規劃及辦理 ③爆竹煙火成品之輸入許可 ④爆竹煙火製造之許可、變更、撤銷及廢止",
-    "options": {
-      "A": "①④",
-      "B": "①②",
-      "C": "②③",
-      "D": "③④"
-    },
-    "official_original_answer": "A",
-    "current_valid_answer": "A",
-    "amendment_note": "113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍",
-    "card_explanation": {
-      "one_liner": "🚫 113年起考選部已將《爆竹煙火管理條例》移出四等外軌消防法規範圍，系統預設自動隱藏（舊題原答A：①封存與④製造許可屬地方權責）。",
-      "option_lights": {
-        "A": "✅ 舊題原答（116已汰除不考）：原條例中封存與製造許可屬地方政府權責。",
-        "B": "❌ 錯誤（舊範圍）：監督人訓練規劃屬中央權責。",
-        "C": "❌ 錯誤（舊範圍）：輸入許可屬中央權責。",
-        "D": "❌ 錯誤（舊範圍）：輸入許可屬中央權責。"
-      }
-    },
-    "exam_tags": []
-  },
-  {
-    "q_id": "FL-111-19",
-    "subject": "消防與災害防救法規概要",
-    "exam_year": 111,
-    "q_num": 19,
-    "prediction_tier": "C",
-    "legal_status": "OUT_OF_SCOPE_116",
-    "calc_level": "CONCEPT_ZERO_FORMULA",
-    "law_ref_ids": [
-      "D0120027-OUT"
-    ],
-    "stem": "依爆竹煙火管理條例施行細則規定，有關爆竹煙火監督人之設置管理及訓練相關規定，下列敘述何者正確？",
-    "options": {
-      "A": "達管制量以上之儲存、販賣場所應設置爆竹煙火監督人",
-      "B": "初訓時間不得少於 24 小時，複訓時間不得少於 8 小時",
-      "C": "每 3 年至少應接受複訓 1 次",
-      "D": "每年至少應實施 1 次演練，每次不得少於 4 小時"
-    },
-    "official_original_answer": "B",
-    "current_valid_answer": "B",
-    "amendment_note": "113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍",
-    "card_explanation": {
-      "one_liner": "🚫 113年起考選部已將《爆竹煙火管理條例》移出四等外軌消防法規範圍，系統預設自動隱藏（舊題原答B：初訓≥24小時、複訓≥8小時）。",
-      "option_lights": {
-        "A": "❌ 錯誤（舊範圍）：須達管制量30倍以上。",
-        "B": "✅ 舊題原答（116已汰除不考）：爆竹監督人初訓24hr、複訓8hr。",
-        "C": "❌ 錯誤（舊範圍）：爆竹監督人每2年複訓。",
-        "D": "❌ 錯誤（舊範圍）：原演練為每半年1次。"
-      }
-    },
-    "exam_tags": [
-      "type_number"
-    ]
-  },
-  {
     "q_id": "FL-111-20",
     "subject": "消防與災害防救法規概要",
     "exam_year": 111,
@@ -895,40 +795,6 @@
     },
     "exam_tags": [
       "law_disaster",
-      "type_number"
-    ]
-  },
-  {
-    "q_id": "FL-112-02",
-    "subject": "消防與災害防救法規概要",
-    "exam_year": 112,
-    "q_num": 2,
-    "prediction_tier": "C",
-    "legal_status": "OUT_OF_SCOPE_116",
-    "calc_level": "CONCEPT_ZERO_FORMULA",
-    "law_ref_ids": [
-      "D0120027-OUT"
-    ],
-    "stem": "依爆竹煙火管理條例及其施行細則之規定，有關爆竹煙火監督人設置及管理，下列敘述何者錯誤？",
-    "options": {
-      "A": "爆竹煙火製造場所，應依法設置",
-      "B": "販賣場所管制量 30 倍以上，應依法設置",
-      "C": "選任 15 日內，應報請直轄市、縣（市）主管機關備查",
-      "D": "初訓時間不得少於 18 小時"
-    },
-    "official_original_answer": "D",
-    "current_valid_answer": "D",
-    "amendment_note": "113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍",
-    "card_explanation": {
-      "one_liner": "🚫 113年起考選部已將《爆竹煙火管理條例》移出四等外軌消防法規範圍，系統預設自動隱藏（舊題原答D：原初訓為24小時）。",
-      "option_lights": {
-        "A": "❌ 正確敘述（舊範圍）。",
-        "B": "❌ 正確敘述（舊範圍）。",
-        "C": "❌ 正確敘述（舊範圍）。",
-        "D": "✅ 舊題原答（116已汰除不考）：爆竹監督人原初訓為 24 小時非 18 小時。"
-      }
-    },
-    "exam_tags": [
       "type_number"
     ]
   },
@@ -1415,72 +1281,6 @@
     },
     "exam_tags": [
       "law_disaster",
-      "type_number"
-    ]
-  },
-  {
-    "q_id": "FL-112-17",
-    "subject": "消防與災害防救法規概要",
-    "exam_year": 112,
-    "q_num": 17,
-    "prediction_tier": "C",
-    "legal_status": "OUT_OF_SCOPE_116",
-    "calc_level": "CONCEPT_ZERO_FORMULA",
-    "law_ref_ids": [
-      "D0120027-OUT"
-    ],
-    "stem": "依爆竹煙火管理條例施行細則規定，下列何者非為一般爆竹煙火？",
-    "options": {
-      "A": "升空類",
-      "B": "摔炮類",
-      "C": "舞台煙火類",
-      "D": "煙霧類"
-    },
-    "official_original_answer": "C",
-    "current_valid_answer": "C",
-    "amendment_note": "113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍",
-    "card_explanation": {
-      "one_liner": "🚫 113年起考選部已將《爆竹煙火管理條例》移出四等外軌消防法規範圍，系統預設自動隱藏（舊題原答C：舞台煙火屬專業爆竹煙火）。",
-      "option_lights": {
-        "A": "❌ 屬一般爆竹（舊範圍）。",
-        "B": "❌ 屬一般爆竹（舊範圍）。",
-        "C": "✅ 舊題原答（116已汰除不考）：舞台煙火屬專業爆竹煙火。",
-        "D": "❌ 屬一般爆竹（舊範圍）。"
-      }
-    },
-    "exam_tags": []
-  },
-  {
-    "q_id": "FL-112-18",
-    "subject": "消防與災害防救法規概要",
-    "exam_year": 112,
-    "q_num": 18,
-    "prediction_tier": "C",
-    "legal_status": "OUT_OF_SCOPE_116",
-    "calc_level": "CONCEPT_ZERO_FORMULA",
-    "law_ref_ids": [
-      "D0120027-OUT"
-    ],
-    "stem": "有關專業爆竹煙火施放人員資格及施放作業相關規定，下列敘述何者錯誤？",
-    "options": {
-      "A": "施放人員可由執行業務之爆炸物管理員充任",
-      "B": "施放專業爆竹煙火數量為 800 發，應配置 3 名施放人員",
-      "C": "施放人員每 3 年至少應接受複訓 1 次",
-      "D": "專業爆竹煙火施放結束次日起 3 日內，應將施放結束報告書報請施放地點所在地之主管機關備查"
-    },
-    "official_original_answer": "C",
-    "current_valid_answer": "C",
-    "amendment_note": "113年起考選部已將爆竹煙火管理條例移出四等外軌消防法規範圍",
-    "card_explanation": {
-      "one_liner": "🚫 113年起考選部已將《爆竹煙火管理條例》移出四等外軌消防法規範圍，系統預設自動隱藏（舊題原答C：原專業施放人員每2年複訓1次）。",
-      "option_lights": {
-        "A": "❌ 正確敘述（舊範圍）。",
-        "B": "❌ 正確敘述（舊範圍）。",
-        "C": "✅ 舊題原答（116已汰除不考）：原為每 2 年複訓 1 次。",
-        "D": "❌ 正確敘述（舊範圍）。"
-      }
-    },
-    "exam_tags": [
       "type_number"
     ]
   },

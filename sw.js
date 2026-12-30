@@ -1,4 +1,4 @@
-const CACHE_NAME = "fire-exam-116-v5.0.0";
+const CACHE_NAME = "fire-exam-116-v5.1.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -21,8 +21,10 @@ const CORE_ASSETS = [
   "./src/data/bankLoader.js",
   "./src/data/past_exams/fire_law.json",
   "./src/data/past_exams/fire_law_116_drill.json",
+  "./src/data/past_exams/fire_law_116_mastery.json",
   "./src/data/past_exams/fire_sci.json",
   "./src/data/past_exams/fire_sci_116_drill.json",
+  "./src/data/past_exams/fire_sci_116_mastery.json",
   "./src/data/past_exams/phys_chem.json",
   "./src/data/past_exams/law_eng_113_115.json",
   "./src/data/past_exams/law_eng_111_112.json",

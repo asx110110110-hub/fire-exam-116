@@ -1,6 +1,6 @@
 import { BLUEPRINT_15, DIAGNOSTIC_TAGS, FINE_MATCH_PAIRS, GITHUB_ACTION_YAML, SUBJECT_CONFIG } from "./data/config.js";
-import { COACHING_CHAPTERS } from "./data/chapters.js?v=5.0.0";
-import { getCombinedEssays, getCombinedQuestions, loadPastExamBanks } from "./data/bankLoader.js?v=5.0.0";
+import { COACHING_CHAPTERS } from "./data/chapters.js?v=5.1.0";
+import { getCombinedEssays, getCombinedQuestions, loadPastExamBanks } from "./data/bankLoader.js?v=5.1.0";
 import {
   AutoSaveEngine,
   createDefaultPersistedState,
@@ -11,7 +11,7 @@ import {
   normalizePersistedData,
   saveAutoSnapshot,
   smartMergeStates
-} from "./core/storage.js?v=5.0.0";
+} from "./core/storage.js?v=5.1.0";
 import { computeTagDiagnostics, getRankInfo } from "./core/scoring.js";
 import { gradeEssayLocally, gradeEssayWithGemini } from "./core/ai.js";
 import {
@@ -24,19 +24,19 @@ import {
   showToast,
   shuffleArray
 } from "./core/utils.js";
-import { renderHome } from "./ui/home.js?v=5.0.0";
-import { renderProgress } from "./ui/progress.js?v=5.0.0";
-import { renderCoach } from "./ui/coach.js?v=5.0.0";
-import { CORE_70_SUBJECT_VALUE, getFilteredPracticeQs, renderPractice, resolvePracticeIndex } from "./ui/practice.js?v=5.0.0";
-import { renderWrong } from "./ui/wrong.js?v=5.0.0";
-import { renderEssay } from "./ui/essay.js?v=5.0.0";
+import { renderHome } from "./ui/home.js?v=5.1.0";
+import { renderProgress } from "./ui/progress.js?v=5.1.0";
+import { renderCoach } from "./ui/coach.js?v=5.1.0";
+import { CORE_70_SUBJECT_VALUE, getFilteredPracticeQs, renderPractice, resolvePracticeIndex } from "./ui/practice.js?v=5.1.0";
+import { renderWrong } from "./ui/wrong.js?v=5.1.0";
+import { renderEssay } from "./ui/essay.js?v=5.1.0";
 import {
   closeModal,
   GAS_QUICK_GUIDE,
   renderAnimationGalleryModal,
   renderLawVaultModal,
   renderSyncModal
-} from "./ui/modals.js?v=5.0.0";
+} from "./ui/modals.js?v=5.1.0";
 
 function createFineGameRound(size = 8) {
   const count = Math.min(size, FINE_MATCH_PAIRS.length);
@@ -744,6 +744,12 @@ document.addEventListener("click", async (e) => {
     return;
   }
   if (action === "practice-toggle-scope") {
+    const hasOutScope = getAllQuestions().some((q) => q.legal_status === "OUT_OF_SCOPE_116");
+    if (!hasOutScope) {
+      state.readingSession.practice.hideOutScope = true;
+      showToast("✅ 全題庫已剔除舊制爆竹煙火題，100% 均為 116 四等有效範圍！");
+      return;
+    }
     state.readingSession.practice.hideOutScope = !state.readingSession.practice.hideOutScope;
     state.readingSession.practice.currentQId = null;
     clearPracticeCardState();
@@ -1902,7 +1908,7 @@ async function ensureCloudAuthModule() {
 
   runtime.authInitPromise = (async () => {
     try {
-      const mod = await import("./core/firebaseSync.js?v=5.0.0");
+      const mod = await import("./core/firebaseSync.js?v=5.1.0");
       await mod.ensureFirebaseInitialized();
       runtime.firebaseMod = mod;
 
