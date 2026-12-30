@@ -400,7 +400,7 @@ export const LAWS_MASTER = {
 
   // ---------------- 116 移出對照 (1 條) ----------------
   "D0120027-OUT": {
-    lawGroup: "out", lawName: "爆竹煙火管理條例", pcode: "D0120027", articleNo: "已移出116範圍", amendedDate: "2024-01-01",
+    lawGroup: "out", lawName: "爆竹煙火管理條例", pcode: "D0120005", articleNo: "已移出116範圍", amendedDate: "2010-06-02",
     amendedLabel: "🚫 113起汰除不考",
     badges: ["🚫 OUT_OF_SCOPE_116"],
     fullText: "113年起考選部一般警察人員考試規則附表二已正式將《爆竹煙火管理條例及施行細則》移出四等（外軌）消防警察列考範圍，改以《緊急醫療救護法》為重點。相關 111–112 舊題已預設隱藏。"
