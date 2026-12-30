@@ -1,6 +1,6 @@
 import { computeProgressMetrics, getDualCountdowns, getRankInfo } from "../core/scoring.js";
 import { escapeHtml, formatDateTimeShort } from "../core/utils.js";
-import { ANIMATION_IDS, renderAnimationHtml } from "./animations.js?v=4.3.0";
+import { ANIMATION_IDS, renderAnimationHtml } from "./animations.js?v=4.4.0";
 
 const HOME_SPOTLIGHT_ANIMS = [
   { id: "anim-ev-battery", label: "🔋 電動車熱失控" },

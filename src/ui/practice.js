@@ -2,7 +2,7 @@ import { DIAGNOSTIC_TAGS, FINE_MATCH_PAIRS, SUBJECT_CONFIG } from "../data/confi
 import { questionMatchesTag } from "../core/scoring.js";
 import { escapeHtml, formatMMSS, isCorrectAnswer } from "../core/utils.js";
 import { formatLawReadable } from "../core/lawFormat.js";
-import { renderFigureHtml, renderQuestionCardHtml } from "./questionCard.js?v=4.3.0";
+import { renderFigureHtml, renderQuestionCardHtml } from "./questionCard.js?v=4.4.0";
 
 export function getFilteredPracticeQs(state, runtime, allQuestions) {
   const pr = state.readingSession.practice;

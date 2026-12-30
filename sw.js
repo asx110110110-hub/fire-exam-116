@@ -1,14 +1,16 @@
-const CACHE_NAME = "fire-exam-116-v4.3.0";
+const CACHE_NAME = "fire-exam-116-v4.4.0";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./manifest.json",
   "./favicon.svg",
+  "./firebase-applet-config.json",
   "./src/main.js",
   "./src/core/utils.js",
   "./src/core/lawFormat.js",
   "./src/core/storage.js",
+  "./src/core/firebaseSync.js",
   "./src/core/scoring.js",
   "./src/core/ai.js",
   "./src/data/config.js",

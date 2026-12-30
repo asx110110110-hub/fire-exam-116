@@ -1,0 +1,69 @@
+{
+  "entities": {
+    "StudyProgress": {
+      "title": "StudyProgress",
+      "description": "Per-user FireExam 116 cross-device learning progress snapshot (sanitized JSON payload plus summary metadata, strictly owned by a single signed-in user).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated Firebase UID matching the document ID; immutable after creation.",
+          "maxLength": 128
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "description": "Persisted state schema version (currently 4)."
+        },
+        "revision": {
+          "type": "integer",
+          "description": "Monotonically non-decreasing client/merged revision counter."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total earned experience points across all subjects."
+        },
+        "answeredCount": {
+          "type": "integer",
+          "description": "Number of distinct answered questions in answeredMap."
+        },
+        "payloadJson": {
+          "type": "string",
+          "description": "Serialized JSON string of sanitized FireExam 116 study progress (excluding geminiApiKey and syncConfig).",
+          "maxLength": 750000
+        },
+        "clientUpdatedAt": {
+          "type": "string",
+          "description": "Client ISO-8601 timestamp string of the latest merged progress.",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp recorded on initial document creation; immutable."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated on every write."
+        }
+      },
+      "required": [
+        "ownerId",
+        "schemaVersion",
+        "revision",
+        "xp",
+        "answeredCount",
+        "payloadJson",
+        "clientUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/studyProgress/{userId}": {
+      "schema": "StudyProgress",
+      "description": "Private per-user cross-device study progress document keyed by authenticated UID."
+    }
+  }
+}

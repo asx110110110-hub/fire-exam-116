@@ -6,20 +6,20 @@
 
 > 給接手的雲端 Agent：使用者正在備戰 **116 年（2027/6/12）四等外軌消防警察人員特考**（官方加權：消防法規 35%＋火災學 35%＋物化 10%＋法英 10%＋國文 10%，近 5 年錄取線約 50 分、安全穩上線 55 分、前段班 60 分）。請先閱讀本檔並嚴格遵守上方最高鐵律，即可無縫接續開發與修改。
 
-## 1. 目前架構總覽（v4.3 跨裝置 24H 雲端同步＆一鍵配對旗艦版）
-- **定位**：零建置、100% 離線可用（PWA + 網路優先強制校驗快取 Service Worker `fire-exam-116-v4.3.0` + 自動升級重整與混載防呆）、無外部 CSS/JS CDN 依賴的原生 ES Modules 現代 Web App，專為**平板（820px+ 兩欄寬版）與手機（390px 零溢位／iOS 16px 防放大／雙模式拍照與相簿選圖）**打造，部署於 **GitHub Pages**（電腦關機後仍 24 小時在線；亦可一鍵部署 Cloudflare Pages）。
+## 1. 目前架構總覽（v4.4 Google 帳號一鍵跨裝置即時同步旗艦版）
+- **定位**：零建置、100% 離線可用（PWA + 網路優先強制校驗快取 Service Worker `fire-exam-116-v4.4.0` + 自動升級重整與混載防呆）、專為**平板（820px+ 兩欄寬版）與手機（390px 零溢位／iOS 16px 防放大／雙模式拍照與相簿選圖）**打造，同時支援 **Google Cloud Run（0 元 Starter Tier）** 與 **GitHub Pages**（兩端共用同一組雲端資料庫，電腦關機後 24 小時在線）。
 - **核心入口**：
-  - `index.html`（含早期 SW 自動更新註冊＋版本號隔離＋混載防呆恢復＋誠實離線警告初始狀態）+ `styles.css` + `manifest.json` + `sw.js`
-  - `src/main.js`：單一狀態樹、事件代理（`data-action`）、0ms 首屏渲染、首頁動畫切換與 12 組動畫館控制、網址 `#sync=` / `FE116-` 一鍵跨裝置配對、歷屆題庫非同步載入與前端 Canvas 圖片壓縮上傳引擎。
+  - `index.html`（含早期 SW 自動更新註冊＋版本號隔離＋混載防呆恢復）+ `styles.css` + `manifest.json` + `sw.js` + `server.js`（零依賴 Node.js 靜態伺服器，`COOP: same-origin-allow-popups`）
+  - `src/main.js`：單一狀態樹、事件代理（`data-action`）、0ms 首屏渲染、延遲載入 Google 帳號登入與即時跨裝置同步、首頁動畫切換與 12 組動畫館控制、網址 `#sync=` / `FE116-` 配對、歷屆題庫非同步載入與前端 Canvas 圖片壓縮上傳引擎。
+  - `src/core/firebaseSync.js`：Google 帳號登入（`signInWithPopup`＋`127.0.0.1` 防護＋內建瀏覽器外部開啟備援）與每帳號獨立檔案交易式合併＋`onSnapshot` 即時跨裝置同步（由嚴格的 `firestore.rules` 保護）。
   - `src/core/lawFormat.js`：獨立白話條號排版引擎（將 `§12/§17①`、`§30①(2)`、`§73-1` 自動轉譯為「第12條、第17條第1項」、「第30條第1項第2款」、「第73-1條」並逐段分列，全站渲染零 `§` 殘留）。
 
-## 2. 已完成的核心模組（v4.3 通過跨裝置模擬同步測試、27 條 MOJ 反回歸稽核與手機/平板雙尺寸瀏覽器 E2E 實測）
-1. **三層即時自動儲存與 24H 跨裝置雙向雲端同步 (`src/core/storage.js`, `gas-sync/Code.gs`, `functions/api/sync.js`)**
+## 2. 已完成的核心模組（v4.4 通過 5/5 安全性規則獨立稽核、跨裝置模擬同步測試與 27 條 MOJ 反回歸稽核）
+1. **三層即時自動儲存與 Google 帳號 24H 跨裝置即時同步 (`src/core/storage.js`, `src/core/firebaseSync.js`, `firestore.rules`)**
    - Layer 1：每次閱讀圖卡、翻開遮蔽、答題（鎖定 `firstCorrect` 首刷正確紀錄與 `wrongMap.updatedAt`）、錯題滅火（記錄 `clearedWrongMap`）、模考選答與倒數、申論打字（`markDirty()` 防掉字 debounce）、勾選藍圖與歷屆打卡，0ms 寫入 `localStorage`＋非同步鏡像 `IndexedDB`（內建 600ms 防卡死保護）＋持久化 `PENDING_CLOUD_KEY` 待傳旗標。
-   - Layer 2：600ms 去抖動**雙向智慧同步（先 Pull 合併再 Push）**＋`visibilitychange`/`pagehide`/`beforeunload` 離開前 `navigator.sendBeacon`（GAS `text/plain` Blob `< 60KB`）強制補傳；頁面喚醒（`visibilitychange` visible、`pageshow`、`focus`、`online`、每 45 秒可視輪詢）自動拉取他機最新進度，並以內容雜湊（`computeStateContentHash`）確保無差異時不虛增 `revision`。
-   - 支援 **Google Drive (`gas-sync/Code.gs` v4.3：`LockService` 併發鎖 + `mergeSaveData_` 伺服端合併)**、**GitHub Gist（免部署 Apps Script 替代方案，留空 ID 自動建檔）**與 **Cloudflare Pages KV (`functions/api/sync.js` v4.3：`Cache-Control: no-store` + `mergeSaveData_`)** 三種 0 元後端；雲端同步自動剔除 `geminiApiKey` 與 `syncConfig` 隱私欄位。
-   - **誠實連線狀態與 3 秒配對**：未連線時頂部狀態列與存檔中心明確顯示琥珀色 `⚠️ 僅存本機（換平板／手機未同步）`（並阻擋 GitHub Pages 誤用相對路徑 `/api/sync`）；連線後提供「📋 複製配對連結」（`#sync=...` / `FE116-...`，自動壓縮 GAS ID 並以 `history.replaceState` 讀後清除網址）與 `navigator.share`（AirDrop／LINE 傳送）。
-   - Layer 3：IndexedDB 自動保留最近 15 份「時光機快照」可一鍵回溯（還原時帶 `forceOverwrite: true`）；存檔中心內建「🔄 強制檢查並更新至最新版（保留所有存檔）」一鍵刷新鍵。
+   - Layer 2（**預設主力**）：**Google 帳號一鍵登入即時同步**（0 元免費層上限鎖定、免貼網址、免部署腳本）— 透過 `runTransaction` 雙向智慧合併（先 Pull 合併再 Push，保留首次登入前的本機學習進度）＋`onSnapshot` 他機秒級自動更新，雲端自動剔除 `geminiApiKey` 與 `syncConfig` 隱私欄位。
+   - Layer 2（**進階備選**）：保留 **Google Drive (`gas-sync/Code.gs` v4.3：`LockService` + `mergeSaveData_`)**、**GitHub Gist**、**Cloudflare Pages KV (`functions/api/sync.js` v4.3)** 與 3 秒配對連結（`#sync=` / `FE116-`）。
+   - Layer 3：IndexedDB 自動保留最近 15 份「時光機快照」可一鍵回溯；存檔中心內建「🔄 強制檢查並更新至最新版（保留所有存檔）」一鍵刷新鍵。
 2. **考選部官方 35/35/10/10/10 加權計分＋首刷／複習分離診斷雷達 (`src/core/scoring.js`, `src/data/config.js`)**
    - 依考選部四等消防特考正式加權公式計算落點平均（消防法規 35%＋火災學 35%＝70% 獨立追蹤；物化／法英／國文各 10%），進度頁配備 **50 / 55 / 60 三線官方加權儀表板**。
    - 嚴格區分「**首次盲做正確率 (`firstAcc`)**」與「**複習正確率 (`acc`)**」，建置「**兩大加權科 14 項考點弱點診斷雷達**」並支援一鍵專刷弱點。
@@ -34,10 +34,9 @@
    - 含電動車／鋰電池 116 S 級預測套組（`EV-116-01`～`04`、`ES-116-11`、`ch16` 2 張專卡、`anim-ev-battery`）；31 題法規與火災學核心申論 100% 附滿分擬答，且互動動畫置於題目正下方預設展開。
 6. **平板與手機專屬學習體驗 (`index.html`, `styles.css`, `src/ui/essay.js`, `sw.js`)**
    - 平板（`≥720px`）展開至 `820px`（`≥1024px` 達 `880px`）2 欄排版；窄版手機（`390px`）頂部 3 鍵（「🎬 動畫」「📜 母法」「☁️ 存檔」）單行俐落不擠壓、0 水平溢位、雙指縮放、16px 防自動放大輸入框、雙鍵拍照／相簿上傳。
-   - **PWA 自動無痛更新**：`index.html` 提早註冊 `sw.js`（`updateViaCache: "none"`）並監聽 `controllerchange` 單次自動重整；`sw.js` (`fire-exam-116-v4.3.0`) 安裝強制 `cache: "reload"`、線上請求 `cache: "no-cache"`、離線支援 `ignoreSearch: true`。
+   - **PWA 自動無痛更新**：`index.html` 提早註冊 `sw.js`（`updateViaCache: "none"`）並監聽 `controllerchange` 單次自動重整；`sw.js` (`fire-exam-116-v4.4.0`) 安裝強制 `cache: "reload"`、線上請求 `cache: "no-cache"`、離線支援 `ignoreSearch: true`。
 7. **部署與版本狀態**
-   - GitHub Pages：`https://asx110110110-hub.github.io/fire-exam-116/`（`main` 分支自動發佈，PWA 快取 `fire-exam-116-v4.3.0`）。
+   - Cloud Run（免費 Starter Tier，`asia-east1`）＋ GitHub Pages：`https://asx110110110-hub.github.io/fire-exam-116/`（PWA 快取 `fire-exam-116-v4.4.0`）。
 
 ## 3. 可選接續項目
-- **啟用跨裝置永久雲端同步**：引導使用者將 `gas-sync/Code.gs` v4.3 貼入 Google Apps Script 部署為「網頁應用程式」（`/exec`），貼回 App「☁️ 存檔」完成首機雙向合併後，按「📋 複製配對連結」傳給平板／手機 3 秒自動配對（或改用免部署的 GitHub Gist 模式）。
 - **116 年考前修法追蹤**：持續留意內政部消防署與考選部命題大綱公告，有新修法即同步更新 `src/data/laws.js` 與對應舊題新解標記。

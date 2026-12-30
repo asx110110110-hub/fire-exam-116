@@ -1,5 +1,5 @@
 import { BLUEPRINT_15, DIAGNOSTIC_TAGS, FINE_MATCH_PAIRS, GITHUB_ACTION_YAML, SUBJECT_CONFIG } from "./data/config.js";
-import { COACHING_CHAPTERS } from "./data/chapters.js?v=4.3.0";
+import { COACHING_CHAPTERS } from "./data/chapters.js?v=4.4.0";
 import { getCombinedEssays, getCombinedQuestions, loadPastExamBanks } from "./data/bankLoader.js";
 import {
   AutoSaveEngine,
@@ -11,7 +11,7 @@ import {
   normalizePersistedData,
   saveAutoSnapshot,
   smartMergeStates
-} from "./core/storage.js?v=4.3.0";
+} from "./core/storage.js?v=4.4.0";
 import { computeTagDiagnostics, getRankInfo } from "./core/scoring.js";
 import { gradeEssayLocally, gradeEssayWithGemini } from "./core/ai.js";
 import {
@@ -24,19 +24,19 @@ import {
   showToast,
   shuffleArray
 } from "./core/utils.js";
-import { renderHome } from "./ui/home.js?v=4.3.0";
-import { renderProgress } from "./ui/progress.js?v=4.3.0";
-import { renderCoach } from "./ui/coach.js?v=4.3.0";
-import { getFilteredPracticeQs, renderPractice } from "./ui/practice.js?v=4.3.0";
-import { renderWrong } from "./ui/wrong.js?v=4.3.0";
-import { renderEssay } from "./ui/essay.js?v=4.3.0";
+import { renderHome } from "./ui/home.js?v=4.4.0";
+import { renderProgress } from "./ui/progress.js?v=4.4.0";
+import { renderCoach } from "./ui/coach.js?v=4.4.0";
+import { getFilteredPracticeQs, renderPractice } from "./ui/practice.js?v=4.4.0";
+import { renderWrong } from "./ui/wrong.js?v=4.4.0";
+import { renderEssay } from "./ui/essay.js?v=4.4.0";
 import {
   closeModal,
   GAS_QUICK_GUIDE,
   renderAnimationGalleryModal,
   renderLawVaultModal,
   renderSyncModal
-} from "./ui/modals.js?v=4.3.0";
+} from "./ui/modals.js?v=4.4.0";
 
 function createFineGameRound(size = 8) {
   const count = Math.min(size, FINE_MATCH_PAIRS.length);
@@ -87,7 +87,12 @@ const runtime = {
   essayGrading: false,
   essaySubjectFilter: "ALL",
   essayDraftSaveTimer: null,
-  essayPhoto: null // { dataUrl, mimeType, base64, name }
+  essayPhoto: null, // { dataUrl, mimeType, base64, name }
+  authUser: null,
+  authPopupFallback: null,
+  firebaseMod: null,
+  unsubCloud: null,
+  authInitPromise: null
 };
 
 function getAllChapters() {
@@ -1188,7 +1193,62 @@ document.addEventListener("click", async (e) => {
   }
   if (action === "open-sync-modal") {
     runtime.animGallery.open = false;
-    await renderSyncModal(target.dataset.subtab || "cloud", { state, autoSave });
+    await renderSyncModal(target.dataset.subtab || "cloud", getSyncModalCtx());
+    return;
+  }
+  if (action === "firebase-sign-in") {
+    showToast("🔐 正在開啟 Google 帳號登入視窗...");
+    const mod = await ensureCloudAuthModule();
+    if (!mod) {
+      showToast("⚠️ 目前無法連線至雲端登入服務，請確認網路連線後重試。", true);
+      return;
+    }
+    const res = await mod.signInWithGoogleAccount();
+    if (res.redirected) return;
+    if (!res.ok) {
+      if (res.needsExternalBrowser) {
+        runtime.authPopupFallback = res.standaloneUrl || mod.getStandaloneAppUrl();
+        await renderSyncModal("cloud", getSyncModalCtx());
+        showToast("⚠️ 彈出視窗被阻擋或在內建瀏覽器中，請點下方「在外部瀏覽器開啟」按鈕登入。", true);
+      } else {
+        showToast(`⚠️ Google 登入未完成：${res.error}`, true);
+      }
+      return;
+    }
+    runtime.authUser = res.user;
+    runtime.authPopupFallback = null;
+    autoSave.emitStatus();
+    const syncRes = await autoSave.syncWithCloud({
+      reason: "Google 帳號首次登入合併",
+      forcePushAfterMerge: true,
+      isInitialBoot: true
+    });
+    restoreCoachFromState();
+    render();
+    if (syncRes.ok) {
+      showToast(`✅ 已登入 ${res.user.email}！跨裝置進度已自動合併（${state.xp} XP・已答 ${Object.keys(state.answeredMap).length} 題）`);
+    } else {
+      showToast(`✅ 已登入 ${res.user.email}，但初次同步待重試：${syncRes.error || ""}`, true);
+    }
+    await renderSyncModal("cloud", getSyncModalCtx());
+    return;
+  }
+  if (action === "firebase-sign-out") {
+    try {
+      if (runtime.unsubCloud) {
+        runtime.unsubCloud();
+        runtime.unsubCloud = null;
+      }
+      const mod = runtime.firebaseMod || await ensureCloudAuthModule();
+      if (mod) await mod.signOutGoogleAccount();
+      runtime.authUser = null;
+      runtime.authPopupFallback = null;
+      autoSave.emitStatus();
+      showToast("已登出 Google 帳號（本機學習存檔完整保留）");
+      await renderSyncModal("cloud", getSyncModalCtx());
+    } catch (err) {
+      showToast(`⚠️ 登出失敗：${err?.message || "請稍後再試"}`, true);
+    }
     return;
   }
   if (action === "open-law-vault") {
@@ -1265,7 +1325,7 @@ document.addEventListener("click", async (e) => {
       }
     } else if (mode === "cloudflare") {
       if (isGitHubPagesHost() && !endpoint.startsWith("http")) {
-        showToast("⚠️ GitHub Pages 不支援 /api/sync 相對路徑！請填入完整 https://.../api/sync 網址，或改選 Google Drive / GitHub Gist。", true);
+        showToast("⚠️ 靜態網頁不支援 /api/sync 相對路徑！請填入完整 https://.../api/sync 網址，或改用上方 Google 帳號登入。", true);
         return;
       }
     } else if (mode === "gist") {
@@ -1301,9 +1361,9 @@ document.addEventListener("click", async (e) => {
     } else {
       autoSave.setPendingCloud(false);
       autoSave.emitStatus();
-      showToast("💾 已切換為僅本機離線儲存（跨裝置不會同步）");
+      showToast("💾 已停用進階手動模式");
     }
-    await renderSyncModal("cloud", { state, autoSave });
+    await renderSyncModal("cloud", getSyncModalCtx());
     return;
   }
   if (action === "cloud-push-now") {
@@ -1317,7 +1377,7 @@ document.addEventListener("click", async (e) => {
     } else {
       showToast(`⚠️ 同步失敗：${res.error}`, true);
     }
-    await renderSyncModal("cloud", { state, autoSave });
+    await renderSyncModal("cloud", getSyncModalCtx());
     return;
   }
   if (action === "cloud-pull-merge") {
@@ -1373,7 +1433,7 @@ document.addEventListener("click", async (e) => {
   if (action === "create-manual-snapshot") {
     await saveAutoSnapshot(state, "手動建立快照");
     showToast("📸 已建立目前版本的時光機快照！");
-    await renderSyncModal("snapshots", { state, autoSave });
+    await renderSyncModal("snapshots", getSyncModalCtx());
     return;
   }
   if (action === "restore-snapshot") {
@@ -1572,7 +1632,7 @@ document.addEventListener("change", async (e) => {
     const draftMode = el.value;
     const draftEndpoint = document.getElementById("sync-endpoint-input")?.value || "";
     const draftSyncKey = document.getElementById("sync-key-input")?.value || "";
-    await renderSyncModal("cloud", { state, autoSave }, { draftMode, draftEndpoint, draftSyncKey });
+    await renderSyncModal("cloud", getSyncModalCtx(), { draftMode, draftEndpoint, draftSyncKey });
     return;
   }
   if (el.dataset.action === "practice-subject") {
@@ -1584,6 +1644,93 @@ document.addEventListener("change", async (e) => {
     render();
   }
 });
+
+// =========================================================================
+// Google Account Cloud Sync Lifecycle (Lazy-Loaded for 0ms Offline Boot)
+// =========================================================================
+function getSyncModalCtx() {
+  return {
+    state,
+    autoSave,
+    authUser: runtime.authUser,
+    authPopupFallback: runtime.authPopupFallback
+  };
+}
+
+function refreshSyncModalIfOpen() {
+  const panel = document.getElementById("sync-modal-panel");
+  if (!panel) return;
+  const activeEl = document.activeElement;
+  if (activeEl && FOCUS_PROTECTED_IDS.has(activeEl.id)) return;
+  const subtab = panel.dataset.subtab || "cloud";
+  renderSyncModal(subtab, getSyncModalCtx());
+}
+
+async function ensureCloudAuthModule() {
+  if (runtime.firebaseMod) return runtime.firebaseMod;
+  if (runtime.authInitPromise) return runtime.authInitPromise;
+
+  runtime.authInitPromise = (async () => {
+    try {
+      const mod = await import("./core/firebaseSync.js?v=4.4.0");
+      await mod.ensureFirebaseInitialized();
+      runtime.firebaseMod = mod;
+
+      autoSave.setFirebaseAdapter({
+        isSignedIn: () => Boolean(mod.getCurrentUser()),
+        getUser: () => mod.formatUserSummary(mod.getCurrentUser()),
+        read: () => mod.readCloudProgress(),
+        write: (cleanData, opts) => mod.writeCloudProgress(cleanData, opts)
+      });
+
+      await mod.subscribeAuthState(async (user) => {
+        if (runtime.unsubCloud) {
+          runtime.unsubCloud();
+          runtime.unsubCloud = null;
+        }
+        runtime.authUser = user;
+        if (user) {
+          runtime.authPopupFallback = null;
+          autoSave.emitStatus();
+          const res = await autoSave.syncWithCloud({
+            reason: "Google 帳號自動同步",
+            forcePushAfterMerge: true,
+            isInitialBoot: true
+          });
+          if (res.ok && res.localChanged) {
+            restoreCoachFromState();
+            render();
+          }
+          try {
+            runtime.unsubCloud = await mod.subscribeCloudProgress(
+              (remoteData) => {
+                autoSave.handleRealtimeRemoteState(remoteData);
+                refreshSyncModalIfOpen();
+              },
+              (err) => {
+                console.warn("Realtime cloud sync listener warning:", err);
+              }
+            );
+          } catch (err) {
+            console.warn("Failed to attach realtime sync listener:", err);
+          }
+        } else {
+          autoSave.emitStatus();
+        }
+        refreshSyncModalIfOpen();
+      });
+
+      return mod;
+    } catch (err) {
+      // Offline or unreachable network during boot: keep local-first PWA running cleanly
+      console.warn("Cloud account sync module deferred:", err?.message || err);
+      runtime.authInitPromise = null;
+      return null;
+    }
+  })();
+
+  return runtime.authInitPromise;
+}
 
 // =========================================================================
 // Cross-Device Magic Pairing Link Consumer (#sync=... / ?sync=...)
@@ -1629,7 +1776,7 @@ async function tryConsumeSyncPairingFromUrl() {
 }
 
 // =========================================================================
-// Boot Sequence (Load Local/IndexedDB -> Pairing / Bidirectional Cloud Sync)
+// Boot Sequence (Load Local/IndexedDB -> Pairing / Google Account Cloud Sync)
 // =========================================================================
 async function boot() {
   // 0ms Instant First Paint from localStorage
@@ -1656,6 +1803,14 @@ async function boot() {
     restoreCoachFromState();
     render();
   }
+
+  // Retry cloud auth module init automatically if user comes back online later
+  window.addEventListener("online", () => {
+    if (!runtime.firebaseMod) ensureCloudAuthModule();
+  });
+
+  // Initialize Google Account cloud sync non-blockingly
+  ensureCloudAuthModule();
 
   // Listen for pairing links opened on an already-active tab
   window.addEventListener("hashchange", () => {
