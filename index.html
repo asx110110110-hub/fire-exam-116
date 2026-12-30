@@ -13,7 +13,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="apple-touch-icon" href="./favicon.svg">
-  <link rel="stylesheet" href="./styles.css?v=4.2.1">
+  <link rel="stylesheet" href="./styles.css?v=4.3.0">
 </head>
 <body>
   <div class="app-shell">
@@ -34,10 +34,10 @@
         </div>
       </div>
       <!-- Live Auto-Save Status Strip -->
-      <button type="button" id="sync-status-bar" class="sync-strip" data-action="open-sync-modal" title="檢視即時自動儲存與雲端同步設定">
+      <button type="button" id="sync-status-bar" class="sync-strip" data-action="open-sync-modal" title="檢視即時自動儲存與跨裝置雲端同步設定">
         <span id="sync-status-dot" class="sync-dot dot-local"></span>
-        <span id="sync-status-text" class="sync-text">💾 本機即時自動儲存已啟用</span>
-        <span id="sync-status-meta" class="sync-meta">點擊設定雲端同步 ▸</span>
+        <span id="sync-status-text" class="sync-text">⚠️ 僅存本機（換平板／手機未同步）</span>
+        <span id="sync-status-meta" class="sync-meta">點此啟用跨裝置同步 ▸</span>
       </button>
     </header>
 
@@ -80,7 +80,7 @@
 
   <script>
     (function () {
-      var APP_VER = "4.2.1";
+      var APP_VER = "4.3.0";
       window.__fe116Recover = function () {
         if (sessionStorage.getItem("fe116_recover_" + APP_VER)) return;
         sessionStorage.setItem("fe116_recover_" + APP_VER, "1");
@@ -111,6 +111,6 @@
       }
     })();
   </script>
-  <script type="module" src="./src/main.js?v=4.2.1" onerror="window.__fe116Recover && window.__fe116Recover()"></script>
+  <script type="module" src="./src/main.js?v=4.3.0" onerror="window.__fe116Recover && window.__fe116Recover()"></script>
 </body>
 </html>

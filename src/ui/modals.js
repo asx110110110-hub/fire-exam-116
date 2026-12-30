@@ -1,16 +1,19 @@
 import { GITHUB_ACTION_YAML, SYLLABUS_116_SCOPE } from "../data/config.js";
 import { LAW_NUMBERS_TABLE, LAWS_MASTER } from "../data/laws.js";
 import { computeLawFrequency } from "../core/scoring.js";
-import { listSnapshots } from "../core/storage.js";
+import { encodeSyncPairingPayload, isGitHubPagesHost, listSnapshots } from "../core/storage.js?v=4.3.0";
 import { escapeHtml, formatDateTimeShort } from "../core/utils.js";
 import { formatLawParagraphsHtml, formatLawReadable } from "../core/lawFormat.js";
-import { ANIMATION_META, getAnimationMeta, renderAnimationHtml } from "./animations.js?v=4.2.1";
+import { ANIMATION_META, getAnimationMeta, renderAnimationHtml } from "./animations.js?v=4.3.0";
 
-const GAS_QUICK_GUIDE = `// 貼入你的 Google Apps Script「消防特考APP」→ 程式碼.gs
-// 完整檔案位於專案資料夾 gas-sync/Code.gs
+const GAS_QUICK_GUIDE = `/**
+ * FireExam 116｜Google Drive 即時雲端同步後端 (Google Apps Script v4.3)
+ * 貼入你的 Google Apps Script「消防特考APP」→ 程式碼.gs
+ * 完整檔案位於專案資料夾 gas-sync/Code.gs
+ */
 const FOLDER_NAME = "FireExam_116_消防特考";
 const SAVE_FILE_NAME = "FireExam116_進度存檔.json";
-const SYNC_TOKEN = ""; // 可自訂密鑰
+const SYNC_TOKEN = ""; // 選填：可自訂密鑰，並在 App 填入相同密鑰
 
 function getOrCreateSaveFile_() {
   const folders = DriveApp.getFoldersByName(FOLDER_NAME);
@@ -22,18 +25,169 @@ function getOrCreateSaveFile_() {
   }
   return folder.createFile(SAVE_FILE_NAME, "{}", MimeType.PLAIN_TEXT);
 }
-function jsonOut_(o){ return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
-function doGet(e){
-  const t = (e && e.parameter && e.parameter.token) || "";
-  if (SYNC_TOKEN && t !== SYNC_TOKEN) return jsonOut_({ok:false,error:"密鑰錯誤"});
-  const f = getOrCreateSaveFile_();
-  return jsonOut_({ok:true, data: JSON.parse(f.getBlob().getDataAsString("UTF-8") || "{}")});
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
 }
-function doPost(e){
-  const b = JSON.parse((e && e.postData && e.postData.contents) || "{}");
-  if (SYNC_TOKEN && b.token !== SYNC_TOKEN) return jsonOut_({ok:false,error:"密鑰錯誤"});
-  getOrCreateSaveFile_().setContent(JSON.stringify(b.data, null, 2));
-  return jsonOut_({ok:true, savedAt: new Date().toISOString()});
+
+function mergeSaveData_(existing, incoming) {
+  if (!existing || typeof existing !== "object" || Object.keys(existing).length === 0) return incoming;
+  if (!incoming || typeof incoming !== "object") return existing;
+  const incNewer = String(incoming.updatedAt || "") >= String(existing.updatedAt || "");
+  const p = incNewer ? incoming : existing;
+  const s = incNewer ? existing : incoming;
+
+  const answeredMap = Object.assign({}, s.answeredMap || {});
+  const pAns = p.answeredMap || {};
+  Object.keys(pAns).forEach(function (qId) {
+    const rec = pAns[qId];
+    const prev = answeredMap[qId];
+    if (!prev) { answeredMap[qId] = rec; return; }
+    const recLatest = String(rec.lastAnsweredAt || "") >= String(prev.lastAnsweredAt || "");
+    const maxWrong = Math.max(prev.wrongCount || 0, rec.wrongCount || 0);
+    const maxCorrect = Math.max(prev.correctCount || 0, rec.correctCount || 0);
+    const firstCorrect = typeof prev.firstCorrect === "boolean" ? prev.firstCorrect
+      : (typeof rec.firstCorrect === "boolean" ? rec.firstCorrect : (maxWrong === 0 && maxCorrect > 0));
+    answeredMap[qId] = {
+      correctCount: maxCorrect, wrongCount: maxWrong, firstCorrect: firstCorrect,
+      lastCorrect: recLatest ? rec.lastCorrect : prev.lastCorrect,
+      lastAnsweredAt: recLatest ? rec.lastAnsweredAt : prev.lastAnsweredAt
+    };
+  });
+
+  const clearedWrongMap = {};
+  const eCleared = existing.clearedWrongMap || {};
+  const iCleared = incoming.clearedWrongMap || {};
+  Object.keys(Object.assign({}, eCleared, iCleared)).forEach(function (qId) {
+    const ta = String(eCleared[qId] || ""), tb = String(iCleared[qId] || "");
+    const mx = ta >= tb ? ta : tb;
+    if (mx) clearedWrongMap[qId] = mx;
+  });
+
+  const wrongMap = {};
+  const eWrong = existing.wrongMap || {}, iWrong = incoming.wrongMap || {};
+  const eAns = existing.answeredMap || {}, iAns = incoming.answeredMap || {};
+  Object.keys(Object.assign({}, eWrong, iWrong)).forEach(function (qId) {
+    const wa = eWrong[qId], wb = iWrong[qId];
+    const tsa = wa ? String(wa.updatedAt || wa.addedAt || "") : "";
+    const tsb = wb ? String(wb.updatedAt || wb.addedAt || "") : "";
+    let chosen = null, chosenTs = "", otherWrong = null, otherAns = null;
+    if (wa && wb) {
+      if (tsb >= tsa) { chosen = wb; chosenTs = tsb; otherWrong = wa; otherAns = eAns[qId]; }
+      else { chosen = wa; chosenTs = tsa; otherWrong = wb; otherAns = iAns[qId]; }
+    } else if (wa) { chosen = wa; chosenTs = tsa; otherWrong = wb; otherAns = iAns[qId]; }
+    else if (wb) { chosen = wb; chosenTs = tsb; otherWrong = wa; otherAns = eAns[qId]; }
+    if (!chosen) return;
+    if (clearedWrongMap[qId] && clearedWrongMap[qId] > chosenTs) return;
+    if (!otherWrong && otherAns && otherAns.lastCorrect === true && String(otherAns.lastAnsweredAt || "") > chosenTs) return;
+    wrongMap[qId] = Object.assign({}, chosen, { updatedAt: chosen.updatedAt || chosen.addedAt || null });
+  });
+
+  const coachProgress = Object.assign({}, s.coachProgress || {});
+  const pCoach = p.coachProgress || {};
+  Object.keys(pCoach).forEach(function (chId) {
+    const cur = pCoach[chId] || {}, prev = coachProgress[chId];
+    if (!prev) { coachProgress[chId] = cur; return; }
+    const seen = {}, mergedCards = [];
+    (prev.cardsRead || []).concat(cur.cardsRead || []).forEach(function (n) {
+      if (!seen[n]) { seen[n] = true; mergedCards.push(n); }
+    });
+    mergedCards.sort(function (x, y) { return x - y; });
+    coachProgress[chId] = {
+      views: Math.max(prev.views || 0, cur.views || 0), cardsRead: mergedCards,
+      bestScore: Math.max(prev.bestScore || 0, cur.bestScore || 0),
+      bestTotal: Math.max(prev.bestTotal || 5, cur.bestTotal || 5),
+      stars: Math.max(prev.stars || 0, cur.stars || 0),
+      lastReadAt: String(cur.lastReadAt || "") >= String(prev.lastReadAt || "") ? cur.lastReadAt : prev.lastReadAt
+    };
+  });
+
+  const essayDrafts = Object.assign({}, s.essayDrafts || {});
+  const pEssays = p.essayDrafts || {};
+  Object.keys(pEssays).forEach(function (id) {
+    const ed = pEssays[id], prev = essayDrafts[id];
+    if (!prev || String(ed.updatedAt || "") >= String(prev.updatedAt || "")) {
+      essayDrafts[id] = Object.assign({}, ed, { bestScore: Math.max((prev && prev.bestScore) || 0, (ed && ed.bestScore) || 0) });
+    }
+  });
+
+  function dedupBy(a1, a2, key) {
+    const seen = {}, out = [];
+    (a1 || []).concat(a2 || []).forEach(function (it) {
+      if (it && it[key] && !seen[it[key]]) { seen[it[key]] = true; out.push(it); }
+    });
+    return out;
+  }
+
+  const paperCounts = Object.assign({}, p.paperCounts || {});
+  Object.keys(Object.assign({}, existing.paperCounts || {}, incoming.paperCounts || {})).forEach(function (k) {
+    paperCounts[k] = Math.max(Number((existing.paperCounts && existing.paperCounts[k]) || 0), Number((incoming.paperCounts && incoming.paperCounts[k]) || 0));
+  });
+
+  const studyLogs = Object.assign({}, s.studyLogs || {});
+  const pLogs = p.studyLogs || {};
+  Object.keys(pLogs).forEach(function (day) {
+    const log = pLogs[day] || {}, prev = studyLogs[day] || { answers: 0, cardsRead: 0, essays: 0 };
+    studyLogs[day] = {
+      answers: Math.max(prev.answers || 0, log.answers || 0),
+      cardsRead: Math.max(prev.cardsRead || 0, log.cardsRead || 0),
+      essays: Math.max(prev.essays || 0, log.essays || 0)
+    };
+  });
+
+  return Object.assign({}, p, {
+    schemaVersion: 4,
+    updatedAt: incNewer ? (incoming.updatedAt || new Date().toISOString()) : new Date().toISOString(),
+    revision: Math.max(existing.revision || 0, incoming.revision || 0) + (incNewer ? 0 : 1),
+    xp: Math.max(existing.xp || 0, incoming.xp || 0),
+    streakDays: Math.max(existing.streakDays || 1, incoming.streakDays || 1),
+    answeredMap: answeredMap, wrongMap: wrongMap, clearedWrongMap: clearedWrongMap,
+    coachProgress: coachProgress, essayDrafts: essayDrafts,
+    pocketCards: dedupBy(p.pocketCards, s.pocketCards, "id"),
+    customQuestions: dedupBy(p.customQuestions, s.customQuestions, "q_id"),
+    customChapters: dedupBy(p.customChapters, s.customChapters, "id"),
+    blueprintDone: Object.assign({}, s.blueprintDone || {}, p.blueprintDone || {}),
+    pastExamDone: Object.assign({}, s.pastExamDone || {}, p.pastExamDone || {}),
+    paperCounts: paperCounts, studyLogs: studyLogs,
+    geminiApiKey: "", syncConfig: { mode: "local", endpoint: "", syncKey: "", autoCloud: true }
+  });
+}
+
+function doGet(e) {
+  try {
+    const token = (e && e.parameter && e.parameter.token) || "";
+    if (SYNC_TOKEN && token !== SYNC_TOKEN) return jsonOut_({ ok: false, error: "同步密鑰不正確" });
+    const file = getOrCreateSaveFile_();
+    const parsed = JSON.parse(file.getBlob().getDataAsString("UTF-8") || "{}");
+    return jsonOut_({ ok: true, updatedAt: file.getLastUpdated().toISOString(), data: parsed });
+  } catch (err) {
+    return jsonOut_({ ok: false, error: String(err) });
+  }
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(10000);
+    const body = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    if (SYNC_TOKEN && body.token !== SYNC_TOKEN) return jsonOut_({ ok: false, error: "同步密鑰不正確" });
+    const data = body.data;
+    if (!data || typeof data !== "object") return jsonOut_({ ok: false, error: "缺少存檔資料" });
+    const file = getOrCreateSaveFile_();
+    let finalData = data;
+    if (body.forceOverwrite !== true) {
+      let existingParsed = {};
+      try { existingParsed = JSON.parse(file.getBlob().getDataAsString("UTF-8") || "{}"); } catch (_) {}
+      finalData = mergeSaveData_(existingParsed, data);
+    }
+    file.setContent(JSON.stringify(finalData, null, 2));
+    return jsonOut_({ ok: true, revision: finalData.revision || 0, savedAt: new Date().toISOString(), data: finalData });
+  } catch (err) {
+    return jsonOut_({ ok: false, error: String(err) });
+  } finally {
+    try { lock.releaseLock(); } catch (_) {}
+  }
 }`;
 
 export function closeModal() {
@@ -41,21 +195,56 @@ export function closeModal() {
   if (root) root.innerHTML = "";
 }
 
-export async function renderSyncModal(subTab, ctx) {
+export async function renderSyncModal(subTab, ctx, opts = {}) {
   const { state, autoSave } = ctx;
   const root = document.getElementById("modal-root");
   if (!root) return;
 
-  const cfg = state.syncConfig || { mode: "local", endpoint: "", syncKey: "", autoCloud: true };
+  const savedCfg = state.syncConfig || { mode: "local", endpoint: "", syncKey: "", autoCloud: true };
+  const activeMode = opts.draftMode || savedCfg.mode || "local";
+  const activeEndpoint = opts.draftEndpoint !== undefined ? opts.draftEndpoint : (savedCfg.endpoint || "");
+  const activeSyncKey = opts.draftSyncKey !== undefined ? opts.draftSyncKey : (savedCfg.syncKey || "");
+  const hasCloud = autoSave.hasCloudConfigured(state);
+  const onGhPages = isGitHubPagesHost();
   const snapList = subTab === "snapshots" ? await listSnapshots() : [];
   const status = autoSave.getStatusSnapshot();
+  const answeredCount = Object.keys(state.answeredMap || {}).length;
+  const pairInfo = hasCloud ? encodeSyncPairingPayload(savedCfg) : null;
+
+  const endpointLabel =
+    activeMode === "gas"
+      ? "Google Apps Script 網頁應用程式網址（結尾 /exec，或貼上配對連結／FE116-配對碼）"
+      : activeMode === "gist"
+        ? "Gist ID（首次可留空，按下儲存後自動建立私密同步檔；或貼上配對連結）"
+        : activeMode === "cloudflare"
+          ? "同步 API 網址（GitHub Pages 請填完整 https://.../api/sync 網址）"
+          : "若收到另一台裝置的「配對連結」或「FE116-配對碼」，直接貼在此處亦可一鍵啟用";
+
+  const endpointPlaceholder =
+    activeMode === "gas"
+      ? "https://script.google.com/macros/s/..../exec（或貼上 #sync=... / FE116-...）"
+      : activeMode === "gist"
+        ? "留空自動建立私密 Gist，或貼上既有 Gist ID / 配對連結"
+        : activeMode === "cloudflare"
+          ? "https://your-site.pages.dev/api/sync"
+          : "可貼上 #sync=... 配對連結或 FE116-... 配對碼";
+
+  const keyLabel =
+    activeMode === "gist"
+      ? "GitHub Personal Access Token（需勾選 gist 權限，僅存本機不外傳）"
+      : "專屬同步密鑰（選填，須與後端 SYNC_TOKEN 一致）";
+
+  const keyPlaceholder =
+    activeMode === "gist"
+      ? "ghp_... 或 github_pat_..."
+      : "例：fire116-mykey（後端未設可留空）";
 
   root.innerHTML = `
     <div class="modal-backdrop" data-action="modal-backdrop">
       <div class="modal-panel">
         <div class="modal-header">
           <div>
-            <div style="font-size:14.5px;font-weight:900;" class="text-yellow">☁️ 即時自動儲存＆雲端同步中心</div>
+            <div style="font-size:14.5px;font-weight:900;" class="text-yellow">☁️ 即時自動儲存＆跨裝置同步中心</div>
             <div style="font-size:10.5px;color:#CBD5E1;margin-top:2px;">${escapeHtml(status.text)}</div>
           </div>
           <button type="button" class="modal-close" data-action="close-modal">✕</button>
@@ -69,51 +258,79 @@ export async function renderSyncModal(subTab, ctx) {
 
         <div class="modal-body">
           ${subTab === "cloud" ? `
-            <div class="card card-green col-sm" style="padding:11px 12px;font-size:11.5px;line-height:1.55;">
-              <div style="font-weight:900;" class="text-green">✅ 三層即時備份架構已啟動</div>
-              <div>
-                <b>第 1 層（0ms）</b>：每次閱讀圖卡、翻開遮蔽、答題、寫申論、模考選答，立即寫入本機＋IndexedDB 雙備份。<br>
-                <b>第 2 層（1.2秒自動雲端）</b>：下方設定 Google Drive 或 Cloudflare 後，跨手機與電腦自動即時備份，關閉分頁前也會強制補傳！<br>
-                <b>第 3 層（時光機）</b>：自動保留最近 15 份歷史快照，隨時一鍵還原。
+            ${hasCloud ? `
+              <div class="card card-green col-sm" style="padding:12px;font-size:11.5px;line-height:1.58;">
+                <div style="font-weight:900;font-size:12.5px;" class="text-green">✅ 跨裝置 24 小時雲端同步運作中</div>
+                <div>
+                  電腦關機後，平板與手機仍會透過雲端<b>全自動雙向智慧合併</b>（答題、錯題、閱讀卡、申論草稿皆不互相覆蓋，喚醒分頁與關閉前自動補存）。<br>
+                  <b>目前進度</b>：${state.xp} XP・已答 ${answeredCount} 題・Rev.${state.revision || 0}
+                </div>
+                <div style="margin-top:6px;padding-top:8px;border-top:1px dashed rgba(30,148,132,0.45);" class="col-sm">
+                  <div style="font-weight:900;font-size:11.5px;color:#0F5132;">📱 平板／手機 3 秒一鍵配對（免重打長網址）</div>
+                  <div class="grid-2">
+                    <button type="button" class="btn btn-xs btn-green" data-action="copy-sync-pair-link">📋 複製配對連結</button>
+                    <button type="button" class="btn btn-xs btn-navy" data-action="share-sync-pair-link">📲 AirDrop／LINE 傳送</button>
+                  </div>
+                  ${pairInfo ? `<div style="font-size:10px;color:#475569;">配對碼前綴：<b>${escapeHtml(pairInfo.code.slice(0, 18))}…</b>（在另一台開啟連結立即自動綁定並合併進度）</div>` : ""}
+                </div>
               </div>
-            </div>
+            ` : `
+              <div class="card card-amber col-sm" style="padding:12px;font-size:11.5px;line-height:1.58;">
+                <div style="font-weight:900;font-size:12.5px;" class="text-orange">⚠️ 目前僅存本機瀏覽器（跨裝置尚未同步）</div>
+                <div>
+                  網站本身託管於 <b>GitHub Pages</b>，<b>電腦關機後 24 小時仍可正常開啟</b>；但因尚未綁定下方雲端後端，各裝置進度彼此隔離。<br>
+                  只需選用下方 <b>Google Drive（推薦）</b>或 <b>GitHub Gist</b>（皆 0 元永久免費）完成一次綁定，並點「複製配對連結」到平板／手機，即可永久自動同步！
+                </div>
+              </div>
+            `}
 
             <div class="col-sm">
               <label style="font-size:11.5px;font-weight:900;">雲端同步模式</label>
-              <select id="sync-mode-select" class="select">
-                <option value="local" ${cfg.mode === "local" ? "selected" : ""}>僅本機＋IndexedDB 離線自動儲存</option>
-                <option value="gas" ${cfg.mode === "gas" ? "selected" : ""}>Google Drive 即時同步（透過 Apps Script）</option>
-                <option value="cloudflare" ${cfg.mode === "cloudflare" ? "selected" : ""}>Cloudflare Pages KV 即時同步 (/api/sync)</option>
+              <select id="sync-mode-select" class="select" data-action="sync-mode-change">
+                <option value="gas" ${activeMode === "gas" ? "selected" : ""}>Google Drive 即時同步（永久免費・推薦・存於個人雲端硬碟）</option>
+                <option value="gist" ${activeMode === "gist" ? "selected" : ""}>GitHub Gist 私密雲端同步（永久免費・免部署腳本・自動建檔）</option>
+                <option value="cloudflare" ${activeMode === "cloudflare" ? "selected" : ""}>Cloudflare KV / 自訂同步 API 網址</option>
+                <option value="local" ${activeMode === "local" ? "selected" : ""}>僅本機離線儲存（跨裝置不會同步）</option>
               </select>
             </div>
 
-            <div class="col-sm">
-              <label style="font-size:11.5px;font-weight:900;">同步網址（Google Apps Script 網頁應用程式網址 或 /api/sync）</label>
-              <input id="sync-endpoint-input" class="input" type="url" placeholder="https://script.google.com/macros/s/..../exec" value="${escapeHtml(cfg.endpoint || "")}">
-            </div>
+            ${onGhPages && activeMode === "cloudflare" ? `
+              <div class="card" style="padding:9px 11px;background:#FFF5F5;border-color:rgba(200,16,46,0.35);font-size:11px;line-height:1.5;color:#9E0B22;font-weight:700;">
+                ⚠️ 提醒：GitHub Pages 靜態託管不支援相對路徑 <code>/api/sync</code>（會回傳 404）。若無自建 Cloudflare Pages 網域，請改選「Google Drive 即時同步」或「GitHub Gist 私密雲端同步」。
+              </div>
+            ` : ""}
 
             <div class="col-sm">
-              <label style="font-size:11.5px;font-weight:900;">專屬同步密鑰（選填，與後端 SYNC_TOKEN 一致）</label>
-              <input id="sync-key-input" class="input" type="text" placeholder="例：fire116-mykey" value="${escapeHtml(cfg.syncKey || "")}">
+              <label style="font-size:11.5px;font-weight:900;">${endpointLabel}</label>
+              <input id="sync-endpoint-input" class="input" type="text" placeholder="${escapeHtml(endpointPlaceholder)}" value="${escapeHtml(activeEndpoint)}">
             </div>
 
-            <button type="button" class="btn btn-red btn-full" data-action="save-sync-config">💾 儲存同步設定並立即測試連線</button>
+            ${activeMode !== "local" ? `
+              <div class="col-sm">
+                <label style="font-size:11.5px;font-weight:900;">${keyLabel}</label>
+                <input id="sync-key-input" class="input" type="${activeMode === "gist" ? "password" : "text"}" placeholder="${escapeHtml(keyPlaceholder)}" value="${escapeHtml(activeSyncKey)}">
+              </div>
+            ` : `<input id="sync-key-input" type="hidden" value="${escapeHtml(activeSyncKey)}">`}
+
+            <button type="button" class="btn btn-red btn-full" data-action="save-sync-config">💾 儲存同步設定並雙向智慧合併</button>
 
             <div class="grid-2">
-              <button type="button" class="btn btn-navy" data-action="cloud-push-now">⬆️ 立即推送到雲端</button>
-              <button type="button" class="btn btn-green" data-action="cloud-pull-merge">⬇️ 從雲端拉取合併</button>
+              <button type="button" class="btn btn-navy" data-action="cloud-push-now">🔄 立即雙向同步</button>
+              <button type="button" class="btn btn-green" data-action="cloud-pull-merge">⬇️ 僅拉取合併</button>
             </div>
 
             <button type="button" class="btn btn-mist btn-sm btn-full" data-action="force-pwa-refresh">
-              🔄 強制檢查並更新至最新版 App（目前 v4.2・保留所有存檔）
+              🔄 強制檢查並更新至最新版 App（目前 v4.3・保留所有存檔）
             </button>
 
             <details class="law-details">
-              <summary>📋 展開 Google Drive 即時同步後端程式碼 (Code.gs)</summary>
+              <summary>📋 展開最新 Google Drive 後端程式碼 (Code.gs v4.3・含防覆蓋合併鎖)</summary>
               <div class="col-sm" style="margin-top:8px;">
-                <div style="font-size:11px;line-height:1.5;">貼進你的 Google Apps Script「消防特考APP」部署為網頁應用程式後，把網址貼在上方即可自動同步到 <b>FireExam116_進度存檔.json</b>！</div>
-                <textarea readonly rows="7" class="textarea textarea-dark">${escapeHtml(GAS_QUICK_GUIDE)}</textarea>
-                <button type="button" class="btn btn-sm btn-green" data-action="copy-gas-code">📋 一鍵複製 Code.gs</button>
+                <div style="font-size:11px;line-height:1.55;">
+                  貼進你的 Google Apps Script「消防特考APP」→「程式碼.gs」並更新部署為網頁應用程式（結尾為 <b>/exec</b>），貼回上方即可自動同步至 <b>FireExam116_進度存檔.json</b>！
+                </div>
+                <textarea readonly rows="8" class="textarea textarea-dark">${escapeHtml(GAS_QUICK_GUIDE)}</textarea>
+                <button type="button" class="btn btn-sm btn-green" data-action="copy-gas-code">📋 一鍵複製 Code.gs v4.3</button>
               </div>
             </details>
           ` : subTab === "io" ? `
