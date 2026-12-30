@@ -1,6 +1,6 @@
 import { BLUEPRINT_15, DIAGNOSTIC_TAGS, FINE_MATCH_PAIRS, GITHUB_ACTION_YAML, SUBJECT_CONFIG } from "./data/config.js";
-import { COACHING_CHAPTERS } from "./data/chapters.js?v=4.4.0";
-import { getCombinedEssays, getCombinedQuestions, loadPastExamBanks } from "./data/bankLoader.js";
+import { COACHING_CHAPTERS } from "./data/chapters.js?v=5.0.0";
+import { getCombinedEssays, getCombinedQuestions, loadPastExamBanks } from "./data/bankLoader.js?v=5.0.0";
 import {
   AutoSaveEngine,
   createDefaultPersistedState,
@@ -11,7 +11,7 @@ import {
   normalizePersistedData,
   saveAutoSnapshot,
   smartMergeStates
-} from "./core/storage.js?v=4.4.0";
+} from "./core/storage.js?v=5.0.0";
 import { computeTagDiagnostics, getRankInfo } from "./core/scoring.js";
 import { gradeEssayLocally, gradeEssayWithGemini } from "./core/ai.js";
 import {
@@ -24,19 +24,19 @@ import {
   showToast,
   shuffleArray
 } from "./core/utils.js";
-import { renderHome } from "./ui/home.js?v=4.4.0";
-import { renderProgress } from "./ui/progress.js?v=4.4.0";
-import { renderCoach } from "./ui/coach.js?v=4.4.0";
-import { getFilteredPracticeQs, renderPractice } from "./ui/practice.js?v=4.4.0";
-import { renderWrong } from "./ui/wrong.js?v=4.4.0";
-import { renderEssay } from "./ui/essay.js?v=4.4.0";
+import { renderHome } from "./ui/home.js?v=5.0.0";
+import { renderProgress } from "./ui/progress.js?v=5.0.0";
+import { renderCoach } from "./ui/coach.js?v=5.0.0";
+import { CORE_70_SUBJECT_VALUE, getFilteredPracticeQs, renderPractice, resolvePracticeIndex } from "./ui/practice.js?v=5.0.0";
+import { renderWrong } from "./ui/wrong.js?v=5.0.0";
+import { renderEssay } from "./ui/essay.js?v=5.0.0";
 import {
   closeModal,
   GAS_QUICK_GUIDE,
   renderAnimationGalleryModal,
   renderLawVaultModal,
   renderSyncModal
-} from "./ui/modals.js?v=4.4.0";
+} from "./ui/modals.js?v=5.0.0";
 
 function createFineGameRound(size = 8) {
   const count = Math.min(size, FINE_MATCH_PAIRS.length);
@@ -71,7 +71,9 @@ const runtime = {
     aiStyle: "rhyme"
   },
   practiceSelected: null,
+  practicePinnedQId: null,
   practiceAiStyle: "rhyme",
+  practiceShuffleSeed: (Date.now() % 99991) + 1,
   wrongDrillIds: null,
   tagDrill: null, // { kind: "tag" | "law", label: string, qIds: string[] }
   animStates: {}, // animId -> active step key
@@ -307,9 +309,17 @@ function render() {
   updateHeaderAndNav();
 }
 
+function clearPracticeCardState() {
+  runtime.practiceSelected = null;
+  runtime.practicePinnedQId = null;
+}
+
 function switchTab(tab, subMode) {
   runtime.tab = tab;
   state.readingSession.lastTab = tab;
+  if (tab !== "practice" || (subMode && subMode !== "card")) {
+    clearPracticeCardState();
+  }
   if (tab === "practice" && subMode) {
     state.readingSession.practice.mode = subMode;
     if (subMode !== "card") {
@@ -383,6 +393,8 @@ function submitMockExam() {
   runtime.mockReport = {
     title: ms.title || "全真模擬考",
     pastExamKey: ms.pastExamKey || null,
+    shuffleOptions: Boolean(ms.shuffleOptions),
+    optionSeed: Number(ms.optionSeed || 1),
     score,
     correct,
     total: qs.length,
@@ -693,6 +705,7 @@ document.addEventListener("click", async (e) => {
     if (target.dataset.mode !== "card") {
       runtime.wrongDrillIds = null;
       runtime.tagDrill = null;
+      clearPracticeCardState();
     }
     persist(`刷題模式 ${target.dataset.mode}`);
     render();
@@ -701,7 +714,7 @@ document.addEventListener("click", async (e) => {
   if (action === "practice-filter") {
     state.readingSession.practice.filter = target.dataset.filter;
     state.readingSession.practice.currentQId = null;
-    runtime.practiceSelected = null;
+    clearPracticeCardState();
     persist("篩選題庫");
     render();
     return;
@@ -709,7 +722,7 @@ document.addEventListener("click", async (e) => {
   if (action === "practice-tag") {
     state.readingSession.practice.tag = target.dataset.tag || "ALL";
     state.readingSession.practice.currentQId = null;
-    runtime.practiceSelected = null;
+    clearPracticeCardState();
     persist(`考點標籤 ${state.readingSession.practice.tag}`);
     render();
     return;
@@ -717,7 +730,7 @@ document.addEventListener("click", async (e) => {
   if (action === "practice-year") {
     state.readingSession.practice.year = target.dataset.year;
     state.readingSession.practice.currentQId = null;
-    runtime.practiceSelected = null;
+    clearPracticeCardState();
     persist(`切換年度 ${target.dataset.year}`);
     render();
     return;
@@ -725,7 +738,7 @@ document.addEventListener("click", async (e) => {
   if (action === "practice-toggle-unanswered") {
     state.readingSession.practice.unansweredOnly = !state.readingSession.practice.unansweredOnly;
     state.readingSession.practice.currentQId = null;
-    runtime.practiceSelected = null;
+    clearPracticeCardState();
     persist("切換僅看未寫");
     render();
     return;
@@ -733,9 +746,123 @@ document.addEventListener("click", async (e) => {
   if (action === "practice-toggle-scope") {
     state.readingSession.practice.hideOutScope = !state.readingSession.practice.hideOutScope;
     state.readingSession.practice.currentQId = null;
-    runtime.practiceSelected = null;
+    clearPracticeCardState();
     persist("切換非116範圍顯示");
     render();
+    return;
+  }
+  if (action === "practice-reset-filters") {
+    const pr = state.readingSession.practice;
+    pr.filter = "ALL";
+    pr.year = "ALL";
+    pr.tag = "ALL";
+    pr.searchQuery = "";
+    pr.unansweredOnly = false;
+    pr.lawOnlyInLawEng = false;
+    pr.currentQId = null;
+    clearPracticeCardState();
+    showToast("🔄 已重設刷題篩選條件");
+    persist("重設刷題篩選");
+    render();
+    return;
+  }
+  if (action === "practice-toggle-shuffle") {
+    const pr = state.readingSession.practice;
+    const next = !pr.shuffleMode;
+    pr.shuffleMode = next;
+    if (next) {
+      const nextSeed = ((Number(pr.shuffleSeed || runtime.practiceShuffleSeed || 1) + 7919) % 999983) + 1;
+      pr.shuffleSeed = nextSeed;
+      runtime.practiceShuffleSeed = nextSeed;
+    }
+    pr.currentQId = null;
+    clearPracticeCardState();
+    showToast(next ? "🔀 已開啟隨機題序（題目順序已打亂）" : "📋 已恢復預設題號順序");
+    persist(next ? "開啟隨機題序" : "關閉隨機題序");
+    render();
+    return;
+  }
+  if (action === "practice-toggle-opt-shuffle") {
+    const pr = state.readingSession.practice;
+    const next = !pr.shuffleOptions;
+    pr.shuffleOptions = next;
+    if (next && !pr.shuffleSeed) {
+      const nextSeed = (Date.now() % 99991) + 1;
+      pr.shuffleSeed = nextSeed;
+      runtime.practiceShuffleSeed = nextSeed;
+    }
+    showToast(next ? "🎲 已開啟選項隨機（防背 ABCD 位置）" : "📋 已恢復原卷 A/B/C/D 選項順序");
+    persist(next ? "開啟選項隨機" : "關閉選項隨機");
+    render();
+    return;
+  }
+  if (action === "practice-reshuffle") {
+    const pr = state.readingSession.practice;
+    const nextSeed = ((Number(pr.shuffleSeed || runtime.practiceShuffleSeed || 1) + 7919) % 999983) + 1;
+    pr.shuffleSeed = nextSeed;
+    runtime.practiceShuffleSeed = nextSeed;
+    pr.currentQId = null;
+    clearPracticeCardState();
+    showToast("🔄 已換一批新順序（題序與選項已重新洗牌）！");
+    persist("重洗題序與選項");
+    render();
+    return;
+  }
+  if (action === "practice-toggle-law-only") {
+    const next = !state.readingSession.practice.lawOnlyInLawEng;
+    state.readingSession.practice.lawOnlyInLawEng = next;
+    state.readingSession.practice.currentQId = null;
+    clearPracticeCardState();
+    showToast(next ? "⚖️ 法英已切換為「只刷憲法與法緒法條」（略過英文）" : "📚 法英恢復顯示法條＋英文全題庫");
+    persist("切換法英只刷法條");
+    render();
+    return;
+  }
+  if (action === "quick-drill-core70") {
+    runtime.wrongDrillIds = null;
+    runtime.tagDrill = null;
+    clearPracticeCardState();
+    const pr = state.readingSession.practice;
+    const nextSeed = ((Number(pr.shuffleSeed || runtime.practiceShuffleSeed || 1) + 7919) % 999983) + 1;
+    pr.shuffleSeed = nextSeed;
+    runtime.practiceShuffleSeed = nextSeed;
+    pr.mode = "card";
+    pr.subject = CORE_70_SUBJECT_VALUE;
+    pr.year = "ALL";
+    pr.filter = "ALL";
+    pr.tag = "ALL";
+    pr.searchQuery = "";
+    pr.hideOutScope = true;
+    pr.shuffleMode = true;
+    pr.shuffleOptions = true;
+    const hasUnansweredCore = getAllQuestions().some(
+      (q) =>
+        q.legal_status !== "OUT_OF_SCOPE_116" &&
+        (q.subject === "消防與災害防救法規概要" || q.subject === "火災學概要") &&
+        !state.answeredMap[q.q_id]
+    );
+    pr.unansweredOnly = hasUnansweredCore;
+    pr.currentQId = null;
+    showToast(hasUnansweredCore ? "🎯 已啟動兩大主科(70%)未寫題隨機特訓（題序＋選項隨機）！" : "🎉 兩大主科全數刷過！啟動隨機總複習！");
+    switchTab("practice", "card");
+    return;
+  }
+  if (action === "quick-drill-law-only") {
+    runtime.wrongDrillIds = null;
+    runtime.tagDrill = null;
+    clearPracticeCardState();
+    const pr = state.readingSession.practice;
+    pr.mode = "card";
+    pr.subject = "法學知識與英文";
+    pr.lawOnlyInLawEng = true;
+    pr.year = "ALL";
+    pr.filter = "ALL";
+    pr.tag = "ALL";
+    pr.searchQuery = "";
+    pr.unansweredOnly = false;
+    pr.currentQId = null;
+    showToast("⚖️ 已鎖定法學知識純法條題庫（自動略過英文題）！");
+    switchTab("practice", "card");
     return;
   }
   if (action === "drill-tag") {
@@ -756,7 +883,7 @@ document.addEventListener("click", async (e) => {
     };
     state.readingSession.practice.mode = "card";
     state.readingSession.practice.currentQId = ids[0];
-    runtime.practiceSelected = null;
+    clearPracticeCardState();
     switchTab("practice", "card");
     return;
   }
@@ -767,7 +894,7 @@ document.addEventListener("click", async (e) => {
       .filter((q) => q.legal_status !== "OUT_OF_SCOPE_116" && Array.isArray(q.law_ref_ids) && q.law_ref_ids.includes(lawId))
       .map((q) => q.q_id);
     if (ids.length === 0) {
-      showToast("⚠️ 本條文在 111–115 選擇題庫尚無直接對應題", true);
+      showToast("⚠️ 本條文在 111–116 選擇題庫尚無直接對應題", true);
       return;
     }
     closeModal();
@@ -779,13 +906,13 @@ document.addEventListener("click", async (e) => {
     };
     state.readingSession.practice.mode = "card";
     state.readingSession.practice.currentQId = ids[0];
-    runtime.practiceSelected = null;
+    clearPracticeCardState();
     switchTab("practice", "card");
     return;
   }
   if (action === "exit-tag-drill") {
     runtime.tagDrill = null;
-    runtime.practiceSelected = null;
+    clearPracticeCardState();
     render();
     return;
   }
@@ -811,29 +938,74 @@ document.addEventListener("click", async (e) => {
   }
   if (action === "practice-pick") {
     if (runtime.practiceSelected) return;
-    const list = getFilteredPracticeQs(state, runtime, getAllQuestions());
-    const idx = Math.max(0, list.findIndex((x) => x.q_id === state.readingSession.practice.currentQId));
-    const q = list[idx] || list[0];
+    const allQs = getAllQuestions();
+    const list = getFilteredPracticeQs(state, runtime, allQs);
+    const clickedQId = target.dataset.qid || state.readingSession.practice.currentQId;
+    let q = clickedQId
+      ? (list.find((x) => x.q_id === clickedQId) || allQs.find((x) => x.q_id === clickedQId))
+      : null;
+    if (!q) {
+      const idx = resolvePracticeIndex(list, state, runtime);
+      q = idx >= 0 ? list[idx] : list[0];
+    }
     if (!q) return;
     state.readingSession.practice.currentQId = q.q_id;
+    runtime.practicePinnedQId = q.q_id;
     runtime.practiceSelected = target.dataset.opt;
     recordAnswer(q, target.dataset.opt);
     render();
     return;
   }
   if (action === "practice-prev" || action === "practice-next") {
+    const pr = state.readingSession.practice;
     const list = getFilteredPracticeQs(state, runtime, getAllQuestions());
     if (list.length === 0) return;
-    let idx = list.findIndex((x) => x.q_id === state.readingSession.practice.currentQId);
-    if (idx < 0) idx = 0;
+    const idx = resolvePracticeIndex(list, state, runtime);
+    const curQ = list[idx >= 0 ? idx : 0];
+    const pinnedWasOnlyRemaining =
+      Boolean(pr.unansweredOnly) &&
+      Boolean(runtime.practicePinnedQId) &&
+      list.length === 1 &&
+      curQ &&
+      curQ.q_id === runtime.practicePinnedQId;
+    if (pinnedWasOnlyRemaining) {
+      clearPracticeCardState();
+      pr.currentQId = null;
+      showToast("🎉 太棒了！本篩選條件的未寫題已全部刷完！");
+      persist("完成本組未寫題");
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     const nextIdx = action === "practice-next"
       ? (idx + 1) % list.length
       : (idx - 1 + list.length) % list.length;
-    state.readingSession.practice.currentQId = list[nextIdx].q_id;
-    runtime.practiceSelected = null;
-    setLastActivity(`🎴 瀏覽題目：${list[nextIdx].q_id}`);
-    persist(`切換題目 ${list[nextIdx].q_id}`);
+    const nextQ = list[nextIdx];
+    clearPracticeCardState();
+    pr.currentQId = nextQ.q_id;
+    setLastActivity(`🎴 瀏覽題目：${nextQ.q_id}`);
+    persist(`切換題目 ${nextQ.q_id}`);
     render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  if (action === "practice-random-jump") {
+    const pr = state.readingSession.practice;
+    const list = getFilteredPracticeQs(state, runtime, getAllQuestions());
+    if (list.length <= 1) return;
+    const curIdx = resolvePracticeIndex(list, state, runtime);
+    const curId = curIdx >= 0 ? list[curIdx].q_id : null;
+    const candidates = list.filter((x) => x.q_id !== curId);
+    const unansweredCandidates = candidates.filter((x) => !state.answeredMap[x.q_id]);
+    const pool = unansweredCandidates.length > 0 ? unansweredCandidates : candidates;
+    const picked = pool[Math.floor(Math.random() * pool.length)];
+    if (!picked) return;
+    clearPracticeCardState();
+    pr.currentQId = picked.q_id;
+    setLastActivity(`🎲 隨機跳題：${picked.q_id}`);
+    persist(`隨機跳題 ${picked.q_id}`);
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
   if (action === "practice-ai-style") {
@@ -843,7 +1015,7 @@ document.addEventListener("click", async (e) => {
   }
   if (action === "exit-wrong-drill") {
     runtime.wrongDrillIds = null;
-    runtime.practiceSelected = null;
+    clearPracticeCardState();
     render();
     return;
   }
@@ -908,6 +1080,8 @@ document.addEventListener("click", async (e) => {
       active: true,
       title,
       pastExamKey: `${year}-${subj.id}`,
+      shuffleOptions: Boolean(state.readingSession.practice.shuffleOptions),
+      optionSeed: (Date.now() % 999983) + 1,
       qIds: qs.map((q) => q.q_id),
       idx: 0,
       answers: {},
@@ -917,6 +1091,56 @@ document.addEventListener("click", async (e) => {
       startedAt: new Date().toISOString()
     };
     setLastActivity(`⏱️ ${title}（${qs.length}題）`);
+    persist(`開始 ${title}`);
+    ensureMockTimer();
+    render();
+    return;
+  }
+  if (action === "mock-start-core") {
+    const subjId = target.dataset.subjid || "fire_law";
+    const count = Number(target.dataset.count) || 25;
+    const mins = Number(target.dataset.mins) || 30;
+    const valid = getAllQuestions().filter((q) => q.legal_status !== "OUT_OF_SCOPE_116");
+    const pickPrioritized = (pool, n) => {
+      const unanswered = shuffleArray(pool.filter((q) => !state.answeredMap[q.q_id]));
+      const wrongOrWeak = shuffleArray(pool.filter((q) => state.answeredMap[q.q_id] && (state.wrongMap[q.q_id] || !state.answeredMap[q.q_id].lastCorrect)));
+      const mastered = shuffleArray(pool.filter((q) => state.answeredMap[q.q_id] && !state.wrongMap[q.q_id] && state.answeredMap[q.q_id].lastCorrect));
+      return [...unanswered, ...wrongOrWeak, ...mastered].slice(0, Math.min(n, pool.length));
+    };
+    let qs = [];
+    let title = "116 兩大主科實戰模考";
+    if (subjId === "core_both") {
+      const half = Math.floor(count / 2);
+      const flPool = valid.filter((q) => q.subject === "消防與災害防救法規概要");
+      const fsPool = valid.filter((q) => q.subject === "火災學概要");
+      qs = [...pickPrioritized(flPool, half), ...pickPrioritized(fsPool, count - half)];
+      title = `116 兩大主科綜合 ${qs.length} 題模考`;
+    } else {
+      const subj = SUBJECT_CONFIG.find((s) => s.id === subjId);
+      const pool = valid.filter((q) => q.subject === (subj ? subj.name : "消防與災害防救法規概要"));
+      qs = pickPrioritized(pool, count);
+      title = `116 ${subj ? subj.short : "主科"} ${qs.length} 題模考`;
+    }
+    if (qs.length === 0) {
+      showToast("⚠️ 尚無可用題目", true);
+      return;
+    }
+    runtime.mockReport = null;
+    state.mockSession = {
+      active: true,
+      title,
+      pastExamKey: null,
+      shuffleOptions: Boolean(state.readingSession.practice.shuffleOptions),
+      optionSeed: (Date.now() % 999983) + 1,
+      qIds: qs.map((q) => q.q_id),
+      idx: 0,
+      answers: {},
+      flagged: {},
+      secondsLeft: mins * 60,
+      totalSec: mins * 60,
+      startedAt: new Date().toISOString()
+    };
+    setLastActivity(`⏱️ ${title}`);
     persist(`開始 ${title}`);
     ensureMockTimer();
     render();
@@ -932,6 +1156,8 @@ document.addEventListener("click", async (e) => {
       active: true,
       title: `${qs.length}題隨機模考`,
       pastExamKey: null,
+      shuffleOptions: Boolean(state.readingSession.practice.shuffleOptions),
+      optionSeed: (Date.now() % 999983) + 1,
       qIds: qs.map((q) => q.q_id),
       idx: 0,
       answers: {},
@@ -1000,14 +1226,18 @@ document.addEventListener("click", async (e) => {
     const qId = target.dataset.qid;
     runtime.wrongDrillIds = null;
     runtime.tagDrill = null;
-    state.readingSession.practice.mode = "card";
-    state.readingSession.practice.filter = "ALL";
-    state.readingSession.practice.subject = "ALL";
-    state.readingSession.practice.tag = "ALL";
-    state.readingSession.practice.hideOutScope = false;
-    state.readingSession.practice.searchQuery = "";
-    state.readingSession.practice.currentQId = qId;
-    runtime.practiceSelected = null;
+    const pr = state.readingSession.practice;
+    pr.mode = "card";
+    pr.filter = "ALL";
+    pr.subject = "ALL";
+    pr.year = "ALL";
+    pr.tag = "ALL";
+    pr.unansweredOnly = false;
+    pr.lawOnlyInLawEng = false;
+    pr.hideOutScope = false;
+    pr.searchQuery = "";
+    pr.currentQId = qId;
+    clearPracticeCardState();
     switchTab("practice", "card");
     return;
   }
@@ -1018,7 +1248,7 @@ document.addEventListener("click", async (e) => {
     runtime.wrongDrillIds = ids;
     state.readingSession.practice.mode = "card";
     state.readingSession.practice.currentQId = ids[0];
-    runtime.practiceSelected = null;
+    clearPracticeCardState();
     switchTab("practice", "card");
     return;
   }
@@ -1528,7 +1758,7 @@ document.addEventListener("input", (e) => {
   if (el.id === "practice-search-input") {
     state.readingSession.practice.searchQuery = el.value;
     state.readingSession.practice.currentQId = null;
-    runtime.practiceSelected = null;
+    clearPracticeCardState();
     autoSave.writeLocalSync(state);
     render();
     const nextInput = document.getElementById("practice-search-input");
@@ -1639,7 +1869,7 @@ document.addEventListener("change", async (e) => {
     state.readingSession.practice.subject = el.value;
     state.readingSession.practice.tag = "ALL";
     state.readingSession.practice.currentQId = null;
-    runtime.practiceSelected = null;
+    clearPracticeCardState();
     persist("切換刷題考科");
     render();
   }
@@ -1672,7 +1902,7 @@ async function ensureCloudAuthModule() {
 
   runtime.authInitPromise = (async () => {
     try {
-      const mod = await import("./core/firebaseSync.js?v=4.4.0");
+      const mod = await import("./core/firebaseSync.js?v=5.0.0");
       await mod.ensureFirebaseInitialized();
       runtime.firebaseMod = mod;
 

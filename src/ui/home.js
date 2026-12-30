@@ -1,12 +1,14 @@
 import { computeProgressMetrics, getDualCountdowns, getRankInfo } from "../core/scoring.js";
 import { escapeHtml, formatDateTimeShort } from "../core/utils.js";
-import { ANIMATION_IDS, renderAnimationHtml } from "./animations.js?v=4.4.0";
+import { ANIMATION_IDS, renderAnimationHtml } from "./animations.js?v=5.0.0";
 
 const HOME_SPOTLIGHT_ANIMS = [
   { id: "anim-ev-battery", label: "🔋 電動車熱失控" },
+  { id: "anim-fire-calc-formulas", label: "🧮 必考計算公式" },
+  { id: "anim-electric-spontaneous", label: "⚡ 電氣＆自燃" },
+  { id: "anim-fire-osh-whistle", label: "🛡️ 職安＆吹哨" },
   { id: "anim-flashover-backdraft", label: "🔥 閃燃 vs 複燃" },
-  { id: "anim-ems-system", label: "🚑 緊醫法流程" },
-  { id: "anim-disaster-system", label: "🌪️ 災防法體系" }
+  { id: "anim-ems-system", label: "🚑 緊醫法流程" }
 ];
 
 export function renderHome(container, ctx) {
@@ -38,6 +40,11 @@ export function renderHome(container, ctx) {
         : "var(--fire-red)";
 
   const coreVal = state.progressGaugeMode === "target" ? m.weightedCoreTarget : m.weightedCoreScore;
+  const coreValidCount = allQuestions.filter(
+    (q) =>
+      q.legal_status !== "OUT_OF_SCOPE_116" &&
+      (q.subject === "消防與災害防救法規概要" || q.subject === "火災學概要")
+  ).length;
 
   container.innerHTML = `
     <!-- 雙倒數 -->
@@ -65,6 +72,16 @@ export function renderHome(container, ctx) {
         <span class="pill pill-red shrink-0">繼續 ➔</span>
       </button>
     ` : ""}
+
+    <!-- 🎯 一鍵直擊兩大加權主科（70%）強化專區 -->
+    <button type="button" class="card card-red card-press row-between fade-in" style="width:100%;text-align:left;padding:12px 14px;" data-action="quick-drill-core70">
+      <div class="min-w-0">
+        <div style="font-size:10px;font-weight:900;color:#FEF08A;">🔥 v5.0 兩大主科 70% 穩上專攻（${coreValidCount} 題精編＋歷屆）</div>
+        <div style="font-size:13.5px;font-weight:900;margin-top:2px;">🎯 一鍵直刷兩大加權主科未寫題（含亂數洗牌）</div>
+        <div style="font-size:10.5px;color:#FEE2E2;margin-top:2px;">64 條現行母法 100% 覆蓋・100% 四選項拆彈詳解</div>
+      </div>
+      <span class="pill pill-yellow shrink-0">開刷 ➔</span>
+    </button>
 
     <!-- 🎬 首頁直達：互動動畫＆視覺圖解精選（開 APP 立刻看得到、點得動！） -->
     <div class="card col fade-in" style="border:2px solid var(--fire-navy);">
@@ -116,7 +133,7 @@ export function renderHome(container, ctx) {
     <!-- 母法核實 & 116 範圍汰除快速入口 -->
     <button type="button" class="card card-green card-press row-between" style="width:100%;padding:10px 13px;text-align:left;" data-action="open-law-vault" data-subtab="laws">
       <div style="font-size:11px;font-weight:900;line-height:1.45;" class="text-green">
-        ✅ MOJ 現行母法 65 條逐條核實（白話條號排版）｜考頻熱度・數字罰則速查表・116 必考 vs 汰除範圍
+        ✅ MOJ 現行母法 64 條 100% 題庫覆蓋（白話條號排版）｜考頻熱度・數字罰則速查表・116 必考 vs 汰除範圍
       </div>
       <span class="text-green shrink-0" style="font-weight:900;">↗</span>
     </button>
@@ -124,12 +141,12 @@ export function renderHome(container, ctx) {
     <!-- 陪跑教室 Hero -->
     <div class="card card-navy card-press col" style="cursor:pointer;" data-action="switch-tab" data-tab="coach" data-submode="list">
       <div class="row-between">
-        <span class="pill pill-yellow">🎓 旗艦動畫陪跑 v4.3</span>
-        <span style="font-size:11px;font-weight:700;color:#CBD5E1;">${allChapters.length} 大章節・互動圖解＋遮蔽背誦</span>
+        <span class="pill pill-yellow">🎓 旗艦動畫陪跑 v5.0</span>
+        <span style="font-size:11px;font-weight:700;color:#CBD5E1;">${allChapters.length} 大章節・${m.totalCards} 張圖卡＋遮蔽背誦</span>
       </div>
       <div style="font-size:17px;font-weight:900;">互動動畫圖解 ➔ 遮蔽挖空 ➔ 立即快考</div>
       <div style="font-size:12px;color:#CBD5E1;line-height:1.5;">
-        兩大加權主科（70%）獨家內建閃燃/複燃、煙囪效應、抽孔、沸溢/BLEVE、電動車鋰電池熱失控、公危倉庫、LPG串接、災防法體系與 113 新法罰則等 ${ANIMATION_IDS.length} 組互動動畫圖卡！
+        兩大加權主科（70%）獨家內建閃燃/複燃、電氣自燃五機制、火災學公式速解、職安吹哨與 3000 倍通報、電動車鋰電池熱失控、公危倉庫、LPG串接等 ${ANIMATION_IDS.length} 組互動動畫圖卡！
       </div>
       <div class="row-between text-yellow" style="font-size:12px;font-weight:900;padding-top:4px;">
         <span>🔥 進入旗艦陪跑教室</span>
@@ -146,7 +163,7 @@ export function renderHome(container, ctx) {
         </div>
         <div>
           <div style="font-size:14px;font-weight:900;">四選項拆彈刷題</div>
-          <div style="font-size:11px;" class="text-muted">A/B/C/D逐項勘誤＋標籤專刷</div>
+          <div style="font-size:11px;" class="text-muted">防背位置洗牌＋主科/純法條篩選</div>
         </div>
       </button>
 
@@ -157,7 +174,7 @@ export function renderHome(container, ctx) {
         </div>
         <div>
           <div style="font-size:14px;font-weight:900;">1:1 全真模擬考</div>
-          <div style="font-size:11px;" class="text-muted">111–115 原卷＋逐題詳解</div>
+          <div style="font-size:11px;" class="text-muted">116主科25題模考＋111–115原卷</div>
         </div>
       </button>
 
@@ -168,7 +185,7 @@ export function renderHome(container, ctx) {
         </div>
         <div>
           <div style="font-size:14px;font-weight:900;">申論＆作文工坊</div>
-          <div style="font-size:11px;" class="text-muted">${allEssays.length} 題高分擬答＋含電動車預測</div>
+          <div style="font-size:11px;" class="text-muted">${allEssays.length} 題高分擬答＋完整核心考點</div>
         </div>
       </button>
 

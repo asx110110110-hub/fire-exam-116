@@ -3,7 +3,9 @@ import { ESSAY_TOPICS } from "./essays.js";
 
 export const PAST_EXAM_FILES = [
   "./src/data/past_exams/fire_law.json",
+  "./src/data/past_exams/fire_law_116_drill.json",
   "./src/data/past_exams/fire_sci.json",
+  "./src/data/past_exams/fire_sci_116_drill.json",
   "./src/data/past_exams/phys_chem.json",
   "./src/data/past_exams/law_eng_113_115.json",
   "./src/data/past_exams/law_eng_111_112.json",
@@ -43,13 +45,15 @@ function normalizeQuestion(item) {
     D: acceptedAnswers.includes("D") ? "🟢 正解。" : "🔴 非正確選項。"
   };
 
+  const yr = Number(item.exam_year) || 115;
+
   return {
     q_id: item.q_id,
     chapterId: item.chapterId || null,
     subject: item.subject,
-    exam_year: Number(item.exam_year) || 115,
+    exam_year: yr,
     q_num: Number(item.q_num) || 0,
-    prediction_tier: item.prediction_tier || (Number(item.exam_year) >= 114 ? "A" : "B"),
+    prediction_tier: item.prediction_tier || (yr >= 114 ? "A" : "B"),
     legal_status: item.legal_status || "VALID",
     calc_level: item.calc_level || "CONCEPT_ZERO_FORMULA",
     law_ref_ids: Array.isArray(item.law_ref_ids) ? item.law_ref_ids : [],
@@ -69,11 +73,11 @@ function normalizeQuestion(item) {
     },
     mnemonic: item.mnemonic || {
       rhyme: oneLiner,
-      triggers: [item.subject.slice(0, 6), `${item.exam_year}年考選部真題`],
+      triggers: [item.subject.slice(0, 6), yr === 116 ? "116精編預測題" : `${yr}年考選部真題`],
       blindspot: note || "請比對題幹關鍵字與正確選項敘述，答錯可加入口袋卡反覆記憶。",
       note
     },
-    is_past_exam: true
+    is_past_exam: yr <= 115
   };
 }
 

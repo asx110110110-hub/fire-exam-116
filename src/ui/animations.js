@@ -2,7 +2,7 @@ import { escapeHtml } from "../core/utils.js";
 import { formatLawReadable } from "../core/lawFormat.js";
 
 // =========================================================================
-// FireExam 116 v4.3 兩大加權科互動動畫與視覺圖解引擎（12 組純原生 SVG + CSS，0元完全離線）
+// FireExam 116 v5.0 兩大加權科互動動畫與視覺圖解引擎（15 組純原生 SVG + CSS，0元完全離線）
 // =========================================================================
 
 const ANIMATIONS = {
@@ -1070,6 +1070,339 @@ const ANIMATIONS = {
         caption: "【災防法第7條申論必背】中央四大組織：①第1項中央災防會報（院長召集）；②第2項災防委員會＋災防辦；③第3項專家諮詢＋災防科技中心；④第4項行政院國搜中心。特別留意 111 年已刪除舊第5、6項！"
       };
     }
+  },
+
+  "anim-electric-spontaneous": {
+    title: "⚡ 電氣火災（積污導電・金原・亞酸化銅）＆自然發火五大機制圖解",
+    defaultStep: "tracking",
+    tabs: [
+      { id: "tracking", label: "⚡ 積污導電＆金原現象" },
+      { id: "overload", label: "🔌 半斷線＆亞酸化銅" },
+      { id: "spontaneous", label: "🔥 自然發火五大機制" }
+    ],
+    render(step) {
+      if (step === "overload") {
+        return {
+          svg: `
+            <svg viewBox="0 0 380 192" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="192" fill="#0F172A"/>
+              <text x="190" y="19" fill="#FACC15" font-size="11.2" font-weight="bold" text-anchor="middle">局部高電阻發熱雙殺：半斷線 ＆ 亞酸化銅增殖現象</text>
+
+              <!-- Top Panel: Half-broken wire -->
+              <rect x="14" y="29" width="352" height="72" rx="10" fill="#1E293B" stroke="#F97316" stroke-width="1.6"/>
+              <text x="26" y="46" fill="#FDBA74" font-size="10.5" font-weight="bold">① 電線半斷線（局部截面積驟縮 → 電阻 R 飆升）</text>
+              <!-- Wire left & right -->
+              <rect x="26" y="60" width="110" height="14" rx="4" fill="#B45309" stroke="#F59E0B" stroke-width="1.2"/>
+              <line x1="136" y1="67" x2="188" y2="67" stroke="#EF4444" stroke-width="3"/>
+              <path class="svg-pulse" d="M148 56 L176 78 M176 56 L148 78" stroke="#FACC15" stroke-width="2" opacity="0.8"/>
+              <circle class="svg-shock" cx="162" cy="67" r="11" fill="rgba(239,68,68,0.45)"/>
+              <rect x="188" y="60" width="90" height="14" rx="4" fill="#B45309" stroke="#F59E0B" stroke-width="1.2"/>
+              <text x="162" y="92" fill="#FEF08A" font-size="9.2" font-weight="bold" text-anchor="middle">焦耳熱 Q = I²Rt 熔斷起火！</text>
+              <text x="322" y="66" fill="#CBD5E1" font-size="9" text-anchor="middle">常見於重壓</text>
+              <text x="322" y="80" fill="#FCA5A5" font-size="9" font-weight="bold" text-anchor="middle">反覆彎折處</text>
+
+              <!-- Bottom Panel: Cu2O glowing contact -->
+              <rect x="14" y="110" width="352" height="72" rx="10" fill="#3B0764" stroke="#C084FC" stroke-width="1.6"/>
+              <text x="26" y="127" fill="#E9D5FF" font-size="10.5" font-weight="bold">② 接觸不良：亞酸化銅 (Cu₂O) 增殖發熱現象</text>
+              <rect x="26" y="142" width="92" height="14" rx="3" fill="#D97706"/>
+              <ellipse class="svg-pulse" cx="128" cy="149" rx="16" ry="12" fill="#DC2626" stroke="#FEF08A" stroke-width="1.6"/>
+              <text x="128" y="152" fill="#FFF" font-size="8.2" font-weight="bold" text-anchor="middle">Cu₂O</text>
+              <rect x="138" y="142" width="92" height="14" rx="3" fill="#D97706"/>
+              <text x="128" y="173" fill="#FDE68A" font-size="9" font-weight="bold" text-anchor="middle">銅接點鬆動→氧化生成高阻 Cu₂O→正回饋暴熱</text>
+              <rect x="242" y="135" width="114" height="36" rx="7" fill="#1E1B4B" stroke="#818CF8" stroke-width="1.2"/>
+              <text x="299" y="150" fill="#FEF08A" font-size="9" font-weight="bold" text-anchor="middle">電流未超載！</text>
+              <text x="299" y="164" fill="#C7D2FE" font-size="8.8" text-anchor="middle">無熔絲開關不會跳脫</text>
+            </svg>`,
+          caption: "【電氣火災高頻盲點】①半斷線：多芯絞線部分斷裂致殘餘線芯電流密度暴增、依 Q=I²Rt 局部高熱；②亞酸化銅(Cu₂O)增殖：銅接點鬆動微振動氧化生成高阻 Cu₂O，發熱加速氧化成惡性循環，且因未超額定電流，斷路器不會跳脫！"
+        };
+      }
+      if (step === "spontaneous") {
+        return {
+          svg: `
+            <svg viewBox="0 0 380 198" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="198" fill="#0F172A"/>
+              <text x="190" y="18" fill="#FACC15" font-size="11" font-weight="bold" text-anchor="middle">自然發火五大發熱機制 ＆ 蓄熱發火條件（發熱＞散熱）</text>
+
+              <!-- 5 compact mechanism cards -->
+              <rect x="12" y="27" width="114" height="58" rx="8" fill="#7F1D1D" stroke="#F87171" stroke-width="1.5"/>
+              <text x="69" y="43" fill="#FEF08A" font-size="10" font-weight="bold" text-anchor="middle">① 氧化熱</text>
+              <text x="69" y="58" fill="#FFF" font-size="8.8" text-anchor="middle">乾性油／亞麻仁油</text>
+              <text x="69" y="73" fill="#FECACA" font-size="8.4" font-weight="bold" text-anchor="middle">碘價越高越易自燃</text>
+
+              <rect x="133" y="27" width="114" height="58" rx="8" fill="#78350F" stroke="#FBBF24" stroke-width="1.5"/>
+              <text x="190" y="43" fill="#FEF08A" font-size="10" font-weight="bold" text-anchor="middle">② 分解熱</text>
+              <text x="190" y="58" fill="#FFF" font-size="8.8" text-anchor="middle">硝化纖維／賽璐珞</text>
+              <text x="190" y="73" fill="#FDE68A" font-size="8.4" font-weight="bold" text-anchor="middle">第五類自反應物質</text>
+
+              <rect x="254" y="27" width="114" height="58" rx="8" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.5"/>
+              <text x="311" y="43" fill="#7DD3FC" font-size="10" font-weight="bold" text-anchor="middle">③ 吸附熱</text>
+              <text x="311" y="58" fill="#FFF" font-size="8.8" text-anchor="middle">活性碳／木炭粉</text>
+              <text x="311" y="73" fill="#BAE6FD" font-size="8.4" font-weight="bold" text-anchor="middle">多孔隙吸附氣體放熱</text>
+
+              <rect x="44" y="93" width="138" height="52" rx="8" fill="#064E3B" stroke="#34D399" stroke-width="1.5"/>
+              <text x="113" y="109" fill="#6EE7B7" font-size="10" font-weight="bold" text-anchor="middle">④ 發酵熱（微生物）</text>
+              <text x="113" y="124" fill="#FFF" font-size="8.8" text-anchor="middle">潮濕乾草・堆肥・穀倉</text>
+              <text x="113" y="138" fill="#A7F3D0" font-size="8.4" text-anchor="middle">先微生物升溫→再化學氧化</text>
+
+              <rect x="198" y="93" width="138" height="52" rx="8" fill="#312E81" stroke="#818CF8" stroke-width="1.5"/>
+              <text x="267" y="109" fill="#C7D2FE" font-size="10" font-weight="bold" text-anchor="middle">⑤ 聚合熱（單體）</text>
+              <text x="267" y="124" fill="#FFF" font-size="8.8" text-anchor="middle">苯乙烯・環氧乙烷・氰化氫</text>
+              <text x="267" y="138" fill="#E0E7FF" font-size="8.4" text-anchor="middle">須加聚合抑制劑並低溫避光</text>
+
+              <!-- Bottom Prevention Rule -->
+              <rect x="12" y="153" width="356" height="36" rx="8" fill="#1E293B" stroke="#FACC15" stroke-width="1.5"/>
+              <text x="190" y="168" fill="#FEF08A" font-size="9.8" font-weight="bold" text-anchor="middle">🔑 自燃防制四招：降溫・通風散熱・降低堆疊高度(防蓄熱)・控濕隔氧</text>
+              <text x="190" y="182" fill="#CBD5E1" font-size="8.8" text-anchor="middle">蓄熱鐵律：比表面積大＋導熱率小(易蓄熱)＋環境高溫 → 最易自然發火！</text>
+            </svg>`,
+          caption: "【自然發火必背五機制】口訣「氧分吸發聚」：氧化熱（亞麻仁油碘價＞130乾性油）、分解熱（硝化纖維/賽璐珞）、吸附熱（活性碳）、發酵熱（乾草堆肥）、聚合熱（苯乙烯/環氧乙烷）。當「發熱速度＞散熱速度」即蓄熱自燃！"
+        };
+      }
+      return {
+        svg: `
+          <svg viewBox="0 0 380 194" xmlns="http://www.w3.org/2000/svg">
+            <rect width="380" height="194" fill="#0F172A"/>
+            <text x="190" y="18" fill="#FACC15" font-size="11" font-weight="bold" text-anchor="middle">絕緣體碳化起火雙星：積污導電 (Tracking) vs 金原現象</text>
+
+            <!-- Left: Tracking on plug -->
+            <rect x="12" y="28" width="174" height="122" rx="10" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/>
+            <text x="99" y="45" fill="#7DD3FC" font-size="10.5" font-weight="bold" text-anchor="middle">⚡ 積污導電（Tracking）</text>
+            <!-- Plug body & two prongs -->
+            <rect x="64" y="54" width="70" height="24" rx="5" fill="#475569" stroke="#94A3B8" stroke-width="1.5"/>
+            <rect x="78" y="78" width="8" height="24" fill="#CBD5E1"/>
+            <rect x="112" y="78" width="8" height="24" fill="#CBD5E1"/>
+            <!-- Dust & moisture bridge + sparks -->
+            <path class="svg-pulse" d="M86 88 Q99 81 112 88" fill="none" stroke="#EF4444" stroke-width="3.5" stroke-dasharray="3 2"/>
+            <path class="svg-flame" d="M95 82 Q99 70 104 82 Z" fill="#FACC15"/>
+            <text x="99" y="116" fill="#FEF08A" font-size="9" font-weight="bold" text-anchor="middle">灰塵＋水氣→微放電碳化通路</text>
+            <text x="99" y="131" fill="#CBD5E1" font-size="8.6" text-anchor="middle">絕緣破壞→樹枝狀炭痕→起火</text>
+            <text x="99" y="144" fill="#93C5FD" font-size="8.5" text-anchor="middle">多見於潮濕老舊插頭兩極間</text>
+
+            <!-- Right: Kinhara phenomenon -->
+            <rect x="194" y="28" width="174" height="122" rx="10" fill="#451A03" stroke="#F59E0B" stroke-width="1.6"/>
+            <text x="281" y="45" fill="#FDE68A" font-size="10.5" font-weight="bold" text-anchor="middle">🪵 金原現象（炭化導電）</text>
+            <!-- Wooden wall + leaking wire -->
+            <rect x="218" y="58" width="126" height="44" rx="4" fill="#78350F" stroke="#D97706" stroke-width="1.4"/>
+            <text x="281" y="73" fill="#FEF3C7" font-size="8.5" text-anchor="middle">建築木材受長期微漏電</text>
+            <path class="svg-pulse" d="M236 86 Q260 76 282 88 Q304 78 326 86" fill="none" stroke="#F97316" stroke-width="3"/>
+            <text x="281" y="97" fill="#FACC15" font-size="8.4" font-weight="bold" text-anchor="middle">水分蒸發→石墨化導電炭道</text>
+            <text x="281" y="116" fill="#FEF08A" font-size="9" font-weight="bold" text-anchor="middle">長期小電流→木材低溫炭化</text>
+            <text x="281" y="131" fill="#FED7AA" font-size="8.6" text-anchor="middle">炭層導電性增→局部赤熱著火</text>
+            <text x="281" y="144" fill="#FDBA74" font-size="8.5" text-anchor="middle">特點：歷時數月～數年才起火</text>
+
+            <rect x="12" y="158" width="356" height="28" rx="8" fill="#7F1D1D" stroke="#F87171" stroke-width="1.4"/>
+            <text x="190" y="176" fill="#FEF08A" font-size="9.5" font-weight="bold" text-anchor="middle">🎯 區分口訣：插頭絕緣表面灰塵水氣 ＝ 積污導電；木材受潮漏電長期炭化 ＝ 金原現象！</text>
+          </svg>`,
+        caption: "【116 電氣火災必考分辨】積污導電（Tracking）發生於插頭/絕緣體表面受潮積塵產生微小電弧碳化通路；金原現象則為木材等有機建材長期受潮漏電，水分蒸發後木材逐漸炭化形成石墨導電路徑最終引燃！"
+      };
+    }
+  },
+
+  "anim-fire-calc-formulas": {
+    title: "🧮 116 火災學必考計算公式速解圖解（危險度・勒沙特列・A√H・T⁴）",
+    defaultStep: "flammability",
+    tabs: [
+      { id: "flammability", label: "💥 危險度 H＆勒沙特列" },
+      { id: "ventilation", label: "🚪 開口因子 A√H＆川越率" },
+      { id: "heat", label: "🌡️ T⁴ 輻射＆水汽化吸熱" }
+    ],
+    render(step) {
+      if (step === "ventilation") {
+        return {
+          svg: `
+            <svg viewBox="0 0 380 194" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="194" fill="#0F172A"/>
+              <text x="190" y="19" fill="#FACC15" font-size="11" font-weight="bold" text-anchor="middle">通風控制燃燒：開口因子 A√H ＆ 川越燃燒速率 R = 5.5 A√H</text>
+
+              <!-- Compartment window diagram -->
+              <rect x="18" y="32" width="142" height="106" rx="8" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+              <rect x="52" y="54" width="74" height="62" fill="#0C4A6E" stroke="#38BDF8" stroke-width="2"/>
+              <text x="89" y="82" fill="#FEF08A" font-size="10.5" font-weight="bold" text-anchor="middle">開口面積 A</text>
+              <text x="89" y="98" fill="#7DD3FC" font-size="9.5" text-anchor="middle">寬 B × 高 H</text>
+              <!-- Height indicator -->
+              <line x1="134" y1="54" x2="134" y2="116" stroke="#FACC15" stroke-width="2"/>
+              <text x="148" y="88" fill="#FACC15" font-size="10" font-weight="bold" text-anchor="middle">H</text>
+              <!-- Smoke out / Air in -->
+              <path class="svg-flow" d="M62 66 L116 66" stroke="#EF4444" stroke-width="3"/>
+              <path class="svg-flow" d="M116 106 L62 106" stroke="#38BDF8" stroke-width="3"/>
+
+              <!-- Right formula cards -->
+              <rect x="172" y="32" width="194" height="48" rx="9" fill="#7F1D1D" stroke="#F87171" stroke-width="1.6"/>
+              <text x="269" y="51" fill="#FEF08A" font-size="11.5" font-weight="bold" text-anchor="middle">R = 5.5 × A × √H (kg/min)</text>
+              <text x="269" y="69" fill="#FECACA" font-size="9" text-anchor="middle">例：寬2m × 高4m → A=8, √H=2 → R=88 kg/min</text>
+
+              <rect x="172" y="88" width="194" height="50" rx="9" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
+              <text x="269" y="107" fill="#6EE7B7" font-size="10.8" font-weight="bold" text-anchor="middle">⚡ 高度 H 比寬度 B 更關鍵！</text>
+              <text x="269" y="124" fill="#D1FAE5" font-size="9" text-anchor="middle">A√H = B × H^(3/2) → 狹高窗比寬矮窗燒更猛</text>
+
+              <!-- Bottom: Plugholing bonus -->
+              <rect x="18" y="148" width="348" height="36" rx="8" fill="#312E81" stroke="#818CF8" stroke-width="1.5"/>
+              <text x="192" y="164" fill="#FEF08A" font-size="9.8" font-weight="bold" text-anchor="middle">🌀 順記抽孔臨界排煙量：m_crit ∝ d^(5/2)（煙層深度 d 變 2 倍 → 排煙上限增 5.66 倍）</text>
+              <text x="192" y="178" fill="#C7D2FE" font-size="8.8" text-anchor="middle">煙層能見度公式：S = K / Cs（發光標誌 K=5~10；反射標誌 K=2~4）</text>
+            </svg>`,
+          caption: "【計算題秒殺】通風控制最盛期燃燒速率 R = 5.5 A√H（kg/min），開口面積相同時，「高窄開口」的 √H 較大故燃燒速率更快！另記排煙抽孔 m_crit ∝ d^(5/2) 與能見度 S = K / Cs。"
+        };
+      }
+      if (step === "heat") {
+        return {
+          svg: `
+            <svg viewBox="0 0 380 194" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="194" fill="#0F172A"/>
+              <text x="190" y="19" fill="#FACC15" font-size="11" font-weight="bold" text-anchor="middle">兩大單位換算必考陷阱：史蒂芬-波茲曼 T⁴ ＆ 水汽化吸熱 539</text>
+
+              <!-- Left: Radiation T^4 -->
+              <rect x="14" y="30" width="174" height="114" rx="10" fill="#7F1D1D" stroke="#F87171" stroke-width="1.8"/>
+              <text x="101" y="48" fill="#FEF08A" font-size="11" font-weight="bold" text-anchor="middle">☀️ 熱輻射 E = εσT⁴</text>
+              <rect x="26" y="56" width="150" height="24" rx="6" fill="#991B1B"/>
+              <text x="101" y="72" fill="#FFF" font-size="10" font-weight="bold" text-anchor="middle">⚠️ 必先換絕對溫度 K = ℃+273</text>
+              <text x="101" y="96" fill="#FDE68A" font-size="9.5" font-weight="bold" text-anchor="middle">例：27℃(300K) → 327℃(600K)</text>
+              <text x="101" y="114" fill="#FFF" font-size="10.2" font-weight="bold" text-anchor="middle">T 變 2 倍 → 輻射變 2⁴ = 16 倍!</text>
+              <text x="101" y="132" fill="#FECACA" font-size="8.6" text-anchor="middle">切勿直接用 327 ÷ 27 算！</text>
+
+              <!-- Right: Water cooling -->
+              <rect x="196" y="30" width="170" height="114" rx="10" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.8"/>
+              <text x="281" y="48" fill="#7DD3FC" font-size="11" font-weight="bold" text-anchor="middle">💧 水冷卻吸熱 ＆ 膨脹</text>
+              <rect x="208" y="56" width="146" height="24" rx="6" fill="#0369A1"/>
+              <text x="281" y="72" fill="#FFF" font-size="9.8" font-weight="bold" text-anchor="middle">Q = m(1×ΔT + 539) cal</text>
+              <text x="281" y="96" fill="#BAE6FD" font-size="9.3" text-anchor="middle">20℃水 1g 變 100℃蒸氣：</text>
+              <text x="281" y="114" fill="#FEF08A" font-size="10.2" font-weight="bold" text-anchor="middle">(100-20) + 539 = 619 cal</text>
+              <text x="281" y="132" fill="#7DD3FC" font-size="9" font-weight="bold" text-anchor="middle">100℃汽化體積膨脹 1,700 倍</text>
+
+              <!-- Bottom: Fourier & Electrostatic energy -->
+              <rect x="14" y="152" width="352" height="34" rx="8" fill="#1E293B" stroke="#FACC15" stroke-width="1.4"/>
+              <text x="190" y="167" fill="#FEF08A" font-size="9.5" font-weight="bold" text-anchor="middle">熱傳導 q = kAΔT/Δx ｜ 熱對流 q = hAΔT ｜ 靜電能量 E = ½CV² (與 MIE 比較)</text>
+              <text x="190" y="180" fill="#CBD5E1" font-size="8.6" text-anchor="middle">理論空氣量：完全燃燒需 n 莫耳 O₂ → 空氣量 ＝ n × 4.76（空氣含氧 21%）</text>
+            </svg>`,
+          caption: "【高分避坑】熱輻射 E=εσT⁴ 第一鐵律是「℃ 先加 273 換成絕對溫度 K」，27℃(300K)升至327℃(600K)輻射增為 2⁴=16 倍！水滅火主要靠 539 cal/g 汽化潛熱（占總吸熱逾 85%）並膨脹 1,700 倍兼收窒息效果。"
+        };
+      }
+      return {
+        svg: `
+          <svg viewBox="0 0 380 194" xmlns="http://www.w3.org/2000/svg">
+            <rect width="380" height="194" fill="#0F172A"/>
+            <text x="190" y="19" fill="#FACC15" font-size="11" font-weight="bold" text-anchor="middle">燃燒界限兩大王牌公式：危險度 H ＆ 勒沙特列混合下限</text>
+
+            <!-- Top: Hazard degree H -->
+            <rect x="14" y="29" width="352" height="68" rx="10" fill="#7F1D1D" stroke="#F87171" stroke-width="1.6"/>
+            <text x="26" y="47" fill="#FEF08A" font-size="11" font-weight="bold">① 氣體危險度 H = ( U － L ) ÷ L（上限減下限，再除以下限！）</text>
+            <text x="26" y="65" fill="#FFF" font-size="9.5">• 氫氣 H₂ (4%～75%)：H = (75 - 4) ÷ 4 = 17.75　｜　甲烷 CH₄ (5%～15%)：H = (15 - 5) ÷ 5 = 2.0</text>
+            <text x="26" y="83" fill="#FECACA" font-size="9.2" font-weight="bold">• 乙炔 C₂H₂ (2.5%～81%)：H = 31.4　｜　二硫化碳 CS₂ (1.25%～44%)：H = 34.2（極危險！）</text>
+
+            <!-- Bottom: Le Chatelier -->
+            <rect x="14" y="105" width="352" height="79" rx="10" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.6"/>
+            <text x="26" y="123" fill="#7DD3FC" font-size="11" font-weight="bold">② 勒沙特列定律：100 / L_mix = (V₁ / L₁) + (V₂ / L₂) + ...</text>
+            <text x="26" y="142" fill="#FFF" font-size="9.5">例：60% 甲烷 (L₁=5%) ＋ 40% 氫氣 (L₂=4%) 混合氣體：</text>
+            <text x="26" y="159" fill="#FEF08A" font-size="9.8" font-weight="bold">100 / L_mix = (60/5) + (40/4) = 12 + 10 = 22  ⇒  L_mix = 100 ÷ 22 ≈ 4.55%</text>
+            <text x="26" y="175" fill="#BAE6FD" font-size="8.8">⚠️ 驗算技巧：混合下限 L_mix 必然介於最小 L (4%) 與最大 L (5%) 之間，一眼抓錯！</text>
+          </svg>`,
+        caption: "【每年必出計算題】①危險度 H=(U-L)/L 數值越大越危險（分母是下限 L，不是上限 U！）；②勒沙特列公式 100/L = Σ(Vi/Li)（V₁+V₂=100），算出答案必介於各成分下限之間，考場 10 秒完成驗算！"
+      };
+    }
+  },
+
+  "anim-fire-osh-whistle": {
+    title: "🛡️ 113/11/29 消防法新專章：職安防護・吹哨者三鐵律・石化3000倍通報",
+    defaultStep: "osh",
+    tabs: [
+      { id: "osh", label: "🛡️ 職安專章＆罰機關" },
+      { id: "whistle", label: "📣 第15條吹哨三鐵律" },
+      { id: "hazmat_info", label: "🏭 石化通報＆標示板" }
+    ],
+    render(step) {
+      if (step === "whistle") {
+        return {
+          svg: `
+            <svg viewBox="0 0 380 192" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="192" fill="#0F172A"/>
+              <text x="190" y="19" fill="#FACC15" font-size="11" font-weight="bold" text-anchor="middle">消防法第 15 條第 3～7 項：吹哨者保護＆獎金三大鐵律</text>
+
+              <!-- 3 Pillars -->
+              <rect x="12" y="32" width="112" height="104" rx="10" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.6"/>
+              <text x="68" y="51" fill="#7DD3FC" font-size="10.5" font-weight="bold" text-anchor="middle">① 誰能舉發？</text>
+              <text x="68" y="70" fill="#FFF" font-size="9.2" text-anchor="middle">公危＆高壓氣體</text>
+              <text x="68" y="84" fill="#FFF" font-size="9.2" text-anchor="middle">場所工作者</text>
+              <text x="68" y="102" fill="#FEF08A" font-size="9" font-weight="bold" text-anchor="middle">＋LPG 零售業、</text>
+              <text x="68" y="116" fill="#FEF08A" font-size="9" font-weight="bold" text-anchor="middle">用戶及其員工</text>
+
+              <rect x="134" y="32" width="112" height="104" rx="10" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
+              <text x="190" y="51" fill="#6EE7B7" font-size="10.5" font-weight="bold" text-anchor="middle">② 職場保護傘</text>
+              <text x="190" y="72" fill="#FFF" font-size="9.4" font-weight="bold" text-anchor="middle">主管機關保密身分</text>
+              <text x="190" y="92" fill="#A7F3D0" font-size="9" text-anchor="middle">雇主不得解僱、</text>
+              <text x="190" y="106" fill="#A7F3D0" font-size="9" text-anchor="middle">調職或不利處分</text>
+              <text x="190" y="124" fill="#FEF08A" font-size="9.5" font-weight="bold" text-anchor="middle">違者行為「無效」！</text>
+
+              <rect x="256" y="32" width="112" height="104" rx="10" fill="#7F1D1D" stroke="#FACC15" stroke-width="1.8"/>
+              <text x="312" y="51" fill="#FEF08A" font-size="10.5" font-weight="bold" text-anchor="middle">③ 強制給獎金</text>
+              <text x="312" y="72" fill="#FFF" font-size="9.2" text-anchor="middle">查證屬實並處罰鍰</text>
+              <rect x="272" y="82" width="80" height="22" rx="11" fill="#DC2626"/>
+              <text x="312" y="97" fill="#FEF08A" font-size="10.2" font-weight="bold" text-anchor="middle">「應」提充獎金</text>
+              <text x="312" y="120" fill="#FECACA" font-size="8.8" text-anchor="middle">以實收罰鍰一定比例</text>
+
+              <rect x="12" y="145" width="356" height="38" rx="9" fill="#1E293B" stroke="#94A3B8" stroke-width="1.4"/>
+              <text x="190" y="162" fill="#FEF08A" font-size="9.8" font-weight="bold" text-anchor="middle">⚠️ 考場陷阱：法條明定「應」提充獎金（非「得」），雇主報復處分法律效果為「無效」！</text>
+              <text x="190" y="176" fill="#CBD5E1" font-size="8.8" text-anchor="middle">並準用於檢舉一般一定規模建築物及倉庫重大消防違規情形（113/11/29 擴大適用）</text>
+            </svg>`,
+          caption: "【113/11/29 吹哨條款必考考點】消防法第15條第3～7項三大鐵律：①擴大納管公危、LPG及一定規模場所內部吹哨；②主管機關保密身分，雇主解僱/調職/不利處分「無效」；③查證屬實罰鍰者「應」以實收罰鍰一定比例提充獎金！"
+        };
+      }
+      if (step === "hazmat_info") {
+        return {
+          svg: `
+            <svg viewBox="0 0 380 194" xmlns="http://www.w3.org/2000/svg">
+              <rect width="380" height="194" fill="#0F172A"/>
+              <text x="190" y="19" fill="#FACC15" font-size="11" font-weight="bold" text-anchor="middle">常被忽略的高分冷門條文：第 19-1・21-2・35-1・35-2 條</text>
+
+              <!-- Row 1: Art 19-1 & 35-1 -->
+              <rect x="14" y="29" width="352" height="58" rx="9" fill="#7F1D1D" stroke="#F87171" stroke-width="1.6"/>
+              <text x="26" y="47" fill="#FEF08A" font-size="10.5" font-weight="bold">🏭 第 19-1 條（石化業／3,000 倍公危場所）→ 罰則在第 35-1 條！</text>
+              <text x="26" y="64" fill="#FFF" font-size="9.3">• 發生災害未主動通報消防機關（消防指揮中心）→ 處「10 萬～50 萬元」罰鍰</text>
+              <text x="26" y="79" fill="#FECACA" font-size="9.3">• 規避、妨礙或拒絕消防人員進入搶救或勘查 → 處「2 萬～10 萬元」罰鍰</text>
+
+              <!-- Row 2: Art 21-2 & 43-1(4) -->
+              <rect x="14" y="95" width="352" height="44" rx="9" fill="#78350F" stroke="#FBBF24" stroke-width="1.6"/>
+              <text x="26" y="113" fill="#FEF08A" font-size="10.5" font-weight="bold">🪧 第 21-2 條（危害風險標示板）→ 罰則在第 43-1 條第 4 項！</text>
+              <text x="26" y="130" fill="#FFF" font-size="9.3">工廠/公危/儲倉未設標示板、變動未即時更新或規格不符 → 處「2 萬～150 萬元」</text>
+
+              <!-- Row 3: Art 35-2 -->
+              <rect x="14" y="147" width="352" height="38" rx="9" fill="#312E81" stroke="#818CF8" stroke-width="1.6"/>
+              <text x="26" y="164" fill="#C7D2FE" font-size="10.2" font-weight="bold">📞 第 35-2 條（外洩 119 通話錄音／個資）→ 處「2 萬～10 萬元」</text>
+              <text x="26" y="178" fill="#E0E7FF" font-size="8.8">無故洩漏因職務知悉之 119 受理報案通話錄音或個人資料者（罰鍰而非刑責！）</text>
+            </svg>`,
+          caption: "【補齊舊題庫盲區】①第19-1條適用石油煉製業或達管制量3,000倍以上公危場所，未主動通報罰10–50萬、拒入罰2–10萬（第35-1條）；②第21-2條危害風險標示板違規罰2–150萬（第43-1條第4項）；③第35-2條洩漏119通話錄音罰2–10萬！"
+        };
+      }
+      return {
+        svg: `
+          <svg viewBox="0 0 380 194" xmlns="http://www.w3.org/2000/svg">
+            <rect width="380" height="194" fill="#0F172A"/>
+            <text x="190" y="19" fill="#FACC15" font-size="11" font-weight="bold" text-anchor="middle">消防法第三章之一（第 25-1～25-9 條）消防員職安防護專章</text>
+
+            <!-- 4 Key Blocks -->
+            <rect x="12" y="30" width="174" height="58" rx="9" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1.6"/>
+            <text x="99" y="47" fill="#7DD3FC" font-size="10.2" font-weight="bold" text-anchor="middle">① 第 25-1 條 中央諮詢會</text>
+            <text x="99" y="63" fill="#FFF" font-size="9" text-anchor="middle">中央主管機關設職務安衛諮詢會</text>
+            <text x="99" y="78" fill="#FEF08A" font-size="9" font-weight="bold" text-anchor="middle">任一性別委員不得少於 1/3</text>
+
+            <rect x="194" y="30" width="174" height="58" rx="9" fill="#064E3B" stroke="#34D399" stroke-width="1.6"/>
+            <text x="281" y="47" fill="#6EE7B7" font-size="10.2" font-weight="bold" text-anchor="middle">② 第 25-2 條 專責單位/系統</text>
+            <text x="281" y="63" fill="#FFF" font-size="9" text-anchor="middle">各級消防機關設專責單位及人員</text>
+            <text x="281" y="78" fill="#A7F3D0" font-size="8.8" text-anchor="middle">未滿 200 人得僅置專責人員</text>
+
+            <rect x="12" y="96" width="174" height="52" rx="9" fill="#312E81" stroke="#818CF8" stroke-width="1.6"/>
+            <text x="99" y="113" fill="#C7D2FE" font-size="10.2" font-weight="bold" text-anchor="middle">③ 第 25-6・25-8 條 健檢＆母性</text>
+            <text x="99" y="128" fill="#FFF" font-size="8.8" text-anchor="middle">區域醫院/醫學中心健檢・機關付費</text>
+            <text x="99" y="141" fill="#FEF08A" font-size="8.8" text-anchor="middle">懷孕或產後未滿 2 年調整勤務</text>
+
+            <rect class="svg-pulse" x="194" y="96" width="174" height="52" rx="9" fill="#7F1D1D" stroke="#FACC15" stroke-width="2"/>
+            <text x="281" y="113" fill="#FEF08A" font-size="10.2" font-weight="bold" text-anchor="middle">④ 第 43-2 條 破天荒罰機關！</text>
+            <text x="281" y="128" fill="#FFF" font-size="9.5" font-weight="bold" text-anchor="middle">處「消防機關」3萬～30萬</text>
+            <text x="281" y="141" fill="#FECACA" font-size="8.6" text-anchor="middle">經通知限期改善屆期未改者</text>
+
+            <rect x="12" y="156" width="356" height="30" rx="8" fill="#1E293B" stroke="#94A3B8" stroke-width="1.3"/>
+            <text x="190" y="175" fill="#FDE68A" font-size="9.3" font-weight="bold" text-anchor="middle">⚖️ 連帶必考第 27-1 條：各級主管機關組「災害事故調查會」(含公保失能等級)！</text>
+          </svg>`,
+        caption: "【116 S級新法必考】113/11/29 增訂消防員職安專章最亮眼突破：第43-2條首度明定處罰「各級消防機關」本身（違反第25-2條未設專責單位/未建管理系統/未供防護設備經限期改善不改，處 3 萬～30 萬元罰鍰，不含第25-6條健檢）！並記第25-1條性別比例 ≥1/3 與第27-1條擴大至「各級主管機關」組災害事故調查會。"
+      };
+    }
   }
 };
 
@@ -1078,11 +1411,14 @@ export const ANIMATION_META = [
   { id: "anim-flashover-backdraft", group: "sci", icon: "🔥", shortTitle: "閃燃 vs 複燃剖面", coachId: "ch5" },
   { id: "anim-stack-effect", group: "sci", icon: "🏙️", shortTitle: "煙囪效應＆中性帶", coachId: "ch6" },
   { id: "anim-heat-transfer", group: "sci", icon: "🌡️", shortTitle: "熱傳三態＆計算公式", coachId: "ch6" },
+  { id: "anim-electric-spontaneous", group: "sci", icon: "⚡", shortTitle: "電氣火災＆自然發火五機制", coachId: "ch10" },
+  { id: "anim-fire-calc-formulas", group: "sci", icon: "🧮", shortTitle: "火災學計算公式速解", coachId: "ch16" },
   { id: "anim-plugholing", group: "sci", icon: "🌀", shortTitle: "排煙抽孔現象", coachId: "ch16" },
   { id: "anim-boilover-bleve", group: "sci", icon: "💥", shortTitle: "沸溢・濺溢・BLEVE", coachId: "ch5" },
   { id: "anim-extinguishing", group: "sci", icon: "🔺", shortTitle: "燃燒四面體＆滅火法", coachId: "ch10" },
   { id: "anim-ems-system", group: "law", icon: "🚑", shortTitle: "緊醫法流程＆EMT罰則", coachId: "ch9" },
   { id: "anim-fire-law-fines", group: "law", icon: "💰", shortTitle: "113消防法罰則階梯", coachId: "ch3" },
+  { id: "anim-fire-osh-whistle", group: "law", icon: "🛡️", shortTitle: "職安專章・吹哨・3000倍通報", coachId: "ch4" },
   { id: "anim-disaster-system", group: "law", icon: "🌪️", shortTitle: "災防法體系＆警戒區", coachId: "ch7" },
   { id: "anim-hazmat-warehouse", group: "law", icon: "☣️", shortTitle: "公危倉庫・防液堤・距離", coachId: "ch8" },
   { id: "anim-lpg-cascade", group: "law", icon: "🔥", shortTitle: "LPG 串接四級距門檻", coachId: "ch8" }

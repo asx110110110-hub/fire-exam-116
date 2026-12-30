@@ -2,23 +2,67 @@ import { DIAGNOSTIC_TAGS, FINE_MATCH_PAIRS, SUBJECT_CONFIG } from "../data/confi
 import { questionMatchesTag } from "../core/scoring.js";
 import { escapeHtml, formatMMSS, isCorrectAnswer } from "../core/utils.js";
 import { formatLawReadable } from "../core/lawFormat.js";
-import { renderFigureHtml, renderQuestionCardHtml } from "./questionCard.js?v=4.4.0";
+import { renderFigureHtml, getShuffledOptionOrder, renderQuestionCardHtml } from "./questionCard.js?v=5.0.0";
+
+export const CORE_70_SUBJECT_VALUE = "CORE_70";
+const CORE_70_NAMES = new Set(["消防與災害防救法規概要", "火災學概要"]);
+
+export function isEnglishQuestion(q) {
+  if (!q || q.subject !== "法學知識與英文") return false;
+  if (q.q_id.includes("-E")) return true;
+  if (Number(q.exam_year) >= 113 && Number(q.q_num) >= 31) return true;
+  if (/【[^】]*英文】/.test(q.stem || "")) return true;
+  const asciiLetters = (q.stem || "").match(/[A-Za-z]/g)?.length || 0;
+  const cjkChars = (q.stem || "").match(/[\u4e00-\u9fff]/g)?.length || 0;
+  return asciiLetters >= 25 && asciiLetters > cjkChars * 2;
+}
+
+function deterministicScore(seed, id) {
+  let h = 2166136261;
+  const s = `${seed}:${id}`;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
 
 export function getFilteredPracticeQs(state, runtime, allQuestions) {
   const pr = state.readingSession.practice;
+  const seed = Number(pr.shuffleSeed || runtime.practiceShuffleSeed || 1);
   if (runtime.wrongDrillIds && runtime.wrongDrillIds.length > 0) {
     const idSet = new Set(runtime.wrongDrillIds);
-    return allQuestions.filter((q) => idSet.has(q.q_id));
+    let list = allQuestions.filter((q) => idSet.has(q.q_id));
+    if (pr.shuffleMode) {
+      list = [...list].sort((a, b) => deterministicScore(seed, a.q_id) - deterministicScore(seed, b.q_id));
+    }
+    return list;
   }
   if (runtime.tagDrill && Array.isArray(runtime.tagDrill.qIds) && runtime.tagDrill.qIds.length > 0) {
     const byId = new Map(allQuestions.map((q) => [q.q_id, q]));
-    return runtime.tagDrill.qIds.map((id) => byId.get(id)).filter(Boolean);
+    let list = runtime.tagDrill.qIds.map((id) => byId.get(id)).filter(Boolean);
+    if (pr.unansweredOnly) {
+      list = list.filter((q) => !state.answeredMap[q.q_id] || q.q_id === runtime.practicePinnedQId);
+    }
+    if (pr.shuffleMode) {
+      return [...list].sort((a, b) => deterministicScore(seed, a.q_id) - deterministicScore(seed, b.q_id));
+    }
+    return list;
   }
   let list = allQuestions;
   if (pr.hideOutScope) list = list.filter((q) => q.legal_status !== "OUT_OF_SCOPE_116");
-  if (pr.subject !== "ALL") list = list.filter((q) => q.subject === pr.subject);
+  if (pr.subject === CORE_70_SUBJECT_VALUE) {
+    list = list.filter((q) => CORE_70_NAMES.has(q.subject));
+  } else if (pr.subject !== "ALL") {
+    list = list.filter((q) => q.subject === pr.subject);
+  }
+  if (pr.subject === "法學知識與英文" && pr.lawOnlyInLawEng) {
+    list = list.filter((q) => !isEnglishQuestion(q));
+  }
   if (pr.year && pr.year !== "ALL") list = list.filter((q) => String(q.exam_year) === String(pr.year));
-  if (pr.unansweredOnly) list = list.filter((q) => !state.answeredMap[q.q_id]);
+  if (pr.unansweredOnly) {
+    list = list.filter((q) => !state.answeredMap[q.q_id] || q.q_id === runtime.practicePinnedQId);
+  }
   if (pr.filter === "S") list = list.filter((q) => q.prediction_tier === "S");
   else if (pr.filter === "AMENDED") list = list.filter((q) => q.legal_status === "AMENDED_ANS_CHANGED");
   else if (pr.filter === "CONCEPT") list = list.filter((q) => q.calc_level === "CONCEPT_ZERO_FORMULA");
@@ -41,7 +85,25 @@ export function getFilteredPracticeQs(state, runtime, allQuestions) {
         (q.card_explanation?.one_liner || "").toLowerCase().includes(kw)
     );
   }
+  if (pr.shuffleMode) {
+    list = [...list].sort((a, b) => deterministicScore(seed, a.q_id) - deterministicScore(seed, b.q_id));
+  }
   return list;
+}
+
+export function resolvePracticeIndex(qs, state, runtime) {
+  if (!Array.isArray(qs) || qs.length === 0) return -1;
+  const pr = state.readingSession.practice;
+  if (runtime.practicePinnedQId) {
+    const pinnedIdx = qs.findIndex((x) => x.q_id === runtime.practicePinnedQId);
+    if (pinnedIdx >= 0) return pinnedIdx;
+  }
+  if (pr.currentQId) {
+    const found = qs.findIndex((x) => x.q_id === pr.currentQId);
+    if (found >= 0) return found;
+  }
+  const firstUnanswered = qs.findIndex((x) => !state.answeredMap[x.q_id]);
+  return firstUnanswered >= 0 ? firstUnanswered : 0;
 }
 
 export function renderPractice(container, ctx) {
@@ -128,6 +190,9 @@ export function renderPractice(container, ctx) {
       const safe = report.score >= 60;
       const reviewQ = report.reviewIdx !== null ? report.qs[report.reviewIdx] : null;
       const reviewChosen = report.reviewIdx !== null ? report.answers[report.reviewIdx] : null;
+      const reviewOptOrder = reviewQ && report.shuffleOptions
+        ? getShuffledOptionOrder(reviewQ, Number(report.optionSeed || 1))
+        : null;
 
       container.innerHTML = topSwitch + `
         <div class="card card-navy col fade-in" style="text-align:center;">
@@ -158,17 +223,59 @@ export function renderPractice(container, ctx) {
           </div>
         </div>
 
-        ${reviewQ ? renderQuestionCardHtml(reviewQ, reviewChosen || "未作答", "noop", null, "practice", runtime.practiceAiStyle, state.pocketCards, runtime.animStates) : ""}
+        ${reviewQ ? renderQuestionCardHtml(reviewQ, reviewChosen || "未作答", "noop", null, "practice", runtime.practiceAiStyle, state.pocketCards, runtime.animStates, reviewOptOrder) : ""}
       `;
       return;
     }
 
     if (!ms || !ms.active) {
       const validCount = allQuestions.filter((q) => q.legal_status !== "OUT_OF_SCOPE_116").length;
+      const flCount = allQuestions.filter((q) => q.legal_status !== "OUT_OF_SCOPE_116" && q.subject === "消防與災害防救法規概要").length;
+      const fsCount = allQuestions.filter((q) => q.legal_status !== "OUT_OF_SCOPE_116" && q.subject === "火災學概要").length;
       const years = [115, 114, 113, 112, 111];
       const mockYear = runtime.mockPaperYear || 115;
 
       container.innerHTML = topSwitch + `
+        <div class="card row-between fade-in" style="padding:10px 13px;">
+          <div>
+            <div style="font-size:12px;font-weight:900;">🎲 模考選項位置隨機（防背 ABCD 位置）</div>
+            <div style="font-size:10.5px;" class="text-muted">開啟後交卷檢討也會同步對應重排後的選項順序</div>
+          </div>
+          <button type="button" class="btn btn-xs shrink-0 ${pr.shuffleOptions ? "btn-navy" : "btn-mist"}" data-action="practice-toggle-opt-shuffle">
+            ${pr.shuffleOptions ? "✅ 已開啟" : "⬜ 未開啟"}
+          </button>
+        </div>
+
+        <div class="card card-navy col-lg fade-in">
+          <div style="font-size:15px;font-weight:900;" class="text-yellow">🎯 116 兩大加權主科（70%）實戰模考</div>
+          <div style="font-size:11px;color:#CBD5E1;line-height:1.5;">
+            比照考場 25 題測驗配分（30 分鐘），由完整 116 精編＋歷屆題庫<b>優先抽未寫題與錯題</b>，練到真正零盲區！
+          </div>
+          <div class="col-sm">
+            <button type="button" class="card card-press row-between" style="padding:11px 13px;background:rgba(255,255,255,0.1);border:1.5px solid rgba(250,204,21,0.45);color:#fff;" data-action="mock-start-core" data-subjid="fire_law" data-count="25" data-mins="30">
+              <div style="text-align:left;">
+                <div style="font-size:12.5px;font-weight:900;" class="text-yellow">📜 116 消防法規 25 題實戰模考（35%）</div>
+                <div style="font-size:10.5px;color:#CBD5E1;">由 ${flCount} 題有效法規庫抽題（未寫優先）• 限時 30 分鐘</div>
+              </div>
+              <span class="text-yellow" style="font-size:12px;font-weight:900;">開考 ➔</span>
+            </button>
+            <button type="button" class="card card-press row-between" style="padding:11px 13px;background:rgba(255,255,255,0.1);border:1.5px solid rgba(250,204,21,0.45);color:#fff;" data-action="mock-start-core" data-subjid="fire_sci" data-count="25" data-mins="30">
+              <div style="text-align:left;">
+                <div style="font-size:12.5px;font-weight:900;" class="text-yellow">🔥 116 火災學 25 題實戰模考（35%）</div>
+                <div style="font-size:10.5px;color:#CBD5E1;">由 ${fsCount} 題有效火災學庫抽題（未寫優先）• 限時 30 分鐘</div>
+              </div>
+              <span class="text-yellow" style="font-size:12px;font-weight:900;">開考 ➔</span>
+            </button>
+            <button type="button" class="card card-red card-press row-between" style="padding:11px 13px;text-align:left;" data-action="mock-start-core" data-subjid="core_both" data-count="50" data-mins="60">
+              <div>
+                <div style="font-size:12.5px;font-weight:900;">🎯 兩大加權主科綜合 50 題強化模考（法規25＋火災25）</div>
+                <div style="font-size:10.5px;color:#FEE2E2;">合計 ${flCount + fsCount} 題大庫抽題 • 限時 60 分鐘</div>
+              </div>
+              <span style="font-size:12px;font-weight:900;">開考 ➔</span>
+            </button>
+          </div>
+        </div>
+
         <div class="card col-lg fade-in">
           <div style="font-size:15.5px;font-weight:900;">🏛️ 考選部 111–115 原卷全真模考</div>
           <div style="font-size:11.5px;line-height:1.55;" class="text-muted">
@@ -245,6 +352,10 @@ export function renderPractice(container, ctx) {
     const qList = ms.qIds.map((id) => allQuestions.find((x) => x.q_id === id)).filter(Boolean);
     const q = qList[ms.idx] || qList[0];
     const chosen = ms.answers[ms.idx];
+    const mockOptOrder = ms.shuffleOptions
+      ? getShuffledOptionOrder(q, Number(ms.optionSeed || 1))
+      : ["A", "B", "C", "D"];
+    const isMockOptShuffled = mockOptOrder.some((k, idx) => k !== ["A", "B", "C", "D"][idx]);
 
     container.innerHTML = topSwitch + `
       <div class="card card-navy row-between" style="padding:11px 14px;">
@@ -255,7 +366,10 @@ export function renderPractice(container, ctx) {
 
       <div class="card col-lg">
         <div class="row-between">
-          <span class="pill pill-mist">${escapeHtml(q.subject)} (${q.exam_year}年)</span>
+          <div class="row wrap" style="gap:5px;">
+            <span class="pill pill-mist">${escapeHtml(q.subject)} (${q.exam_year === 116 ? "116精編" : `${q.exam_year}年`})</span>
+            ${isMockOptShuffled ? '<span class="pill pill-navy">🔀 選項已重排</span>' : ""}
+          </div>
           <button type="button" class="btn btn-xs ${ms.flagged[ms.idx] ? "btn-red" : "btn-mist"}" data-action="mock-flag">
             🚩 ${ms.flagged[ms.idx] ? "已標記待查" : "標記待查"}
           </button>
@@ -263,12 +377,15 @@ export function renderPractice(container, ctx) {
         <div style="font-size:14.5px;font-weight:900;line-height:1.6;">${escapeHtml(formatLawReadable(q.stem))}</div>
         ${renderFigureHtml(q)}
         <div class="col">
-          ${["A", "B", "C", "D"].map((o) => `
-            <button type="button" class="opt-btn ${chosen === o ? "opt-selected" : ""}" data-action="mock-pick" data-opt="${o}">
-              <span class="opt-badge">${o}</span>
-              <span>${escapeHtml(formatLawReadable(q.options[o]))}</span>
-            </button>
-          `).join("")}
+          ${["A", "B", "C", "D"].map((displayLetter, slotIdx) => {
+            const origKey = mockOptOrder[slotIdx];
+            return `
+              <button type="button" class="opt-btn ${chosen === origKey ? "opt-selected" : ""}" data-action="mock-pick" data-opt="${origKey}">
+                <span class="opt-badge">${displayLetter}</span>
+                <span>${escapeHtml(formatLawReadable(q.options[origKey]))}</span>
+              </button>
+            `;
+          }).join("")}
         </div>
         <div class="grid-2">
           <button type="button" class="btn btn-mist" data-action="mock-jump" data-idx="${Math.max(0, ms.idx - 1)}" ${ms.idx === 0 ? "disabled" : ""}>◀ 上一題</button>
@@ -292,33 +409,61 @@ export function renderPractice(container, ctx) {
 
   // 3. Card Practice Mode
   const qs = getFilteredPracticeQs(state, runtime, allQuestions);
-  let curIdx = 0;
-  if (pr.currentQId) {
-    const found = qs.findIndex((x) => x.q_id === pr.currentQId);
-    if (found >= 0) curIdx = found;
-  }
-  const q = qs.length > 0 ? qs[curIdx] : null;
+  const curIdx = resolvePracticeIndex(qs, state, runtime);
+  const q = curIdx >= 0 ? qs[curIdx] : null;
   const inWrongDrill = Boolean(runtime.wrongDrillIds && runtime.wrongDrillIds.length > 0);
   const inTagDrill = Boolean(runtime.tagDrill && runtime.tagDrill.qIds?.length > 0);
+  const shuffleSeed = Number(pr.shuffleSeed || runtime.practiceShuffleSeed || 1);
+  const optionOrder = q && pr.shuffleOptions
+    ? getShuffledOptionOrder(q, shuffleSeed)
+    : null;
+  const unansweredInSet = qs.reduce((acc, item) => acc + (state.answeredMap[item.q_id] ? 0 : 1), 0);
+  const canStepNav = qs.length > 1 || Boolean(pr.unansweredOnly && runtime.practicePinnedQId);
+
+  const drillRandomBar = `
+    <div class="row wrap" style="gap:5px;margin-top:6px;">
+      <button type="button" class="btn btn-xs ${pr.shuffleMode ? "btn-yellow" : "btn-glass"}" data-action="practice-toggle-shuffle">
+        ${pr.shuffleMode ? "🔀 隨機題序：開" : "🔀 隨機題序"}
+      </button>
+      <button type="button" class="btn btn-xs ${pr.shuffleOptions ? "btn-yellow" : "btn-glass"}" data-action="practice-toggle-opt-shuffle">
+        ${pr.shuffleOptions ? "🎲 選項隨機：開" : "🎲 選項隨機"}
+      </button>
+      ${(pr.shuffleMode || pr.shuffleOptions) ? `<button type="button" class="btn btn-xs btn-glass" data-action="practice-reshuffle">🔄 換一批</button>` : ""}
+    </div>
+  `;
 
   // Relevant diagnostic tag chips for the currently selected subject
-  const visibleTags = pr.subject === "ALL"
+  const visibleTags = (pr.subject === "ALL" || pr.subject === CORE_70_SUBJECT_VALUE)
     ? DIAGNOSTIC_TAGS
     : DIAGNOSTIC_TAGS.filter((t) => t.subject === pr.subject);
 
   container.innerHTML = topSwitch + `
     ${inWrongDrill ? `
-      <div class="card card-amber row-between" style="padding:10px 13px;">
-        <div style="font-size:12px;font-weight:900;">🧯 錯題連續滅火模式（剩餘 ${qs.length} 題）</div>
-        <button type="button" class="btn btn-xs btn-white" data-action="exit-wrong-drill">退出錯題模式</button>
+      <div class="card card-amber col-sm" style="padding:10px 13px;">
+        <div class="row-between">
+          <div style="font-size:12px;font-weight:900;">🧯 錯題連續滅火模式（剩餘 ${qs.length} 題）</div>
+          <button type="button" class="btn btn-xs btn-white" data-action="exit-wrong-drill">退出錯題模式</button>
+        </div>
+        <div class="row wrap" style="gap:5px;">
+          <button type="button" class="btn btn-xs ${pr.shuffleMode ? "btn-navy" : "btn-white"}" data-action="practice-toggle-shuffle">
+            ${pr.shuffleMode ? "🔀 隨機題序：開" : "🔀 隨機題序"}
+          </button>
+          <button type="button" class="btn btn-xs ${pr.shuffleOptions ? "btn-navy" : "btn-white"}" data-action="practice-toggle-opt-shuffle">
+            ${pr.shuffleOptions ? "🎲 選項隨機：開" : "🎲 選項隨機"}
+          </button>
+          ${(pr.shuffleMode || pr.shuffleOptions) ? `<button type="button" class="btn btn-xs btn-white" data-action="practice-reshuffle">🔄 換一批</button>` : ""}
+        </div>
       </div>
     ` : inTagDrill ? `
-      <div class="card card-navy row-between" style="padding:10px 13px;">
-        <div class="min-w-0">
-          <div style="font-size:10px;color:#CBD5E1;font-weight:800;">🎯 ${runtime.tagDrill.kind === "law" ? "母法條文專刷" : "考點弱點專刷"}（共 ${qs.length} 題）</div>
-          <div style="font-size:12.5px;font-weight:900;" class="text-yellow">${escapeHtml(formatLawReadable(runtime.tagDrill.label))}</div>
+      <div class="card card-navy col-sm" style="padding:10px 13px;">
+        <div class="row-between">
+          <div class="min-w-0">
+            <div style="font-size:10px;color:#CBD5E1;font-weight:800;">🎯 ${runtime.tagDrill.kind === "law" ? "母法條文專刷" : "考點弱點專刷"}（共 ${qs.length} 題）</div>
+            <div style="font-size:12.5px;font-weight:900;" class="text-yellow">${escapeHtml(formatLawReadable(runtime.tagDrill.label))}</div>
+          </div>
+          <button type="button" class="btn btn-xs btn-glass shrink-0" data-action="exit-tag-drill">退出專刷</button>
         </div>
-        <button type="button" class="btn btn-xs btn-glass shrink-0" data-action="exit-tag-drill">退出專刷</button>
+        ${drillRandomBar}
       </div>
     ` : `
       <div class="card col-sm" style="padding:12px;">
@@ -334,9 +479,9 @@ export function renderPractice(container, ctx) {
         </div>
 
         <div class="chip-row" style="padding-top:2px;">
-          ${["ALL", "115", "114", "113", "112", "111"].map((y) => `
+          ${["ALL", "116", "115", "114", "113", "112", "111"].map((y) => `
             <button type="button" class="btn btn-xs shrink-0 ${(pr.year || "ALL") === y ? "btn-navy" : "btn-mist"}" data-action="practice-year" data-year="${y}">
-              ${y === "ALL" ? "全年度" : `${y}年`}
+              ${y === "ALL" ? "全年度" : y === "116" ? "🔥 116精編" : `${y}年`}
             </button>
           `).join("")}
           <button type="button" class="btn btn-xs shrink-0 ${pr.unansweredOnly ? "btn-red" : "btn-mist"}" data-action="practice-toggle-unanswered">
@@ -347,11 +492,27 @@ export function renderPractice(container, ctx) {
         <div class="row" style="gap:6px;">
           <select class="select flex-1" data-action="practice-subject" aria-label="篩選考科">
             <option value="ALL" ${pr.subject === "ALL" ? "selected" : ""}>全部五大考科</option>
+            <option value="${CORE_70_SUBJECT_VALUE}" ${pr.subject === CORE_70_SUBJECT_VALUE ? "selected" : ""}>🎯 兩大加權主科 70%（法規＋火災學）</option>
             ${SUBJECT_CONFIG.map((s) => `<option value="${escapeHtml(s.name)}" ${pr.subject === s.name ? "selected" : ""}>${escapeHtml(s.short)}${s.isCoreWeighted ? " (35%)" : " (10%)"}</option>`).join("")}
           </select>
           <button type="button" class="btn btn-xs ${pr.hideOutScope ? "btn-green" : "btn-mist"} shrink-0" data-action="practice-toggle-scope">
             ${pr.hideOutScope ? "✅ 隱藏非116" : "👁️ 顯示非116"}
           </button>
+        </div>
+
+        <div class="row wrap" style="gap:5px;padding-top:2px;">
+          <button type="button" class="btn btn-xs ${pr.shuffleMode ? "btn-navy" : "btn-mist"}" data-action="practice-toggle-shuffle">
+            ${pr.shuffleMode ? "🔀 隨機題序：開" : "🔀 隨機題序"}
+          </button>
+          <button type="button" class="btn btn-xs ${pr.shuffleOptions ? "btn-navy" : "btn-mist"}" data-action="practice-toggle-opt-shuffle">
+            ${pr.shuffleOptions ? "🎲 選項隨機：開" : "🎲 選項隨機"}
+          </button>
+          ${(pr.shuffleMode || pr.shuffleOptions) ? `<button type="button" class="btn btn-xs btn-white" data-action="practice-reshuffle">🔄 換一批</button>` : ""}
+          ${pr.subject === "法學知識與英文" ? `
+            <button type="button" class="btn btn-xs ${pr.lawOnlyInLawEng ? "btn-red" : "btn-mist"}" data-action="practice-toggle-law-only">
+              ${pr.lawOnlyInLawEng ? "✅ ⚖️ 只刷法條（已略過英文）" : "⚖️ 只刷法條（略過英文）"}
+            </button>
+          ` : ""}
         </div>
 
         ${visibleTags.length > 0 ? `
@@ -365,22 +526,33 @@ export function renderPractice(container, ctx) {
           </div>
         ` : ""}
 
-        <input type="search" id="practice-search-input" class="input" placeholder="🔍 搜尋關鍵字（例：罰鍰、閃燃、住警器、救護車、抽孔...）" value="${escapeHtml(pr.searchQuery || "")}">
+        <input type="search" id="practice-search-input" class="input" placeholder="🔍 搜尋關鍵字（例：罰鍰、閃燃、住警器、救護車、抽孔、亞酸化銅...）" value="${escapeHtml(pr.searchQuery || "")}">
       </div>
     `}
 
     ${q ? `
-      <div class="row-between" style="padding:0 4px;font-size:11px;font-weight:800;" class="text-muted">
-        <span>第 ${curIdx + 1} / ${qs.length} 題 (${escapeHtml(q.q_id)})</span>
+      <div class="row-between wrap" style="padding:0 4px;gap:6px;font-size:11px;font-weight:800;">
+        <span class="text-muted">第 ${curIdx + 1} / ${qs.length} 題 • 剩 ${unansweredInSet} 未寫 (${escapeHtml(q.q_id)})</span>
         <div class="row" style="gap:5px;">
-          <button type="button" class="btn btn-xs btn-white" data-action="practice-prev" ${qs.length <= 1 ? "disabled" : ""}>◀ 上一題</button>
-          <button type="button" class="btn btn-xs btn-white" data-action="practice-next" ${qs.length <= 1 ? "disabled" : ""}>下一題 ▶</button>
+          <button type="button" class="btn btn-xs btn-white" data-action="practice-prev" ${!canStepNav ? "disabled" : ""}>◀ 上一題</button>
+          <button type="button" class="btn btn-xs btn-mist" data-action="practice-random-jump" ${qs.length <= 1 ? "disabled" : ""}>🎲 隨機跳題</button>
+          <button type="button" class="btn btn-xs btn-white" data-action="practice-next" ${!canStepNav ? "disabled" : ""}>下一題 ▶</button>
         </div>
       </div>
-      ${renderQuestionCardHtml(q, runtime.practiceSelected, "practice-pick", "practice-next", "practice", runtime.practiceAiStyle, state.pocketCards, runtime.animStates)}
+      ${renderQuestionCardHtml(q, runtime.practiceSelected, "practice-pick", "practice-next", "practice", runtime.practiceAiStyle, state.pocketCards, runtime.animStates, optionOrder)}
+    ` : pr.unansweredOnly ? `
+      <div class="card card-green col" style="text-align:center;padding:24px 16px;">
+        <div style="font-size:36px;">🎉</div>
+        <div style="font-size:14.5px;font-weight:900;">本篩選條件的未寫題已全部刷完！</div>
+        <div style="font-size:11.5px;line-height:1.6;" class="text-muted">太強了！你可以關閉「僅看未寫」並開啟「🔀 隨機題序＋🎲 選項隨機」進入總複習，或切換其他考科繼續衝刺。</div>
+        <button type="button" class="btn btn-navy btn-full" data-action="practice-toggle-unanswered">🔄 關閉「僅看未寫」開始總複習</button>
+      </div>
     ` : `
-      <div class="card" style="text-align:center;padding:24px;font-size:12.5px;font-weight:800;" class="text-muted">
-        此篩選條件下尚無題目，請切換考點標籤、年度、取消「僅看未寫」或清除搜尋字。
+      <div class="card col" style="text-align:center;padding:24px 16px;">
+        <div style="font-size:12.5px;font-weight:800;" class="text-muted">
+          此篩選條件下尚無題目，請切換考點標籤、年度或清除搜尋字。
+        </div>
+        <button type="button" class="btn btn-mist btn-full" data-action="practice-reset-filters">🔄 重設篩選條件</button>
       </div>
     `}
   `;
