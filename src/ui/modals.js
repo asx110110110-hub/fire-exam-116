@@ -1,10 +1,10 @@
 import { GITHUB_ACTION_YAML, SYLLABUS_116_SCOPE } from "../data/config.js";
 import { LAW_NUMBERS_TABLE, LAWS_MASTER } from "../data/laws.js";
 import { computeLawFrequency } from "../core/scoring.js";
-import { encodeSyncPairingPayload, isGitHubPagesHost, listSnapshots } from "../core/storage.js?v=5.0.0";
+import { encodeSyncPairingPayload, isGitHubPagesHost, listSnapshots } from "../core/storage.js?v=5.1.0";
 import { escapeHtml, formatDateTimeShort } from "../core/utils.js";
 import { formatLawParagraphsHtml, formatLawReadable } from "../core/lawFormat.js";
-import { ANIMATION_META, getAnimationMeta, renderAnimationHtml } from "./animations.js?v=5.0.0";
+import { ANIMATION_META, getAnimationMeta, renderAnimationHtml } from "./animations.js?v=5.1.0";
 
 const GAS_QUICK_GUIDE = `/**
  * FireExam 116｜Google Drive 即時雲端同步後端 (Google Apps Script v4.3)
@@ -305,7 +305,7 @@ export async function renderSyncModal(subTab, ctx, opts = {}) {
             `}
 
             <button type="button" class="btn btn-mist btn-sm btn-full" data-action="force-pwa-refresh">
-              🔄 強制檢查並更新至最新版 App（目前 v5.0・保留所有存檔）
+              🔄 強制檢查並更新至最新版 App（目前 v5.1・保留所有存檔）
             </button>
 
             <details class="law-details" ${showAdvancedOpen ? "open" : ""}>
@@ -565,12 +565,21 @@ export function renderLawVaultModal(subTab = "laws", searchQuery = "", opts = {}
               `).join("")}
             </div>
 
-            <div class="card col-sm" style="padding:11px;background:var(--fire-mist);">
-              <div style="font-size:11.5px;font-weight:900;">🗑️ 題庫已自動隱藏之非 116 舊題清單（共 ${outScopeQs.length} 題爆竹舊題）</div>
-              <div style="font-size:10.5px;line-height:1.55;" class="text-muted">
-                ${outScopeQs.map((q) => `• <b>${escapeHtml(q.q_id)}</b>（${q.exam_year}年）：${escapeHtml(formatLawReadable(q.stem.slice(0, 34)))}…`).join("<br>") || "目前無隱藏舊題"}
+            ${outScopeQs.length === 0 ? `
+              <div class="card card-green col-sm" style="padding:11px;">
+                <div style="font-size:11.5px;font-weight:900;" class="text-green">✅ 100% 純 116 四等外軌題庫（已完全剔除 7 題舊制爆竹煙火非考題）</div>
+                <div style="font-size:10.5px;line-height:1.55;color:#0F5132;">
+                  本系統已於 v5.1 將歷屆舊制 7 題爆竹煙火非考題（111–112 年舊題）完全移出題庫，目前 <b>0 題非 116 範圍殘留</b>，全站共 <b>${allQuestions.length} 題</b>均 100% 符合 116 年四等外軌消防特考命題大綱！
+                </div>
               </div>
-            </div>
+            ` : `
+              <div class="card col-sm" style="padding:11px;background:var(--fire-mist);">
+                <div style="font-size:11.5px;font-weight:900;">🗑️ 題庫已自動隱藏之非 116 舊題清單（共 ${outScopeQs.length} 題）</div>
+                <div style="font-size:10.5px;line-height:1.55;" class="text-muted">
+                  ${outScopeQs.map((q) => `• <b>${escapeHtml(q.q_id)}</b>（${q.exam_year}年）：${escapeHtml(formatLawReadable(q.stem.slice(0, 34)))}…`).join("<br>")}
+                </div>
+              </div>
+            `}
           ` : `
             <div class="col-sm">
               <div style="font-size:12px;font-weight:900;">📥 匯入自訂題庫 JSON（自動去重並即時同步）</div>

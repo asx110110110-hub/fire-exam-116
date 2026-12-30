@@ -3,7 +3,7 @@ import { LAWS_MASTER } from "../data/laws.js";
 import { buildLocalMnemonic } from "../core/ai.js";
 import { escapeHtml, formatAcceptedAnswers, getAcceptedAnswers, isCorrectAnswer } from "../core/utils.js";
 import { formatLawParagraphsHtml, formatLawReadable } from "../core/lawFormat.js";
-import { renderAnimationHtml } from "./animations.js?v=5.0.0";
+import { renderAnimationHtml } from "./animations.js?v=5.1.0";
 
 const TAG_MAP = new Map(DIAGNOSTIC_TAGS.map((t) => [t.id, t]));
 const OPT_KEYS = ["A", "B", "C", "D"];

@@ -1,6 +1,6 @@
 import { computeProgressMetrics, getDualCountdowns, getRankInfo } from "../core/scoring.js";
 import { escapeHtml, formatDateTimeShort } from "../core/utils.js";
-import { ANIMATION_IDS, renderAnimationHtml } from "./animations.js?v=5.0.0";
+import { ANIMATION_IDS, renderAnimationHtml } from "./animations.js?v=5.1.0";
 
 const HOME_SPOTLIGHT_ANIMS = [
   { id: "anim-ev-battery", label: "🔋 電動車熱失控" },
@@ -76,9 +76,9 @@ export function renderHome(container, ctx) {
     <!-- 🎯 一鍵直擊兩大加權主科（70%）強化專區 -->
     <button type="button" class="card card-red card-press row-between fade-in" style="width:100%;text-align:left;padding:12px 14px;" data-action="quick-drill-core70">
       <div class="min-w-0">
-        <div style="font-size:10px;font-weight:900;color:#FEF08A;">🔥 v5.0 兩大主科 70% 穩上專攻（${coreValidCount} 題精編＋歷屆）</div>
+        <div style="font-size:10px;font-weight:900;color:#FEF08A;">🔥 v5.1 阿摩海量級・兩大主科 70% 純 116 專攻（${coreValidCount} 題精編＋歷屆）</div>
         <div style="font-size:13.5px;font-weight:900;margin-top:2px;">🎯 一鍵直刷兩大加權主科未寫題（含亂數洗牌）</div>
-        <div style="font-size:10.5px;color:#FEE2E2;margin-top:2px;">64 條現行母法 100% 覆蓋・100% 四選項拆彈詳解</div>
+        <div style="font-size:10.5px;color:#FEE2E2;margin-top:2px;">64 條現行母法 100% 高密度覆蓋・0 題非 116 爆竹舊題・100% 四選項拆彈</div>
       </div>
       <span class="pill pill-yellow shrink-0">開刷 ➔</span>
     </button>
@@ -141,7 +141,7 @@ export function renderHome(container, ctx) {
     <!-- 陪跑教室 Hero -->
     <div class="card card-navy card-press col" style="cursor:pointer;" data-action="switch-tab" data-tab="coach" data-submode="list">
       <div class="row-between">
-        <span class="pill pill-yellow">🎓 旗艦動畫陪跑 v5.0</span>
+        <span class="pill pill-yellow">🎓 旗艦動畫陪跑 v5.1</span>
         <span style="font-size:11px;font-weight:700;color:#CBD5E1;">${allChapters.length} 大章節・${m.totalCards} 張圖卡＋遮蔽背誦</span>
       </div>
       <div style="font-size:17px;font-weight:900;">互動動畫圖解 ➔ 遮蔽挖空 ➔ 立即快考</div>

@@ -2,7 +2,7 @@ import { escapeHtml } from "../core/utils.js";
 import { formatLawReadable } from "../core/lawFormat.js";
 
 // =========================================================================
-// FireExam 116 v5.0 兩大加權科互動動畫與視覺圖解引擎（15 組純原生 SVG + CSS，0元完全離線）
+// FireExam 116 v5.1 兩大加權科互動動畫與視覺圖解引擎（15 組純原生 SVG + CSS，0元完全離線）
 // =========================================================================
 
 const ANIMATIONS = {
